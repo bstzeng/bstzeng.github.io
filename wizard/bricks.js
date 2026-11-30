@@ -300,7 +300,7 @@ export class Bricks {
       const M = MATS[this.mat[i]];
       if (d < br) {
         const k = 1 - d / br, s = f * Math.pow(k, .6);
-        if (s > M.tough * 5 * (o.weak ? 1.6 : 1) || d < br * .35) {
+        if (s > M.tough * 5 * (o.weak ? 1.6 : 1) * (this.frost[i] > 0 ? .45 : 1) || d < br * .35) {
           const v = s / Math.sqrt(M.dens) * (.6 + Math.random() * .5);
           this.detach(i, dx / d * v, dy / d * v + v * .45 + 1, dz / d * v, 1.4); n++;
         }

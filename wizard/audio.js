@@ -82,6 +82,10 @@ export class Sound {
     if (id === 'meteor') { this.tone('sawtooth', 110, 55, 1, .12); this.tone('sine', 220, 110, 1.2, .2); }
     if (id === 'tornado') { this.noise(1.2, 'bandpass', 200, 900, 1.5, .5); }
     if (id === 'void') { this.tone('sawtooth', 220, 40, 1.4, .15); this.tone('sine', 110, 30, 1.6, .35); }
+    if (id === 'nova') { this.noise(.5, 'highpass', 6000, 2500, .6, .3); }
+    if (id === 'firewall') { this.noise(.8, 'lowpass', 2500, 300, .7, .4); }
+    if (id === 'hydra') { this.tone('sawtooth', 90, 60, .6, .12); this.noise(.5, 'bandpass', 500, 200, 1, .3); }
+    if (id === 'spear') { this.noise(.25, 'bandpass', 900, 3500, 2, .45); this.tone('square', 220, 110, .12, .08); }
     if (id === 'wall') { /* 由 rumble 處理 */ }
     if (id === 'repair') { /* 由 repair 處理 */ }
   }
@@ -119,6 +123,7 @@ export class Sound {
   }
   meteorFall() { this.tone('sawtooth', 1400, 160, 1.3, .06); this.noise(1.3, 'bandpass', 2500, 300, 2, .25, .4); }
   rumble(d) { if (!this.ctx) return; const a = this.att(d); this.noise(1.1, 'lowpass', 260, 60, .8, .7 * a, .05); for (let i = 0; i < 6; i++) this.noise(.1, 'bandpass', 400 + Math.random() * 600, 200, 2, .15 * a, .002, undefined, Math.random() * .8); }
+  hiss(d) { if (!this.ctx || this.throttle('hiss', 90)) return; const a = this.att(d); this.noise(.35, 'bandpass', 1800, 500, 1.2, .25 * a); this.tone('sawtooth', 160, 90, .2, .05 * a); }
   blink() { this.tone('sine', 300, 1900, .25, .25); this.tone('triangle', 900, 3600, .3, .08, .01, undefined, .05); this.noise(.3, 'bandpass', 800, 4000, 2, .2); }
   whoosh(g = 1) { this.noise(.6, 'bandpass', 300, 2000, 1.3, .4 * g); }
   repair(n) {
