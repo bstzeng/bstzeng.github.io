@@ -184,16 +184,18 @@ function setTime(i) { ti = i; $('bTime').textContent = TIMES[i].icon; sound.setN
 // ---------- 介面 ----------
 let spell = 0;
 const spellsEl = $('spells');
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'q', 'e', 'g'];
 SPELLS.forEach((s, i) => {
-  const b = document.createElement('button'); b.className = 'sp'; b.style.setProperty('--c', s.css); b.innerHTML = ICONS[s.id] + `<b>${i + 1}</b>`;
+  const b = document.createElement('button'); b.className = 'sp'; b.style.setProperty('--c', s.css); b.innerHTML = ICONS[s.id] + `<b>${KEYS[i].toUpperCase()}</b>`;
   b.setAttribute('aria-label', s.name);
-  b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); selectSpell(i); });
+  b.addEventListener('click', (e) => { e.stopPropagation(); selectSpell(i); });
   spellsEl.appendChild(b);
 });
 let nameT = 0;
 function selectSpell(i) {
   spell = (i + SPELLS.length) % SPELLS.length;
   [...spellsEl.children].forEach((b, k) => b.classList.toggle('on', k === spell));
+  spellsEl.children[spell].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   const S = SPELLS[spell];
   document.documentElement.style.setProperty('--accent', S.css);
   $('castIcon').innerHTML = ICONS[S.id];
@@ -269,7 +271,7 @@ function toggleFly() { player.fly = !player.fly; player.vy = 0; syncFly(); toast
 addEventListener('keydown', (e) => {
   if (!started) return;
   const k = e.key.toLowerCase(); keys.add(k);
-  if (k >= '1' && k <= '9') selectSpell(+k - 1);
+  const si = KEYS.indexOf(k); if (si >= 0) selectSpell(si);
   if (k === 'f') toggleFly();
   if (k === 't') setTime((ti + 1) % 3);
   if (k === 'r') restoreAll();

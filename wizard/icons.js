@@ -20,4 +20,14 @@ export const ICONS = {
     <path d="M36 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffffff" stroke="#c38bff" stroke-width="1.2"/><circle cx="36" cy="36" r="2" fill="#e8c8ff"/>`),
   repair: S(`<path d="M24 7a17 17 0 1 1-15 9" stroke="#ffe08a" stroke-width="2.6"/><path d="M5 9l4 7 7-3" stroke="#ffe08a" stroke-width="2.6"/>
     <g fill="#fff3c4" stroke="#e8b84a" stroke-width="1.2"><rect x="17" y="25" width="7" height="5"/><rect x="25" y="25" width="7" height="5"/><rect x="21" y="19" width="7" height="5"/></g><path d="M24 12v-2M33 15l1.5-1.5" stroke="#fff" stroke-width="1.6"/>`),
+  nova: S(`<circle cx="24" cy="24" r="19" stroke="#9feaff" stroke-width="1.4" stroke-dasharray="3 3"/><g stroke="#e8fbff" stroke-width="2.2"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/></g>
+    <g stroke="#9feaff" stroke-width="1.6"><path d="M20 9l4 4 4-4M20 39l4-4 4 4M9 20l5 2-1 5M39 28l-5-2 1-5M9 28l5-2-1-5M39 20l-5 2 1 5"/></g><circle cx="24" cy="24" r="3.5" fill="#ffffff"/>`),
+  firewall: S(`<path d="M4 42h40" stroke="#ff8a3a" stroke-width="2.4"/><g fill="#ff6a30" stroke="#ffd27a" stroke-width="1.2">
+    <path d="M9 41c-4-5 0-9 1-14 2 3 3 4 3 7 1-2 2-4 1-7 4 3 5 9 2 14z"/><path d="M20 41c-5-7 0-13 2-20 2 4 4 6 4 10 1-3 2-5 1-9 5 5 6 13 2 19z"/><path d="M33 41c-4-5 0-9 1-14 2 3 3 4 3 7 1-2 2-4 1-7 4 3 5 9 2 14z"/></g>
+    <path d="M23 39c-2-3 0-6 1-8 1 2 3 4 1 8z" fill="#fff3b0"/>`),
+  hydra: S(`<path d="M10 44c2-10 2-18 8-24M24 44c0-12 0-20 0-26M38 44c-2-10-2-18-8-24" stroke="#e0522a" stroke-width="3.4"/>
+    <g fill="#ff6a3a" stroke="#ffd27a" stroke-width="1.2"><path d="M12 17l8-3 2 5-8 2z"/><path d="M20 12l8 0 0 6-8 0z"/><path d="M28 14l8 3-2 5-8-3z"/></g>
+    <circle cx="17" cy="17" r="1" fill="#fff080"/><circle cx="24" cy="14" r="1" fill="#fff080"/><circle cx="31" cy="17" r="1" fill="#fff080"/><path d="M24 9q-2-4 0-6q2 3 0 6z" fill="#ffd27a"/>`),
+  spear: S(`<path d="M8 40L34 14" stroke="#efe3c8" stroke-width="3.4"/><path d="M34 14l8-8-2 11z" fill="#fff8e6" stroke="#c9b88f" stroke-width="1.2"/>
+    <g stroke="#c9b88f" stroke-width="2"><path d="M13 31l4 4M18 26l4 4M23 21l4 4"/></g><path d="M6 44l4-4" stroke="#8a7a5a" stroke-width="2.6"/>`),
 };

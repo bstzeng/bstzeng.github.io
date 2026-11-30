@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { groundH, MAT, MATS } from './world.js';
 import { ST } from './bricks.js';
 import { TS } from './trees.js';
+import { installExtra } from './spells2.js';
 
 export const SPELLS = [
   { id: 'fire',    name: '火球',   color: 0xff7a2a, css: '#ff8a3a' },
@@ -14,6 +15,10 @@ export const SPELLS = [
   { id: 'wall',    name: '土牆',   color: 0xc49a6c, css: '#d6a874', ground: true },
   { id: 'blink',   name: '閃現',   color: 0xe0b0ff, css: '#e6bcff', ground: true },
   { id: 'repair',  name: '修復',   color: 0xffd76a, css: '#ffd76a', ground: true },
+  { id: 'nova',     name: '冰霜新星', color: 0x9feaff, css: '#9feaff' },
+  { id: 'firewall', name: '火牆',     color: 0xff5a20, css: '#ff6a30', ground: true },
+  { id: 'hydra',    name: '火焰九頭蛇', color: 0xff4a2a, css: '#ff5a3a', ground: true },
+  { id: 'spear',    name: '骨矛',     color: 0xf0e6cf, css: '#efe3c8' },
 ];
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
@@ -63,9 +68,9 @@ export class Caster {
   }
 
   // ---- 瞄準 ----
-  ray(origin, dir, max, excl) {
+  ray(origin, dir, max, excl, pred) {
     const R = this.RAPIER;
-    const hit = this.world.castRayAndGetNormal(new R.Ray(origin, dir), max, true, undefined, undefined, excl ?? this.player.col);
+    const hit = this.world.castRayAndGetNormal(new R.Ray(origin, dir), max, true, undefined, undefined, excl ?? this.player.col, undefined, pred);
     if (!hit) return null;
     const t = hit.timeOfImpact ?? hit.toi;
     return { p: new THREE.Vector3(origin.x + dir.x * t, origin.y + dir.y * t, origin.z + dir.z * t), n: new THREE.Vector3(hit.normal.x, hit.normal.y, hit.normal.z), d: t, tag: this.tags.get(hit.collider.handle), col: hit.collider };
@@ -89,15 +94,19 @@ export class Caster {
   // 蓄力中：顯示地面魔法陣
   preview(spell, c) {
     const S = SPELLS[spell];
-    if (!S.ground) { this.marker.visible = false; return; }
     const id = S.id;
+    if (id === 'nova') {
+      this.marker.visible = true; this.marker.position.copy(this.player.pos).y += .15; this.marker.scale.setScalar(7 + c * 6);
+      this.marker.material.color.set(S.color); this.marker.rotation.y += .04 + c * .06; this.marker.material.opacity = .6 + .4 * Math.sin(performance.now() / 120); return;
+    }
+    if (!S.ground) { this.marker.visible = false; return; }
     const max = id === 'blink' ? (40 + c * 50) : id === 'wall' ? 38 : 160;
     const h = this.aimGround(max);
-    let r = { meteor: 3.5 + c * 3.5, tornado: 2.5 + c * 2, void: 3 + c * 3, wall: 1.5, blink: 1.1, repair: 6 + c * 16 }[id];
+    let r = { meteor: 3.5 + c * 3.5, tornado: 2.5 + c * 2, void: 3 + c * 3, wall: 1.5, blink: 1.1, repair: 6 + c * 16, firewall: 1.5, hydra: 3 + c }[id];
     this.marker.visible = true; this.marker.position.copy(h.p).addScaledVector(h.n.y > .4 ? h.n : UP, .12);
     this.marker.scale.setScalar(r); this.marker.material.color.set(S.color);
     this.marker.rotation.y += .03 + c * .06;
-    if (id === 'wall') { const f = this.camera.getWorldDirection(_v); this.marker.scale.set(4 + c * 4, 1, 1.5); this.marker.rotation.y = Math.atan2(f.x, f.z); }
+    if (id === 'wall' || id === 'firewall') { const f = this.camera.getWorldDirection(_v); this.marker.scale.set(id === 'wall' ? 4 + c * 4 : 5 + c * 4, 1, 1.5); this.marker.rotation.y = Math.atan2(f.x, f.z); }
     this.marker.material.opacity = .6 + .4 * Math.sin(performance.now() / 120);
   }
   hidePreview() { this.marker.visible = false; }
@@ -505,6 +514,7 @@ export class Caster {
     this.bricks.repair(0, 0, 0, 1e9, { sinkEarth: true });
     this.trees.repair(0, 0, 0, 1e9);
     for (const s of this.spikes) this.shatterSpike(s); this.spikes = [];
+    for (const Z of this.zones) if (Z.kind === 'hydra' || Z.kind === 'firewall') Z.t = Math.max(Z.t, Z.dur - .5);
     this.fx.clearDecals();
     this.audio.repair(999);
   }
@@ -514,6 +524,7 @@ export class Caster {
     for (let n = this.proj.length - 1; n >= 0; n--) {
       const P = this.proj[n], m = P.m;
       P.life -= dt;
+      if (P.kind === 'spear') { if (this.updSpear(P, dt)) this.proj.splice(n, 1); continue; }
       const from = m.position.clone();
       P.v.y -= P.g * dt;
       const step = P.v.clone().multiplyScalar(dt), len = step.length(), dir = step.clone().divideScalar(len);
@@ -532,7 +543,7 @@ export class Caster {
       }
       if (h || P.life <= 0) {
         const p = h ? h.p : m.position;
-        if (P.kind === 'fire') { this.boomFire(p.clone().addScaledVector(h ? h.n : UP, .3), P.c, P.full); this.fx.unfollow(P.L); }
+        if (P.kind === 'fire') { const q = p.clone().addScaledVector(h ? h.n : UP, .3); if (P.small) this.boomSmall(q); else this.boomFire(q, P.c, P.full); this.fx.unfollow(P.L); }
         if (P.kind === 'ice') { if (h && !(h.tag && h.tag.k === 'mon')) this.hitIce(P, h); }
         this.scene.remove(m); this.proj.splice(n, 1); continue;
       }
@@ -540,7 +551,7 @@ export class Caster {
       if (P.kind === 'fire') {
         m.rotation.x += dt * 9; m.rotation.y += dt * 7;
         const s = m.scale.x;
-        for (let i = 0; i < 3 * this.fx.q; i++) this.fx.fire(m.position.x + rnd(s * .5), m.position.y + rnd(s * .5), m.position.z + rnd(s * .5), s * 1.6);
+        for (let i = 0; i < (P.small ? 1 : 3) * this.fx.q; i++) this.fx.fire(m.position.x + rnd(s * .5), m.position.y + rnd(s * .5), m.position.z + rnd(s * .5), s * 1.6);
         if (Math.random() < .5) this.fx.smoke(m.position.x, m.position.y, m.position.z, s);
       } else {
         m.lookAt(_v.copy(m.position).add(P.v));
@@ -573,7 +584,7 @@ export class Caster {
     // 冰刺
     for (let n = this.spikes.length - 1; n >= 0; n--) {
       const S = this.spikes[n]; S.t += dt;
-      for (const c of S.g.children) c.scale.y = Math.min(c.userData.s, c.userData.s * S.t * 6);
+      for (const c of S.g.children) c.scale.y = Math.max(.01, Math.min(c.userData.s, c.userData.s * (S.t - (c.userData.d || 0)) * 6));
       if (S.t > 7) { this.shatterSpike(S); this.spikes.splice(n, 1); }
     }
     // 持續區域
@@ -581,9 +592,12 @@ export class Caster {
     for (let n = this.zones.length - 1; n >= 0; n--) {
       const Z = this.zones[n]; Z.t += dt;
       if (Z.kind === 'tornado') { this.updTornado(Z, dt); wind = Math.max(wind, Z.snd || 0); }
-      else { this.updVoid(Z, dt); drone = Math.max(drone, Z.snd || 0); }
+      else if (Z.kind === 'void') { this.updVoid(Z, dt); drone = Math.max(drone, Z.snd || 0); }
+      else if (Z.kind === 'firewall') this.updFirewall(Z, dt);
+      else if (Z.kind === 'hydra') this.updHydra(Z, dt);
       if (Z.t >= Z.dur) {
         if (Z.kind === 'void') this.endVoid(Z);
+        if (Z.L) this.fx.unfollow(Z.L);
         this.scene.remove(Z.g); Z.g.traverse(o => { if (o.geometry && o.geometry !== this.marker.geometry) o.geometry.dispose(); });
         this.zones.splice(n, 1);
       }
@@ -591,3 +605,4 @@ export class Caster {
     this.audio.wind(wind); this.audio.drone(drone);
   }
 }
+installExtra(Caster);
