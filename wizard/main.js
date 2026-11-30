@@ -391,10 +391,10 @@ function updatePlayer(dt) {
 }
 
 let simDt = 0;
+function loop() { requestAnimationFrame(loop); if (!window.__pause) frame(0); }
+// force：0 = 即時，1 = 快轉並繪製，2 = 快轉不繪製（測試用）
 function frame(force) {
   const dt = force ? simDt : Math.min(.05, clock.getDelta());
-  if (!force) requestAnimationFrame(frame);
-  if (!force && window.__pause) return;
   if (started && ovSet.hidden) {
     updatePlayer(dt);
     if (charging) {
@@ -459,6 +459,6 @@ function frame(force) {
   renderer.clearDepth();
   renderer.render(hands.scene, hands.cam);
 }
-frame();
+loop();
 window.__wiz = { bricks, trees, mons, caster, player, world, camera, selectSpell, setTime, startCharge, releaseCharge, get chargeT() { return chargeT; }, set chargeT(v) { chargeT = v; }, start: () => $('bStart').onclick(),
   sim(sec, render) { window.__pause = true; simDt = 1 / 60; const n = Math.round(sec * 60); const t0 = performance.now(); for (let i = 0; i < n; i++) frame(i === n - 1 && render ? 1 : 2); window.__pause = false; return Math.round((performance.now() - t0) / n * 10) / 10; } };
