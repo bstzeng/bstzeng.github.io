@@ -60,7 +60,7 @@ button { font: inherit; cursor: pointer; color: inherit; border: 0; background: 
 .fly { right: max(40px, calc(env(safe-area-inset-right) + 30px)); bottom: max(136px, calc(env(safe-area-inset-bottom) + 128px)); width: 50px; height: 50px; font-size: 1.15rem; }
 
 .flash { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: screen; }
-.toast { position: fixed; top: 30%; left: 50%; transform: translate(-50%, -8px); background: var(--panel); border: 1px solid var(--edge2); padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .88rem; opacity: 0; transition: opacity .25s, transform .25s; z-index: 7; pointer-events: none; white-space: nowrap; backdrop-filter: blur(6px); }
+.toast { position: fixed; top: 30%; left: 50%; transform: translate(-50%, -8px); background: var(--panel); border: 1px solid var(--edge2); padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .88rem; opacity: 0; transition: opacity .25s, transform .25s; z-index: 7; pointer-events: none; max-width: 86vw; text-align: center; backdrop-filter: blur(6px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .lockhint { position: fixed; left: 50%; top: 62%; transform: translateX(-50%); z-index: 7; background: var(--panel); padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: .9rem; border: 1px solid var(--edge2); pointer-events: none; }
 
