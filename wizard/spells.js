@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { groundH, MAT, MATS } from './world.js';
 import { ST } from './bricks.js';
 import { TS } from './trees.js';
-import { installExtra } from './spells2.js';
+import { installExtra, installWeather } from './spells2.js';
 
 export const SPELLS = [
   { id: 'fire',    name: '火球',   color: 0xff7a2a, css: '#ff8a3a' },
@@ -19,6 +19,8 @@ export const SPELLS = [
   { id: 'firewall', name: '火牆',     color: 0xff5a20, css: '#ff6a30', ground: true },
   { id: 'hydra',    name: '火焰九頭蛇', color: 0xff4a2a, css: '#ff5a3a', ground: true },
   { id: 'spear',    name: '骨矛',     color: 0xf0e6cf, css: '#efe3c8' },
+  { id: 'blizzard', name: '暴風雪',   color: 0xbfe8ff, css: '#bfe8ff', ground: true },
+  { id: 'storm',    name: '雷暴',     color: 0x9f8cff, css: '#a894ff' },
 ];
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
@@ -102,7 +104,7 @@ export class Caster {
     if (!S.ground) { this.marker.visible = false; return; }
     const max = id === 'blink' ? (40 + c * 50) : id === 'wall' ? 38 : 160;
     const h = this.aimGround(max);
-    let r = { meteor: 3.5 + c * 3.5, tornado: 2.5 + c * 2, void: 3 + c * 3, wall: 1.5, blink: 1.1, repair: 6 + c * 16, firewall: 1.5, hydra: 3 + c }[id];
+    let r = { meteor: 3.5 + c * 3.5, tornado: 2.5 + c * 2, void: 3 + c * 3, wall: 1.5, blink: 1.1, repair: 6 + c * 16, firewall: 1.5, hydra: 3 + c, blizzard: 7 + c * 4 }[id];
     this.marker.visible = true; this.marker.position.copy(h.p).addScaledVector(h.n.y > .4 ? h.n : UP, .12);
     this.marker.scale.setScalar(r); this.marker.material.color.set(S.color);
     this.marker.rotation.y += .03 + c * .06;
@@ -514,7 +516,7 @@ export class Caster {
     this.bricks.repair(0, 0, 0, 1e9, { sinkEarth: true });
     this.trees.repair(0, 0, 0, 1e9);
     for (const s of this.spikes) this.shatterSpike(s); this.spikes = [];
-    for (const Z of this.zones) if (Z.kind === 'hydra' || Z.kind === 'firewall') Z.t = Math.max(Z.t, Z.dur - .5);
+    for (const Z of this.zones) if (Z.kind === 'hydra' || Z.kind === 'firewall' || Z.kind === 'blizzard' || Z.kind === 'storm') Z.t = Math.max(Z.t, Z.dur - .5);
     this.fx.clearDecals();
     this.audio.repair(999);
   }
@@ -545,6 +547,7 @@ export class Caster {
         const p = h ? h.p : m.position;
         if (P.kind === 'fire') { const q = p.clone().addScaledVector(h ? h.n : UP, .3); if (P.small) this.boomSmall(q); else this.boomFire(q, P.c, P.full); this.fx.unfollow(P.L); }
         if (P.kind === 'ice') { if (h && !(h.tag && h.tag.k === 'mon')) this.hitIce(P, h); }
+        if (P.kind === 'shard') this.hitShard(h || { p: m.position.clone(), n: UP, tag: null });
         this.scene.remove(m); this.proj.splice(n, 1); continue;
       }
       m.position.add(step);
@@ -595,6 +598,8 @@ export class Caster {
       else if (Z.kind === 'void') { this.updVoid(Z, dt); drone = Math.max(drone, Z.snd || 0); }
       else if (Z.kind === 'firewall') this.updFirewall(Z, dt);
       else if (Z.kind === 'hydra') this.updHydra(Z, dt);
+      else if (Z.kind === 'blizzard') { this.updBlizzard(Z, dt); wind = Math.max(wind, Z.snd || 0); }
+      else if (Z.kind === 'storm') this.updStorm(Z, dt);
       if (Z.t >= Z.dur) {
         if (Z.kind === 'void') this.endVoid(Z);
         if (Z.L) this.fx.unfollow(Z.L);
@@ -605,4 +610,4 @@ export class Caster {
     this.audio.wind(wind); this.audio.drone(drone);
   }
 }
-installExtra(Caster);
+installExtra(Caster); installWeather(Caster);

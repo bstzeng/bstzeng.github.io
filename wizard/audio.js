@@ -86,6 +86,8 @@ export class Sound {
     if (id === 'firewall') { this.noise(.8, 'lowpass', 2500, 300, .7, .4); }
     if (id === 'hydra') { this.tone('sawtooth', 90, 60, .6, .12); this.noise(.5, 'bandpass', 500, 200, 1, .3); }
     if (id === 'spear') { this.noise(.25, 'bandpass', 900, 3500, 2, .45); this.tone('square', 220, 110, .12, .08); }
+    if (id === 'blizzard') { this.noise(1.4, 'bandpass', 300, 1400, 1, .4, .3); }
+    if (id === 'storm') { this.noise(2, 'lowpass', 300, 80, .6, .5, .4); }
     if (id === 'wall') { /* 由 rumble 處理 */ }
     if (id === 'repair') { /* 由 repair 處理 */ }
   }

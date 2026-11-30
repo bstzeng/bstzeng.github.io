@@ -30,4 +30,10 @@ export const ICONS = {
     <circle cx="17" cy="17" r="1" fill="#fff080"/><circle cx="24" cy="14" r="1" fill="#fff080"/><circle cx="31" cy="17" r="1" fill="#fff080"/><path d="M24 9q-2-4 0-6q2 3 0 6z" fill="#ffd27a"/>`),
   spear: S(`<path d="M8 40L34 14" stroke="#efe3c8" stroke-width="3.4"/><path d="M34 14l8-8-2 11z" fill="#fff8e6" stroke="#c9b88f" stroke-width="1.2"/>
     <g stroke="#c9b88f" stroke-width="2"><path d="M13 31l4 4M18 26l4 4M23 21l4 4"/></g><path d="M6 44l4-4" stroke="#8a7a5a" stroke-width="2.6"/>`),
+  blizzard: S(`<path d="M12 22a8 8 0 0 1 4-15 10 10 0 0 1 18 2 7 7 0 0 1 2 13z" fill="#d9ecf7" stroke="#ffffff" stroke-width="1.4"/>
+    <g fill="#9fe4ff" stroke="#e8fbff" stroke-width="1"><path d="M14 26l2 10-3-2z"/><path d="M23 26l2 14-3-3z"/><path d="M32 26l2 10-3-2z"/></g>
+    <g stroke="#ffffff" stroke-width="1.4"><path d="M8 32l2 2M10 32l-2 2M40 36l2 2M42 36l-2 2M18 42l2 2M20 42l-2 2"/></g>`),
+  storm: S(`<path d="M10 24a9 9 0 0 1 5-16 11 11 0 0 1 20 2 8 8 0 0 1 3 14z" fill="#4a4870" stroke="#a894ff" stroke-width="1.4"/>
+    <path d="M26 22l-8 12h6l-3 11 10-14h-6l4-9z" fill="#f2e6ff" stroke="#c4b0ff" stroke-width="1.2"/>
+    <g stroke="#7fa8e0" stroke-width="1.6"><path d="M12 30l-2 5M36 28l-2 5M40 34l-2 5"/></g>`),
 };
