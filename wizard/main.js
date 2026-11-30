@@ -184,7 +184,7 @@ function setTime(i) { ti = i; $('bTime').textContent = TIMES[i].icon; sound.setN
 // ---------- 介面 ----------
 let spell = 0;
 const spellsEl = $('spells');
-const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'q', 'e', 'g'];
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'q', 'e', 'g', 'z', 'x'];
 SPELLS.forEach((s, i) => {
   const b = document.createElement('button'); b.className = 'sp'; b.style.setProperty('--c', s.css); b.innerHTML = ICONS[s.id] + `<b>${KEYS[i].toUpperCase()}</b>`;
   b.setAttribute('aria-label', s.name);
