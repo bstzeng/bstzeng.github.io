@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1b1730">
+  <title>魔導試煉場 // NEON LAB</title>
+  <meta name="description" content="第一人稱 3D 魔法師法術模擬器：在中古世紀城鎮施放火球、冰錐、閃電鏈、隕石、龍捲風、黑洞、土牆、閃現與修復，建築可以被一塊塊打碎，也能修回原狀。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="wizard.css">
+  <script type="importmap">
+    { "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 中古世紀城鎮"></canvas>
+  <div class="flash" id="flash"></div>
+
+  <header class="top">
+    <a class="pill" href="../" aria-label="回首頁">←</a>
+    <nav class="spells" id="spells" aria-label="法術"></nav>
+    <div class="right">
+      <button class="pill" id="bTime" aria-label="切換時間">☀</button>
+      <button class="pill" id="bSfx" aria-label="音效開關">🔊</button>
+      <button class="pill" id="bMus" aria-label="音樂開關">🎵</button>
+      <button class="pill" id="bSet" aria-label="設定">⚙</button>
+    </div>
+  </header>
+  <p class="stats" id="stats"></p>
+  <p class="spellname" id="spellName"></p>
+
+  <div class="cross" id="cross" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><circle class="ring" cx="32" cy="32" r="20"/><circle class="fill" id="chargeArc" cx="32" cy="32" r="20"/><circle class="dot" cx="32" cy="32" r="2.4"/>
+      <path class="tick" d="M32 6v7M32 51v7M6 32h7M51 32h7"/></svg>
+  </div>
+
+  <div class="joy" id="joy" aria-hidden="true"><i></i></div>
+  <div class="pad" id="pad">
+    <button class="cast" id="cast" aria-label="施法（按住蓄力）"><svg class="cring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle id="castArc" cx="50" cy="50" r="46"/></svg><span id="castIcon"></span></button>
+    <button class="sbtn jump" id="bJump" aria-label="跳躍 / 上升">⤒</button>
+    <button class="sbtn down" id="bDown" aria-label="下降" hidden>⤓</button>
+    <button class="sbtn fly" id="bFly" aria-label="飛行模式">🪶</button>
+  </div>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <p class="lockhint" id="lockHint" hidden>點擊畫面繼續施法</p>
+
+  <div class="overlay" id="ovSet" hidden>
+    <div class="panel">
+      <h2>設定</h2>
+      <div class="row"><span>畫質</span><div class="seg" id="qSeg"><button data-q="low">低</button><button data-q="mid">中</button><button data-q="high">高</button></div></div>
+      <label class="row"><span>畫面震動</span><input type="checkbox" id="cShake"></label>
+      <label class="row touchOnly"><span>陀螺儀瞄準</span><input type="checkbox" id="cGyro"></label>
+      <label class="row"><span>視角靈敏度</span><input type="range" id="rSens" min="0.4" max="2.2" step="0.1"></label>
+      <div class="acts">
+        <button class="act" id="bSummon">👹 召喚怪物</button>
+        <button class="act gold" id="bRestore">✨ 全城復原</button>
+        <button class="act" id="bHome">⌂ 回到山丘</button>
+      </div>
+      <p class="keys deskOnly">WASD 移動 · Shift 跑步 · 空白鍵 跳躍 · F 飛行（空白 上升 / C 下降）· 1–9 選法術 · 滾輪 切換 · 按住左鍵蓄力 · R 全城復原 · M 召喚怪物 · T 時間</p>
+      <button class="close" id="bClose">關閉</button>
+    </div>
+  </div>
+
+  <div class="overlay start" id="ovStart">
+    <div class="panel title">
+      <p class="tag">ARCANE · SANDBOX</p>
+      <h1>魔導試煉場</h1>
+      <p class="lead">一座可以被魔法一塊塊打碎、也能修回原狀的中古城鎮。</p>
+      <p class="loading" id="loading">建造城鎮中…</p>
+      <button class="start" id="bStart" hidden>開始施法</button>
+    </div>
+  </div>
+
+  <div class="rotate" id="rotate"><div><span>📱</span><p>請把手機轉成橫向</p></div></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
