@@ -334,13 +334,38 @@ addEventListener('devicemotion', (e) => {
 
 // ---------- 開始 ----------
 $('loading').hidden = true; $('bStart').hidden = false;
+// ---------- 全螢幕 ----------
+const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const canFull = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+async function goFull() {
+  if (standalone || fsEl()) return true;
+  const de = document.documentElement;
+  try {
+    if (de.requestFullscreen) await de.requestFullscreen({ navigationUI: 'hide' });
+    else if (de.webkitRequestFullscreen) de.webkitRequestFullscreen();
+  } catch { return false; }
+  try { await screen.orientation?.lock?.('landscape'); } catch { }
+  return !!fsEl();
+}
+async function toggleFull() {
+  if (fsEl()) { try { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch { } return; }
+  if (!canFull) { toast('iPhone 請按「分享 → 加入主畫面」，從主畫面開啟就是全螢幕'); toastT = 4.5; return; }
+  if (!(await goFull())) toast('瀏覽器不允許全螢幕');
+}
+if (standalone) $('bFull').hidden = true;
+$('bFull').onclick = toggleFull;
+// 開始時沒成功進入全螢幕的話，第一次觸控再試一次
+let fullRetry = isTouch && canFull && !standalone;
+addEventListener('pointerup', () => { if (fullRetry && started) { fullRetry = false; if (!fsEl()) goFull(); } }, true);
+const syncFull = () => { $('bFull').classList.toggle('on', !!fsEl()); setTimeout(resize, 120); setTimeout(resize, 500); };
+document.addEventListener('fullscreenchange', syncFull); document.addEventListener('webkitfullscreenchange', syncFull);
+
 $('bStart').onclick = async () => {
   $('ovStart').hidden = true; started = true;
   sound.init(); syncSnd();
-  if (isTouch) {
-    try { await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch { }
-    try { await screen.orientation?.lock?.('landscape'); } catch { }
-  } else canvas.requestPointerLock?.();
+  if (isTouch) await goFull();
+  else canvas.requestPointerLock?.();
   fpsWatch = { t: 0, n: 0 };
 };
 let fpsWatch = null;
