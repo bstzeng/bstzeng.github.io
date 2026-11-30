@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="天氣實驗室">
+  <title>天氣實驗室 // NEON LAB</title>
+  <meta name="description" content="3D 天氣與氣候模擬器：調整溫度、濕度、風、氣壓與大氣不穩定度，觀察雲、雨、雪、霧、雷雨與颱風如何形成。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="weather.css">
+  <script type="importmap">
+    { "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 島嶼天氣場景"></canvas>
+  <div class="flash" id="flash"></div>
+
+  <section class="status" aria-live="polite">
+    <div class="st-main"><span class="st-ico" id="stIco">☀</span><div><b id="stName">晴朗</b><p id="stWhy"></p></div></div>
+    <p class="thunder" id="thunder"></p>
+  </section>
+
+  <div class="tools">
+    <button class="pill" id="bPlay" aria-label="時間流動">⏸</button>
+    <button class="pill" id="bSnd" aria-label="音效">🔇</button>
+    <button class="pill" id="bFull" aria-label="全螢幕">⛶</button>
+    <button class="pill" id="bPanel" aria-label="控制面板">☰</button>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="presets" id="presets"></div>
+    <div class="sliders" id="sliders"></div>
+    <div class="reads" id="reads"></div>
+    <p class="note">簡化模型：以 Magnus 公式算露點，雲底約為 125 ×（氣溫 − 露點）公尺，氣溫每升高 1 公里下降 6.5°C。</p>
+  </aside>
+
+  <div class="overlay" id="ovStart">
+    <div class="card">
+      <p class="tag">WEATHER · LAB</p>
+      <h1>天氣實驗室</h1>
+      <p class="lead">調整溫度、濕度、風和氣壓，看雲、雨、雪、霧、雷雨和颱風怎麼形成。</p>
+      <p class="loading" id="loading">建立島嶼中…</p>
+      <button class="start" id="bStart" hidden>開始觀測</button>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
