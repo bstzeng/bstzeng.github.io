@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6aa6">
+  <title>紙上縱貫線 // NEON LAB</title>
+  <meta name="description" content="紙雕立體書風格的台灣鐵道動畫：LCK31 蒸汽機車拉著三節藍皮客車，從臺北一路南下到高雄，沿途 11 個縣市的地標從紙面摺立起來。">
+  <meta property="og:title" content="紙上縱貫線">
+  <meta property="og:description" content="紙雕立體書風格的台灣鐵道動畫：臺北 → 高雄，全線 11 站。">
+  <meta property="og:image" content="poster.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f6efdd; --card: #fbf6e8; --ink: #2c2420; --muted: #6b5c4a; --blue: #2f6aa6; --blueD: #244f80; --red: #b8402e; --edge: #d9c7a0; --shadow: rgba(90, 60, 25, .22); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #1f1b17; --card: #2a2520; --ink: #f1e8d6; --muted: #b8a88e; --blue: #5b93cf; --blueD: #3f78b4; --red: #e0735a; --edge: #4a4034; --shadow: rgba(0, 0, 0, .45); } }
+    :root[data-theme="dark"] { --paper: #1f1b17; --card: #2a2520; --ink: #f1e8d6; --muted: #b8a88e; --blue: #5b93cf; --blueD: #3f78b4; --red: #e0735a; --edge: #4a4034; --shadow: rgba(0, 0, 0, .45); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--paper); color: var(--ink); font-family: "Noto Sans TC", system-ui, sans-serif; line-height: 1.6;
+      background-image: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .25), transparent 40%), repeating-linear-gradient(0deg, rgba(120, 90, 50, .025) 0 2px, transparent 2px 6px); min-height: 100vh; }
+    a { color: var(--blue); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .back { text-decoration: none; font-weight: 700; color: var(--muted); font-size: .9rem; border: 1.5px solid var(--edge); border-radius: 999px; padding: 4px 12px; background: var(--card); }
+    .sign { background: var(--card); border-radius: 10px; box-shadow: 0 4px 0 var(--edge), 0 10px 24px var(--shadow); overflow: hidden; display: inline-block; }
+    .sign .band { background: var(--blue); color: #f6efdc; font-size: .8rem; letter-spacing: .2em; padding: 3px 14px; font-weight: 700; display: flex; justify-content: space-between; gap: 24px; }
+    .sign h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 900; letter-spacing: .28em; padding: 6px 22px 2px calc(22px + .28em); }
+    .sign p { font-size: .82rem; letter-spacing: .3em; color: var(--muted); padding: 0 22px 10px; text-align: center; }
+    .lead { color: var(--muted); max-width: 62ch; margin: 14px 0 18px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .screen { background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 0 var(--edge), 0 14px 30px var(--shadow); position: relative; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+    .now { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: .9rem; color: var(--muted); flex-wrap: wrap; }
+    .now b { color: var(--ink); }
+    .bar { position: relative; height: 8px; background: var(--edge); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+    .bar i { position: absolute; inset: 0 auto 0 0; background: var(--blue); border-radius: 999px; }
+    .bar span { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--card); opacity: .8; }
+    .table { background: var(--card); border-radius: 12px; box-shadow: 0 5px 0 var(--edge), 0 14px 30px var(--shadow); overflow: hidden; }
+    .table h2 { background: var(--blue); color: #f6efdc; font-size: .95rem; letter-spacing: .2em; padding: 9px 16px; display: flex; justify-content: space-between; }
+    .table h2 small { font-family: "JetBrains Mono", monospace; letter-spacing: 0; opacity: .85; font-weight: 500; }
+    ol { list-style: none; }
+    li button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 52px 1fr auto; gap: 2px 10px; width: 100%; padding: 9px 14px; border-bottom: 1px dashed var(--edge); align-items: center; }
+    li:last-child button { border-bottom: 0; }
+    li button:hover, li button:focus-visible { background: rgba(47, 106, 166, .08); }
+    li button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+    .t { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--blue); font-size: .92rem; grid-row: span 2; }
+    .n { font-weight: 900; font-size: 1.02rem; letter-spacing: .08em; }
+    .no { font-family: "JetBrains Mono", monospace; font-size: .72rem; color: var(--muted); }
+    .m { grid-column: 2 / 4; font-size: .78rem; color: var(--muted); line-height: 1.45; }
+    li.on button { background: rgba(47, 106, 166, .13); }
+    li.on .n::after { content: " ●"; color: var(--red); font-size: .7rem; vertical-align: middle; }
+    .credits { margin-top: 26px; font-size: .8rem; color: var(--muted); border-top: 1.5px dashed var(--edge); padding-top: 14px; }
+    .credits li { margin: 3px 0; list-style: disc; margin-left: 1.2em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a class="back" href="../">← NEON LAB</a></header>
+    <div class="sign"><div class="band"><span>縱貫線 · 南下</span><span>全線 11 站</span></div><h1>紙上縱貫線</h1><p>TAIPEI → KAOHSIUNG</p></div>
+    <p class="lead">紙雕立體書風格的台灣鐵道動畫。黑色蒸汽機車 LCK31 拉著三節藍皮客車，從臺北一路南下到高雄；火車開到哪裡，那一段的建築、樹和田就從紙面摺立起來。點右邊時刻表的任何一站，影片就會跳到那一段。</p>
+    <div class="grid">
+      <section>
+        <div class="screen"><video id="v" src="paper-railway-720p.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+        <div class="bar" id="bar"><i id="prog"></i></div>
+        <p class="now">現在行經：<b id="now">臺北市</b><span id="nowMarks"></span></p>
+      </section>
+      <aside class="table" aria-label="時刻表">
+        <h2>時刻表 <small>90 秒 · 24 fps</small></h2>
+        <ol id="list"></ol>
+      </aside>
+    </div>
+    <div class="credits">
+      <ul>
+        <li>以 three.js 即時繪製、逐格輸出成 1920×1080、24 fps 的影片；紙雕外觀與摺立動作使用 <a href="https://github.com/xikhar/papercraft">xikhar/papercraft</a>（MIT 授權）的紙張材質、光影與鏡頭工具。</li>
+        <li>配樂與所有音效（火車行駛、汽笛、紙張立起、飛機起飛、鄉間與港口環境音）皆為原創，以程式即時合成，整體響度約 −16 LUFS。</li>
+        <li>地標為紙雕風格的再創作，比例與位置經過簡化，不代表實際地理位置。</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    // 時刻表：各縣市在影片中的出場時間（與影片的時間軸由同一份資料產生）
+    const STOPS = [{"name": "臺北市", "marks": ["圓山大飯店", "台北101", "中正紀念堂"], "t": 0}, {"name": "新北市", "marks": ["九份山城", "平溪天燈", "淡水紅毛城"], "t": 10.15}, {"name": "桃園市", "marks": ["桃園國際機場（飛機起飛）"], "t": 17.6}, {"name": "新竹縣", "marks": ["新豐風車", "新埔柿餅"], "t": 25.05}, {"name": "苗栗縣", "marks": ["龍騰斷橋", "桐花", "大湖草莓"], "t": 32.5}, {"name": "臺中市", "marks": ["臺中車站", "彩虹眷村"], "t": 39.95}, {"name": "彰化縣", "marks": ["八卦山大佛", "扇形車庫"], "t": 47.39}, {"name": "雲林縣", "marks": ["西螺大橋", "北港朝天宮", "劍湖山摩天輪"], "t": 54.84}, {"name": "嘉義縣", "marks": ["阿里山森林鐵路", "神木", "茶園"], "t": 62.29}, {"name": "臺南市", "marks": ["赤崁樓", "安平古堡", "鳳凰木"], "t": 69.74}, {"name": "高雄市", "marks": ["龍虎塔", "85大樓", "高雄港"], "t": 77.19}];
+    const v = document.getElementById('v'), list = document.getElementById('list');
+    const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+    STOPS.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" aria-label="跳到 ${s.name}（${fmt(s.t)}）"><span class="t">${fmt(s.t)}</span><span class="n">${s.name}</span><span class="no">${String(i + 1).padStart(2, '0')} / 11</span><span class="m">${s.marks.join('・')}</span></button>`;
+      li.querySelector('button').addEventListener('click', () => { v.currentTime = s.t + 0.05; v.play().catch(() => {}); });
+      list.appendChild(li);
+      const tick = document.createElement('span'); tick.style.left = (s.t / 90 * 100) + '%'; document.getElementById('bar').appendChild(tick);
+    });
+    let cur = -1;
+    const sync = () => {
+      const t = v.currentTime || 0; let i = 0;
+      STOPS.forEach((s, k) => { if (t >= s.t - 0.01) i = k; });
+      document.getElementById('prog').style.width = (t / (v.duration || 90) * 100) + '%';
+      if (i !== cur) {
+        cur = i; [...list.children].forEach((li, k) => li.classList.toggle('on', k === i));
+        document.getElementById('now').textContent = STOPS[i].name; document.getElementById('nowMarks').textContent = STOPS[i].marks.join('・');
+      }
+    };
+    v.addEventListener('timeupdate', sync); v.addEventListener('seeked', sync); sync();
+    document.getElementById('bar').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); v.currentTime = (e.clientX - r.left) / r.width * (v.duration || 90); });
+  </script>
+</body>
+</html>
