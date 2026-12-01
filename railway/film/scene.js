@@ -19,14 +19,20 @@ const qs = new URLSearchParams(location.search);
 const MODE = qs.has('film') ? 'film' : 'preview';
 const C = { ground: '#e6d6ae', groundB: '#d8c497', paddy: '#a9b86a', paddyB: '#8ea25a', water: '#b8cdbf', ballast: '#b9ab93', sleeper: '#6e5440', rail: '#8f887c', grass: '#7f9a52', ink: '#2c2420' };
 
-const B = MODE === 'preview' ? { x0: -40, x1: 40, z0: -26, z1: 22 } : { x0: -40, x1: 700, z0: -40, z1: 34 };
+const B = MODE === 'preview' ? { x0: -40, x1: 40, z0: -26, z1: 22 } : { x0: -40, x1: 720, z0: -46, z1: 36 };
 const H = createHarness({
   ground: C.ground, bounds: B, autoOpen: false, roam: true, crossTurn: 40,
   view: { pitch: 40, dist: 34, target: [0, 2.5, 0] },
-  light: { keyDir: [-0.75, 1.0, 0.65], leak: '#a0602c', shadowExtent: 40 },
+  light: { keyDir: [-0.75, 1.0, 0.65], leak: '#a0602c', shadowExtent: MODE === 'film' ? 46 : 40, mapSize: 4096 },
   lens: { focusBand: 0.34, ramp: 0.34, maxBlur: 14, hazeAmount: 0.15 },
 });
 
+if (MODE === 'film') {
+  H.printGround(({ washes }) => washes([C.ground, C.groundB]), { ppu: 6 });
+  const { setupFilm } = await import('./film.js');
+  setupFilm(H);
+  H.start();
+} else {
 // ---- 地面：稻田、水田、道碴與枕木 ---------------------------------------------------------------------------------
 const rnd0 = P2.rng(11);
 H.printGround(({ g, ppu, X, Z, rnd, washes, torn, drifts }) => {
@@ -106,3 +112,4 @@ if (MODE === 'preview') {
 }
 H.start();
 window.__train = train;
+}
