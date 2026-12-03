@@ -49,7 +49,7 @@ export function newGame(map, name, look) {
     bin: {}, weather: 'sun', tomorrow: 'sun', typhoonYear: 0, typhoonDay: false,
     goals: {}, stats: { weeds: 0, earned: 0, cropKinds: {}, taskKinds: {}, typhoons: 0 },
     sched: { order: D.TASK_IDS.slice(), cat: Object.fromEntries(D.TASK_IDS.map(t => [t, D.TASKS[t].cat])), ship: true },
-    candidates: [], strike: false, nextId: 1, player: { fx: map.spawn[0] + .5, fy: map.spawn[1] + .5, dir: 4 },
+    candidates: [], strike: false, nextId: 1, player: { fx: HOME_WAKE[0], fy: HOME_WAKE[1], dir: 3, scene: 'home' },
     log: [], playMs: 0,
   };
   for (const row of map.ground) for (const ch of row) st.ground.push(+ch);
@@ -72,11 +72,14 @@ export function load(st) {
   G.st = st;
   G.ver++;
   rebuildOcc();
-  G.player = { fx: st.player.fx, fy: st.player.fy, dir: st.player.dir, path: null, queue: [], busy: 0, action: 'stand', frame: 0, t: 0, job: null };
+  G.player = { fx: st.player.fx, fy: st.player.fy, dir: st.player.dir, scene: st.player.scene || 'farm', inBed: 0, path: null, queue: [], busy: 0, action: 'stand', frame: 0, t: 0, job: null };
   for (const a of st.animals) initAnimalRuntime(a);
   for (const w of st.workers) initWorkerRuntime(w);
   G.builders = [];
 }
+
+// 屋裡：起床的位置（床邊）
+export const HOME_WAKE = [2.5, 2.4];
 
 // ---------------------------------------------------------------- 地圖查詢
 export const idx = (x, y) => y * N + x;
@@ -717,8 +720,10 @@ export function endDay(passedOut = false) {
   // 10. 薪水
   payWages(sum);
   st.candidates = makeCandidates(st);
-  st.player.fx = 16.5; st.player.fy = 15.6; st.player.dir = 4;
-  G.player.fx = 16.5; G.player.fy = 15.6; G.player.dir = 4; cancelJobs();
+  // 每天早上都在自己的床上醒來
+  Object.assign(st.player, { fx: HOME_WAKE[0], fy: HOME_WAKE[1], dir: 3, scene: 'home' });
+  Object.assign(G.player, { fx: HOME_WAKE[0], fy: HOME_WAKE[1], dir: 3, scene: 'home', inBed: 1.6 });
+  cancelJobs();
   st.water = D.CAN_CAP[toolTier('can')];
   checkGoals();
   emit('newDay', sum);
@@ -828,6 +833,6 @@ function payWages(sum) {
 // ---------------------------------------------------------------- 存檔
 export function serialize() {
   const st = G.st;
-  st.player.fx = G.player.fx; st.player.fy = G.player.fy; st.player.dir = G.player.dir;
+  st.player.fx = G.player.fx; st.player.fy = G.player.fy; st.player.dir = G.player.dir; st.player.scene = G.player.scene;
   return JSON.stringify(st, (k, v) => (k.startsWith('_') ? undefined : v));
 }

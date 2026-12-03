@@ -7,6 +7,7 @@
 """
 import animalgen as ag
 import chargen as cg
+import homegen as hg
 import icongen as ig
 import mapgen
 import scenegen as sg
@@ -51,7 +52,9 @@ def animal_block():
 
 def object_block():
     out = {}
-    for name, o in sg.build_all().items():
+    objs = sg.build_all()
+    objs.update(hg.build_all())
+    for name, o in objs.items():
         cv0 = o['seasons'][0]
         out[name] = dict(ax=o['anchor'][0], ay=o['anchor'][1], w=cv0.w, h=cv0.h,
                          s=[cv.encode() for cv in o['seasons']])
@@ -67,6 +70,9 @@ def main():
     game['objects'] = object_block()
     game['icons'] = {k: v.encode(trim=False)[4] for k, v in ig.build_all().items()}
     game['map'] = mapgen.build()
+    game['home'] = dict(n=hg.ROOM, wallZ=hg.WALL_Z, winR=hg.WIN_R, winL=hg.WIN_L,
+                        furniture=[dict(id=f[0], spr=f[1], x=f[2], y=f[3], w=f[4], h=f[5], name=f[6]) for f in hg.FURNITURE])
+    hg.preview('home_interior_3x.png', 0, 3)
     p1 = write_json('sprites.json', game)
     full = dict(base)
     full['char'] = char_block([0, 1, 2])

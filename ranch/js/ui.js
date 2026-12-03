@@ -335,10 +335,10 @@ const PANELS = {
       <b>左鍵點地板</b>：走過去（點得遠會自動跑）。<br>
       <b>左鍵點東西</b>：走過去用手上的工具處理（鋤頭翻土、水壺澆水、斧頭砍樹⋯）。<br>
       <b>拿著工具按住左鍵拖曳</b>：一次排好好幾格，小人會一格一格做。<br>
-      <b>右鍵</b>：空手互動（打開動物資料、撿雞蛋、收成、打開出貨箱／飼料倉／農舍），或取消動作。<br>
+      <b>右鍵</b>：空手互動（打開動物資料、撿雞蛋、收成、打開出貨箱／飼料倉、進農舍），或取消動作。<br>
       <b>滾輪 / 數字鍵 1～7</b>：換工具。<b>WASD / 方向鍵</b>：直接走（按住 Shift 跑）。<b>Esc</b>：關視窗。<br>
       <b>右下 ＋／－</b>：放大縮小畫面。手機：點一下 = 左鍵，長按 = 右鍵。<br>
-      一天 6 分鐘（06:00 到隔天 02:00）。點農舍可以睡覺；撐到 02:00 會累倒。
+      一天 6 分鐘（06:00 到隔天 02:00），每天早上在家裡的床上醒來。點農舍或走到門口就能進屋，晚上回家上床睡覺；撐到 02:00 會累倒。
       </div>`;
     return ['☰ 選單', h];
   },
@@ -371,6 +371,17 @@ const PANELS = {
     return [(a.sp === 'chicken' ? '🐔 ' : a.sp === 'cow' ? '🐮 ' : a.sp === 'sheep' ? '🐑 ' : '🐷 ') + esc(a.name), h];
   },
 
+  // ---------------- 床（一天的結束）
+  bed() {
+    const st = G.st;
+    if (st.typhoonDay) {
+      return ['🛏️ 床', `<p>外面颱風呼呼地吹……今天就早點睡吧。</p><p class="muted">睡一覺，明天颱風就過去了。</p>
+        <div class="row"><button class="btn primary" data-sleep="1">😴 睡到明天</button><button class="btn" data-close="1">再待一下</button></div>`];
+    }
+    return ['🛏️ 床', `<p>現在 ${clock()}。要上床睡覺、結束今天嗎？</p><p class="muted">睡覺會補滿體力、結算出貨箱、存檔，明天早上在這張床上醒來。${st.time >= 24 * 60 ? '已經過半夜了，太晚睡隔天會比較累。' : ''}</p>
+        <div class="row"><button class="btn primary" data-sleep="1">😴 睡覺</button><button class="btn" data-close="1">還不要</button></div>`];
+  },
+
   // ---------------- 建築
   building({ b }) {
     const st = G.st;
@@ -379,10 +390,7 @@ const PANELS = {
       return ['🚧 ' + bd.name + '（施工中）', `<p>建築公司正在蓋，還要 <b>${b.days}</b> 天。</p><div class="bar"><i style="width:${(1 - b.days / b.total) * 100}%"></i></div>
         <div class="row" style="margin-top:8px">${b.rush ? '<span class="muted">已經加急</span>' : `<button class="btn" data-rush="${b.id}">加急（多付 ${money(bd.money)} 元，總工期 3 天）</button>`}</div>`];
     }
-    if (b.kind === 'farmhouse') {
-      return ['🏠 農舍', `<p>現在 ${clock()}。要睡覺結束今天嗎？</p><p class="muted">睡覺會補滿體力、結算出貨箱、存檔。${st.time >= 24 * 60 ? '已經過半夜了，太晚睡隔天會比較累。' : ''}</p>
-        <div class="row"><button class="btn primary" data-sleep="1">😴 睡覺</button><button class="btn" data-close="1">還不要</button></div>`];
-    }
+    if (b.kind === 'farmhouse') return PANELS.bed();
     if (b.kind === 'bin') {
       let h = '<p class="muted">放進出貨箱的東西，晚上睡覺時會賣掉換成錢。</p>';
       const binItems = Object.entries(st.bin);
@@ -417,7 +425,7 @@ const PANELS = {
     const st = G.st;
     const di = dateInfo();
     let h = '';
-    if (sum.passedOut) h += '<div class="box warn">😵 撐到半夜 2 點累倒了，被抬回農舍。</div>';
+    if (sum.passedOut) h += '<div class="box warn">😵 撐到半夜 2 點累倒了，被抬回家裡的床上。</div>';
     h += `<h3>出貨收入：${money(sum.income)} 元</h3>`;
     if (sum.sold.length) h += '<div class="grid">' + sum.sold.map(([id, n, p]) => `<div class="cell">${ic(D.ITEMS[id].icon)}<span>${D.ITEMS[id].name} ×${n}<br>${money(p)} 元</span></div>`).join('') + '</div>';
     if (sum.wages) h += `<p>今天早上付了員工薪水 ${money(sum.wages)} 元。</p>`;

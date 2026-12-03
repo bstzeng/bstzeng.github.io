@@ -11,6 +11,7 @@ import { UI, showToast, updateHUD, buildHotbar, selectTool, openPanel, closePane
 import { audioInit, sfx, music, isMuted, setMuted } from './audio.js';
 import { listSlots, saveGame, deleteSlot, exportSlot, importText, SLOTS } from './save.js';
 import { forecast } from './sched.js';
+import { lieDown, furnAt, DOOR_TILE, homeWalkable, inHome } from './home.js';
 
 const $ = s => document.querySelector(s);
 let mode = 'title';      // title | creator | game
@@ -22,7 +23,7 @@ on((type, p) => {
   switch (type) {
     case 'toast': showToast(p.msg, p.kind); break;
     case 'sfx': sfx(p); break;
-    case 'gain': floatText((p.x ?? G.player.fx) + (p.x !== undefined && Number.isInteger(p.x) ? .5 : 0), (p.y ?? G.player.fy) + (Number.isInteger(p.y) ? .5 : 0), '+' + p.n, D.ITEMS[p.item]?.icon); break;
+    case 'gain': if (p.who && p.who !== 'player' && inHome()) break; floatText((p.x ?? G.player.fx) + (p.x !== undefined && Number.isInteger(p.x) ? .5 : 0), (p.y ?? G.player.fy) + (Number.isInteger(p.y) ? .5 : 0), '+' + p.n, D.ITEMS[p.item]?.icon); break;
     case 'heart': floatText(p.fx, p.fy, '♥', null); break;
     case 'shake': shake(p.x, p.y); break;
     case 'goal': showToast('🏆 完成目標：' + p.name + (p.unlock ? '（解鎖「' + p.unlock + '」）' : ''), 'goal'); break;
@@ -30,7 +31,9 @@ on((type, p) => {
     case 'open':
       if (p.panel === 'animal') openPanel('animal', { a: p.a });
       if (p.panel === 'building') openPanel('building', { b: p.b });
+      if (p.panel === 'bed') openPanel('bed', {});
       break;
+    case 'scene': R.hover = null; $('#tip').hidden = true; fitZoom(); break;
     case 'passOut': sleep(true); break;
     case 'hour': refreshBadge(); break;
   }
@@ -47,24 +50,55 @@ function refreshBadge() {
   badge.title = '排班：必做的工作預計有 ' + fc.mustLeft + ' 件今天做不完';
 }
 
+// 屋裡和牧場各記各的縮放：屋裡自動放大到整個房間剛好塞得下
+const zoomFor = { farm: null, home: null };
+let zoomScene = null;
+function fitZoom() {
+  const scene = G.player ? G.player.scene : 'farm';
+  if (zoomScene === scene) return;
+  if (zoomScene) zoomFor[zoomScene] = R.zoom;
+  zoomScene = scene;
+  let z = zoomFor[scene];
+  if (!z) {
+    if (scene === 'home') { z = 1; while (z < 4 && innerWidth / (z + 1) >= 330 && innerHeight / (z + 1) >= 230) z++; }
+    else z = innerWidth >= 1500 ? 3 : 2;
+  }
+  if (z !== R.zoom) setZoom(z);
+}
+
 // ---------------------------------------------------------------- 睡覺、換日
+// 一天的結束一定回到床上：上床 → 畫面變暗 → 結算 → 天亮在床上醒來
+let sleeping = false;
 function sleep(passedOut = false) {
+  if (sleeping) return;
+  sleeping = true;
   G.paused = true;
+  lieDown();
   sfx('sleep');
-  const sum = endDay(passedOut);
-  resetSim();
-  saveGame();
-  UI.onClose = afterDayStart;
-  openPanel('summary', { sum });
-  for (const b of sum.births) sfx('baby');
+  if (passedOut) showToast('撐不住了……昏倒前被扛回床上', 'bad');
+  $('#fade').classList.add('on');
+  setTimeout(() => {
+    const sum = endDay(passedOut);
+    G.player.inBed = 1e9;
+    resetSim();
+    saveGame();
+    UI.onClose = afterDayStart;
+    openPanel('summary', { sum });
+    G.paused = true;
+    for (const b of sum.births) sfx('baby');
+  }, passedOut ? 1100 : 800);
 }
 function afterDayStart() {
+  sleeping = false;
+  fitZoom();
+  $('#fade').classList.remove('on');
+  G.player.inBed = 1.6;
   buildHotbar();
   refreshBadge();
   if (G.st.typhoonDay) { $('#typhoon').hidden = false; G.paused = true; }
   else G.paused = false;
 }
-$('#btnTyphoonSleep').onclick = () => { $('#typhoon').hidden = true; sleep(false); };
+$('#btnTyphoonSleep').onclick = () => { $('#typhoon').hidden = true; G.paused = false; };
 
 // ---------------------------------------------------------------- 標題
 function showTitle() {
@@ -121,6 +155,8 @@ function startTitleScene() {
   }
   G.slot = null;
   load(titleState);
+  G.player.scene = 'farm';
+  fitZoom();
   G.player.fx = 22; G.player.fy = 15;
 }
 
@@ -180,6 +216,10 @@ function startGame(slot, fresh) {
   G.slot = slot;
   load(st);
   resetSim();
+  sleeping = false;
+  $('#fade').classList.remove('on');
+  if (fresh) G.player.inBed = 2.2;
+  fitZoom();
   mode = 'game';
   $('#title').hidden = true; $('#creator').hidden = true; $('#hud').hidden = false;
   G.paused = false;
@@ -190,13 +230,14 @@ function startGame(slot, fresh) {
   if (fresh) {
     saveGame();
     showToast('歡迎來到' + fresh.name + '的牧場！先用鐮刀割草、鋤頭翻土，再種下蕪菁種子');
-    setTimeout(() => showToast('右邊「排班」「員工」可以雇人幫忙；點農舍睡覺結束一天'), 2800);
+    setTimeout(() => showToast('從門口走出去就是牧場。右邊「排班」「員工」可以雇人幫忙；晚上回家上床睡覺結束一天'), 2800);
   }
   if (st.typhoonDay) { $('#typhoon').hidden = false; G.paused = true; }
 }
 
 // ---------------------------------------------------------------- 建造模式
 function startBuild(kind) {
+  if (inHome()) { toast('先走出家門，才能在牧場上規劃建造', 'bad'); return; }
   if (kind === 'move') { R.ui.build = { kind: 'move', pickMove: true }; }
   else R.ui.build = { kind };
   G.paused = true;
@@ -260,6 +301,7 @@ cv.addEventListener('pointerdown', e => {
     longTimer = setTimeout(() => { if (down && !down.moved) { rightClick(down.x, down.y); down = null; } }, 450);
   }
   if (e.button === 2) { rightClick(e.clientX, e.clientY); down = null; return; }
+  if (inHome()) return;
   if (R.ui.build) {
     if (D.SMALL_BUILD[R.ui.build.kind]) { down.tiles = [[tx, ty]]; R.ui.build.drag = down.tiles; }
     return;
@@ -307,8 +349,34 @@ addEventListener('pointerup', e => {
   leftClick(d.x, d.y);
 });
 
+// 屋裡：點家具走過去用、點門口出門、點地板走過去
+function homeClick(cx, cy) {
+  const pk = pickAt(cx, cy);
+  const [tx, ty] = screenToTile(cx, cy);
+  if (pk && pk.kind === 'furn') { queueJob({ type: 'furn', f: pk.f }); return; }
+  if ((tx === DOOR_TILE[0] && (ty === DOOR_TILE[1] || ty === DOOR_TILE[1] - 1))) { queueJob({ type: 'exit' }); return; }
+  const f = furnAt(tx, ty);
+  if (f) { queueJob({ type: 'furn', f }); return; }
+  if (homeWalkable(tx, ty)) queueJob({ type: 'move', x: tx, y: ty });
+}
+function homeTip(e) {
+  const tip = $('#tip');
+  const pk = pickAt(e.clientX, e.clientY);
+  const { x, y } = R.hover;
+  let t = '';
+  const f = pk && pk.kind === 'furn' ? pk.f : furnAt(x, y);
+  if (f) t = `<b>${f.name}</b><br><span class="muted">${{ bed: '點一下：上床睡覺（結束今天）', armchair: '點一下：坐下來休息（每天一次，體力 +15）' }[f.id] || '點一下：看看'}</span>`;
+  else if (x === DOOR_TILE[0] && (y === DOOR_TILE[1] || y === DOOR_TILE[1] - 1)) t = '<b>門口</b><br><span class="muted">點一下：出門去牧場</span>';
+  if (!t) { tip.hidden = true; return; }
+  tip.innerHTML = t;
+  tip.hidden = false;
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + 'px';
+  tip.style.top = (e.clientY + 18) + 'px';
+}
+
 function leftClick(cx, cy) {
   const st = G.st;
+  if (inHome()) { homeClick(cx, cy); return; }
   const tool = D.TOOLS[st.tool].id;
   const pk = pickAt(cx, cy);
   let [tx, ty] = screenToTile(cx, cy);
@@ -317,6 +385,7 @@ function leftClick(cx, cy) {
     else openPanel('animal', { a: pk.a });
     return;
   }
+  if (pk && pk.kind === 'building' && pk.b.kind === 'farmhouse') { queueJob({ type: 'door' }); return; }
   if (pk && pk.kind === 'building') {
     if (!pk.b.done || ['farmhouse', 'bin', 'silo'].includes(pk.b.kind) || tool !== 'seeds' && tool !== 'can' && tool !== 'hoe' && tool !== 'sickle') { queueJob({ type: 'building', id: pk.b.id }); return; }
   }
@@ -332,7 +401,9 @@ function leftClick(cx, cy) {
 function rightClick(cx, cy) {
   const st = G.st;
   if (R.ui.build) { endBuild(); return; }
+  if (inHome()) { cancelJobs(); return; }
   const pk = pickAt(cx, cy);
+  if (pk && pk.kind === 'building' && pk.b.kind === 'farmhouse') { queueJob({ type: 'door' }); return; }
   let [tx, ty] = screenToTile(cx, cy);
   if (pk && pk.kind === 'animal') { openPanel('animal', { a: pk.a }); return; }
   if (pk && pk.kind === 'building') { queueJob({ type: 'building', id: pk.b.id }); return; }
@@ -349,6 +420,7 @@ function updateTip(e) {
   const tip = $('#tip');
   const st = G.st;
   if (!st || !R.hover || UI.open) { tip.hidden = true; return; }
+  if (inHome()) { homeTip(e); return; }
   const pk = pickAt(e.clientX, e.clientY);
   const { x, y } = R.hover;
   let t = '';
@@ -360,7 +432,7 @@ function updateTip(e) {
   } else if (pk && pk.kind === 'building') {
     const b = pk.b;
     const name = { farmhouse: '農舍', bin: '出貨箱' }[b.kind] || D.BUILDINGS[b.kind]?.name;
-    t = `<b>${name}</b>${b.done ? '' : '（施工中，還要 ' + b.days + ' 天）'}<br><span class="muted">${{ farmhouse: '點一下：睡覺', bin: '點一下：出貨', silo: '點一下：補飼料' }[b.kind] || ''}</span>`;
+    t = `<b>${name}</b>${b.done ? '' : '（施工中，還要 ' + b.days + ' 天）'}<br><span class="muted">${{ farmhouse: '點一下：進屋（晚上回家上床睡覺）', bin: '點一下：出貨', silo: '點一下：補飼料' }[b.kind] || ''}</span>`;
   } else if (inMap(x, y)) {
     const tx = pk && pk.kind === 'obj' ? pk.x : x, ty = pk && pk.kind === 'obj' ? pk.y : y;
     const o = objAt(tx, ty), c = cropAt(tx, ty);
@@ -417,8 +489,8 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { keys.delete(e.key.toLowerCase()); if (e.key === 'Shift') keys.delete('shift'); });
 addEventListener('blur', () => keys.clear());
 
-$('#bZoomIn').onclick = () => { setZoom(R.zoom + 1); sfx('click'); };
-$('#bZoomOut').onclick = () => { setZoom(R.zoom - 1); sfx('click'); };
+$('#bZoomIn').onclick = () => { setZoom(R.zoom + 1); zoomFor[zoomScene] = R.zoom; sfx('click'); };
+$('#bZoomOut').onclick = () => { setZoom(R.zoom - 1); zoomFor[zoomScene] = R.zoom; sfx('click'); };
 $('#bMute').onclick = () => { audioInit(); setMuted(!isMuted()); $('#bMute').textContent = isMuted() ? '🔇' : '🔊'; };
 
 // ---------------------------------------------------------------- 主迴圈
