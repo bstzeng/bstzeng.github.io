@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b2723">
+  <title>美術工坊 // 小小牧場主</title>
+  <meta name="description" content="小小牧場主的像素美術：三種等角鏡頭、八個方向、五層圖層、動物與四季場景物件。">
+  <link rel="stylesheet" href="fonts/pixel.css">
+  <link rel="stylesheet" href="ranch.css">
+  <style>
+    html, body { overflow: auto; height: auto; touch-action: auto; user-select: auto; -webkit-user-select: auto; background: #2b3a24; }
+    main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    header.top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    header.top h1 { font-size: 24px; margin: 0; }
+    section.wood h2 { font-size: 18px; }
+    .ctl { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 6px 0 10px; }
+    .ctl label { display: inline-flex; gap: 4px; align-items: center; }
+    .ctl select { background: #fff6e0; border: 2px solid var(--ink); padding: 2px 4px; }
+    .grid { display: grid; gap: 6px; overflow-x: auto; }
+    .cell { background: #cfe8a8; border: 2px solid var(--ink2); display: flex; flex-direction: column; align-items: center; padding: 4px 2px 2px; }
+    .cell canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+    .cell small { font-size: 12px; color: var(--ink2); white-space: nowrap; }
+    .rowhead { display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; white-space: nowrap; }
+    .objs { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    .objs .cell { justify-content: flex-end; min-height: 120px; }
+    .steps { display: grid; gap: 12px; }
+    .steps figure { margin: 0; }
+    .steps img { max-width: 100%; image-rendering: pixelated; border: 2px solid var(--ink2); background: #fff; display: block; }
+    .steps figcaption { margin-top: 4px; color: var(--ink2); }
+    p.note { margin: 4px 0; color: var(--ink2); line-height: 1.6; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="top wood">
+    <h1>🎨 美術工坊</h1>
+    <div class="row"><a class="btn" href="index.html">回到牧場</a><a class="btn" href="../">回首頁</a></div>
+  </header>
+
+  <section class="wood">
+    <h2>STEP 2–4　牧場主：五層 × 八方向 × 三種鏡頭</h2>
+    <p class="note">畫格 18×24、錨點在腳底中間（紅點）。只畫右側五個方向，左側三個是鏡射。五層共用同一套畫格，輪廓線最後沿整體外形加。遊戲裡只用「斜俯視」。</p>
+    <div class="ctl" id="charCtl"></div>
+    <div class="grid" id="charGrid"></div>
+  </section>
+
+  <section class="wood">
+    <h2>動物：八方向</h2>
+    <div class="ctl" id="animCtl"></div>
+    <div class="grid" id="animGrid"></div>
+  </section>
+
+  <section class="wood">
+    <h2>STEP 5　場景物件（四季各重畫一次）</h2>
+    <p class="note">一格 32×16 菱形，場景像素和角色像素一樣大。</p>
+    <div class="ctl" id="objCtl"></div>
+    <div class="grid objs" id="objGrid"></div>
+  </section>
+
+  <section class="wood">
+    <h2>Python 產生的原圖</h2>
+    <p class="note">這些圖由 <code>ranch/tools/</code> 裡的 Python 腳本產生（一格一色、不用漸層和半透明）。</p>
+    <div class="steps" id="steps"></div>
+  </section>
+</main>
+
+<script type="module">
+import { loadSprites, decode, obj, animalFrame } from './js/sprites.js';
+
+const D = await loadSprites('art/sprites.json');
+const C = await (await fetch('art/chars_all.json')).json();
+const ch = C.char;
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const DIR_ZH = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'];
+const ACT_ZH = { stand: '站立', walk: '走路', run: '跑步', eat: '吃東西', sleep: '睡覺' };
+const SP_ZH = { chicken: '雞', cow: '牛', sheep: '羊', pig: '豬' };
+const SEASON_ZH = ['春', '夏', '秋', '冬'];
+
+function sel(parent, label, opts, value, onChange) {
+  const l = document.createElement('label');
+  l.textContent = label + ' ';
+  const s = document.createElement('select');
+  opts.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; s.appendChild(o); });
+  s.value = value;
+  s.onchange = () => onChange(s.value);
+  l.appendChild(s);
+  parent.appendChild(l);
+  return s;
+}
+function check(parent, label, value, onChange) {
+  const l = document.createElement('label');
+  const c = document.createElement('input');
+  c.type = 'checkbox'; c.checked = value;
+  c.onchange = () => onChange(c.checked);
+  l.append(c, label);
+  parent.appendChild(l);
+}
+function cell(canvas, caption) {
+  const d = document.createElement('div');
+  d.className = 'cell';
+  d.appendChild(canvas);
+  if (caption) { const s = document.createElement('small'); s.textContent = caption; d.appendChild(s); }
+  return d;
+}
+
+// ---------------------------------------------------------------- 角色
+const S = { action: 'walk', look: { skin: 1, hair: 0, hairc: 0, shirt: 0, pants: 0, acc: 1 },
+  layers: { skin: true, eyes: true, cloth: true, hair: true, acc: true, outline: true }, anchor: true, play: true, f: 0 };
+const ZOOM = 5;
+const cc = document.getElementById('charCtl');
+sel(cc, '動作', Object.keys(ch.actions).map(a => [a, ACT_ZH[a] + '（' + ch.actions[a] + ' 格）']), S.action, v => { S.action = v; S.f = 0; });
+sel(cc, '髮型', ch.hairStyles.map((n, i) => [i, n]), 0, v => S.look.hair = +v);
+sel(cc, '髮色', ch.pal.hairs.map((_, i) => [i, '髮色 ' + (i + 1)]), 0, v => S.look.hairc = +v);
+sel(cc, '膚色', ch.pal.skins.map((_, i) => [i, '膚色 ' + (i + 1)]), 1, v => S.look.skin = +v);
+sel(cc, '上衣', ch.pal.shirts.map((_, i) => [i, '上衣 ' + (i + 1)]), 0, v => S.look.shirt = +v);
+sel(cc, '褲子', ch.pal.pants.map((_, i) => [i, '褲子 ' + (i + 1)]), 0, v => S.look.pants = +v);
+sel(cc, '配件', ch.accTypes.map((n, i) => [i, n]), 1, v => S.look.acc = +v);
+const cl = document.createElement('div'); cl.className = 'ctl'; cc.after(cl);
+[['skin', '膚色層'], ['eyes', '眼睛層'], ['cloth', '衣服層'], ['hair', '頭髮層'], ['acc', '配件層'], ['outline', '輪廓線']]
+  .forEach(([k, n]) => check(cl, n, true, v => S.layers[k] = v));
+check(cl, '錨點', true, v => S.anchor = v);
+check(cl, '播放', true, v => S.play = v);
+
+const charCanvases = [];
+const cg = document.getElementById('charGrid');
+cg.style.gridTemplateColumns = 'auto repeat(8, ' + (ch.w * ZOOM + 8) + 'px)';
+cg.appendChild(document.createElement('div'));
+DIR_ZH.forEach(n => { const h = document.createElement('div'); h.className = 'rowhead'; h.style.justifyContent = 'center'; h.textContent = n; cg.appendChild(h); });
+ch.cams.forEach((name, ci) => {
+  const h = document.createElement('div'); h.className = 'rowhead'; h.textContent = name; cg.appendChild(h);
+  for (let d = 0; d < 8; d++) {
+    const cv = document.createElement('canvas');
+    cv.width = ch.w * ZOOM; cv.height = ch.h * ZOOM;
+    charCanvases.push({ cv, cam: String(ci), d });
+    cg.appendChild(cell(cv, d >= 5 ? '鏡射' : ''));
+  }
+});
+
+function drawChar(t) {
+  const { cv, cam, d } = t;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const mirror = ch.mirror[d] !== undefined;
+  const src = mirror ? ch.mirror[d] : d;
+  const n = ch.actions[S.action];
+  const fr = ch.frames[cam][String(src)][S.action][S.f % n];
+  const L = S.look, P = ch.pal, w = ch.w, h = ch.h;
+  const pal = {
+    skin: P.skins[L.skin].map(hex), eyes: P.eye.map(hex),
+    cloth: [...P.shirts[L.shirt], ...P.pants[L.pants], P.shoe].map(hex),
+    hair: P.hairs[L.hairc].map(hex), acc: L.acc ? P.acc[L.acc].map(hex) : [],
+  };
+  const order = [['skin', 'skin'], ['eyes', 'eyes'], ['cloth', 'cloth'], ['hair' + L.hair, 'hair']];
+  if (L.acc) order.push(['acc' + L.acc, 'acc']);
+  const col = new Array(w * h).fill(null);
+  const shape = new Uint8Array(w * h);
+  for (const [lk, pk] of order) {
+    const codes = decode(fr[lk], w, h);
+    for (let i = 0; i < codes.length; i++) if (codes[i]) {
+      shape[i] = 1;
+      if (S.layers[pk]) col[i] = pal[pk][codes[i] - 1];
+    }
+  }
+  const ol = hex(P.outline);
+  const put = (x, y, c) => { ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.fillRect((mirror ? w - 1 - x : x) * ZOOM, y * ZOOM, ZOOM, ZOOM); };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (col[i]) put(x, y, col[i]);
+    else if (!shape[i] && S.layers.outline &&
+      ((x > 0 && shape[i - 1]) || (x < w - 1 && shape[i + 1]) || (y > 0 && shape[i - w]) || (y < h - 1 && shape[i + w]))) put(x, y, ol);
+  }
+  if (S.anchor) {
+    ctx.fillStyle = '#e0303a';
+    ctx.fillRect(ch.ax * ZOOM - 2, ch.ay * ZOOM - 4, 4, 4);
+  }
+}
+
+// ---------------------------------------------------------------- 動物
+const A = { sp: 'chicken', variant: 'adult', action: 'walk', f: 0 };
+const AZ = 4;
+const ac = document.getElementById('animCtl');
+const ag = document.getElementById('animGrid');
+let varSel;
+sel(ac, '動物', Object.keys(D.animals).map(k => [k, SP_ZH[k] || k]), A.sp, v => { A.sp = v; if (!D.animals[v][A.variant]) A.variant = 'adult'; buildVariant(); layoutAnim(); });
+const vh = document.createElement('span'); ac.appendChild(vh);
+sel(ac, '動作', Object.keys(D.animalActions).map(a => [a, ACT_ZH[a] + '（' + D.animalActions[a] + ' 格）']), A.action, v => { A.action = v; A.f = 0; });
+function buildVariant() {
+  vh.innerHTML = '';
+  const vs = ['adult', 'baby', 'sheared'].filter(v => D.animals[A.sp][v]);
+  varSel = sel(vh, '樣子', vs.map(v => [v, { adult: '大隻', baby: '寶寶', sheared: '剪過毛' }[v]]), A.variant, v => A.variant = v);
+}
+buildVariant();
+let animCanvases = [];
+function layoutAnim() {
+  const a = D.animals[A.sp];
+  ag.innerHTML = '';
+  ag.style.gridTemplateColumns = 'repeat(8, ' + (a.w * AZ + 8) + 'px)';
+  animCanvases = [];
+  for (let d = 0; d < 8; d++) {
+    const cv = document.createElement('canvas');
+    cv.width = a.w * AZ; cv.height = a.h * AZ;
+    animCanvases.push({ cv, d });
+    ag.appendChild(cell(cv, DIR_ZH[d]));
+  }
+}
+layoutAnim();
+function drawAnim(t) {
+  const fr = animalFrame(A.sp, A.variant, A.action, A.f % D.animalActions[A.action], t.d);
+  const ctx = t.cv.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, t.cv.width, t.cv.height);
+  ctx.drawImage(fr.cv, 0, 0, fr.w * AZ, fr.h * AZ);
+}
+
+// ---------------------------------------------------------------- 場景物件
+const O = { season: 0 };
+const og = document.getElementById('objGrid');
+sel(document.getElementById('objCtl'), '季節', SEASON_ZH.map((n, i) => [i, n]), 0, v => { O.season = +v; drawObjs(); });
+function drawObjs() {
+  og.innerHTML = '';
+  for (const name of Object.keys(D.objects)) {
+    if (name.startsWith('cursor')) continue;
+    const o = obj(name, O.season);
+    const z = o.w > 60 || o.h > 60 ? 1 : 2;
+    const cv = document.createElement('canvas');
+    cv.width = o.w * z; cv.height = o.h * z;
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(o.cv, 0, 0, o.w * z, o.h * z);
+    og.appendChild(cell(cv, name));
+  }
+}
+drawObjs();
+
+// ---------------------------------------------------------------- 原圖
+const STEPS = [
+  ['step1_man_10x.png', 'STEP 1　18×24 畫格、18 格高的小人、錨點在腳底中間（10 倍放大）', 'step1_man_1x.png'],
+  ['step2_layers_10x.png', 'STEP 2　五張圖層（膚色、眼睛、衣服、頭髮、配件）與站立 2／走路 6／跑步 8 格', 'step2_layers_1x.png'],
+  ['step3_dirs_10x.png', 'STEP 3　八個方向，每 45 度一個，順時針；左側用鏡射', 'step3_dirs_1x.png'],
+  ['step4_cams_10x.png', 'STEP 4　平視、斜俯視、高俯視：鏡頭越高，身體和腿越短，頭頂露出越多', 'step4_cams_1x.png'],
+  ['step5_ranch_2x.png', 'STEP 5　等角小牧場（一格 32×16 菱形）', 'step5_ranch_1x.png'],
+  ['step5_seasons.png', '四季對照', null],
+  ['step5_occlusion_4x.png', '遮擋測試：小人走到農舍後面會被擋住', null],
+];
+const st = document.getElementById('steps');
+for (const [img, cap, one] of STEPS) {
+  const f = document.createElement('figure');
+  f.innerHTML = `<img src="art/${img}" alt="" loading="lazy"><figcaption>${cap}${one ? `　<a href="art/${one}">1 倍原圖</a>` : ''}</figcaption>`;
+  st.appendChild(f);
+}
+
+// ---------------------------------------------------------------- 動畫
+let last = 0;
+function loop(t) {
+  if (t - last > 140) {
+    last = t;
+    if (S.play) { S.f++; A.f++; }
+    charCanvases.forEach(drawChar);
+    animCanvases.forEach(drawAnim);
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
