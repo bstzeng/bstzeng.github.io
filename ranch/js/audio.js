@@ -86,6 +86,7 @@ export function sfx(name) {
     case 'sleep': [784, 659, 523, 392].forEach((f, i) => tone(f, .3, 'triangle', .15, i * .2)); break;
     case 'baby': [659, 784, 988, 1319].forEach((f, i) => tone(f, .15, 'sine', .18, i * .09)); break;
     case 'step': tone(120, .03, 'triangle', .05); break;
+    case 'door': tone(180, .06, 'triangle', .2); tone(140, .08, 'triangle', .2, .07); noise(.05, .15, 1200, .02); break;
   }
 }
 

@@ -5,6 +5,8 @@ import {
   objAt, cropAt, penAt, penInfo, inMap, rnd, pick, ENTRANCE, depositFeed, inv, addItem, checkGoals, animalAct,
 } from './game.js';
 import { genTasks, pickNext, nearestWater } from './sched.js';
+import { findPath } from './path.js';
+import { home, homeWalkable, enterHome, exitHome, getUp, useFurniture, farmDoor, DOOR_TILE } from './home.js';
 
 const N = D.N;
 export function dirFrom(dx, dy) {
@@ -59,6 +61,10 @@ function jobTarget(job) {
 }
 
 function reached(job, p) {
+  if (job.type === 'door') {
+    const d = farmDoor();
+    return !p.path && d && d.tiles.some(([x, y]) => Math.floor(p.fx) === x && Math.floor(p.fy) === y);
+  }
   if (job.type === 'move') return Math.floor(p.fx) === job.x && Math.floor(p.fy) === job.y;
   if (job.type === 'building') {
     const b = G.st.buildings.find(x => x.id === job.id);
@@ -74,6 +80,11 @@ function reached(job, p) {
 }
 
 function planPath(job, p) {
+  if (job.type === 'door') {
+    const d = farmDoor();
+    if (!d) return null;
+    return pathTo(p.fx, p.fy, (x, y) => d.tiles.some(t => t[0] === x && t[1] === y), d.x, d.y);
+  }
   if (job.type === 'move') return pathTo(p.fx, p.fy, (x, y) => x === job.x && y === job.y, job.x, job.y);
   if (job.type === 'building') {
     const b = G.st.buildings.find(x => x.id === job.id);
@@ -98,7 +109,7 @@ function doPlayerJob(job) {
     }
     const collectOnly = acts.every(a => a[2] === 'collect');
     const cost = collectOnly || acts.every(a => a[2] === 'refill') ? 0 : toolCost(tool);
-    if (st.stamina < cost) { toast('太累了！回農舍睡覺補體力', 'bad'); cancel(); return; }
+    if (st.stamina < cost) { toast('太累了！回家上床睡覺補體力', 'bad'); cancel(); return; }
     st.stamina = Math.max(0, st.stamina - cost);
     for (const [x, y, act] of acts) {
       if (act === 'water' && st.water <= 0) { toast('水壺空了，點池塘裝水', 'bad'); break; }
@@ -127,6 +138,8 @@ function doPlayerJob(job) {
   } else if (job.type === 'building') {
     const b = st.buildings.find(x => x.id === job.id);
     if (b) emit('open', { panel: 'building', b });
+  } else if (job.type === 'door') {
+    enterHome();
   }
 }
 function cancel() { const p = G.player; p.queue = []; p.job = null; p.path = null; }
@@ -134,6 +147,7 @@ function cancel() { const p = G.player; p.queue = []; p.job = null; p.path = nul
 function updatePlayer(dt) {
   const p = G.player;
   const st = G.st;
+  if (p.scene === 'home') { updatePlayerHome(dt); return; }
   if (p.swing) { p.swing.t -= dt; if (p.swing.t <= 0) p.swing = null; }
   // 鍵盤移動（WASD / 方向鍵）：畫面上下左右
   let kx = 0, ky = 0;
@@ -157,6 +171,9 @@ function updatePlayer(dt) {
     const d = dirFrom(kx, ky);
     if (d !== null) p.dir = d;
     animate(p, keys.has('shift') ? 'run' : 'walk', dt);
+    // 往農舍門口走過去 → 進屋
+    const door = farmDoor();
+    if (door && vy < 0 && Math.abs(p.fx - door.x) < .65 && p.fy < door.y + .4 && p.fy > door.y - .1) enterHome();
     return;
   }
   if (p.busy > 0) {
@@ -196,6 +213,86 @@ function updatePlayer(dt) {
     return;
   }
   animate(p, 'stand', dt);
+}
+
+// ---------------------------------------------------------------- 玩家（屋裡）
+function homePass(x, y) { return homeWalkable(x, y); }
+function planHome(job, p) {
+  const n = home().n + 1;
+  const sx = Math.floor(p.fx), sy = Math.floor(p.fy);
+  let goal, hx, hy;
+  if (job.type === 'exit') { goal = (x, y) => x === DOOR_TILE[0] && y === DOOR_TILE[1]; [hx, hy] = DOOR_TILE; }
+  else if (job.type === 'furn') {
+    const f = job.f;
+    goal = (x, y) => homeWalkable(x, y) && !(x === DOOR_TILE[0] && y === DOOR_TILE[1]) &&
+      x >= f.x - 1 && x <= f.x + f.w && y >= f.y - 1 && y <= f.y + f.h;
+    hx = f.x; hy = f.y;
+  } else { goal = (x, y) => x === job.x && y === job.y; hx = job.x; hy = job.y; }
+  if (goal(sx, sy)) return [];
+  return findPath(n, homePass, sx, sy, goal, hx, hy, 800);
+}
+function updatePlayerHome(dt) {
+  const p = G.player;
+  p.swing = null;
+  let kx = 0, ky = 0;
+  if (keys.has('w') || keys.has('arrowup')) { kx -= 1; ky -= 1; }
+  if (keys.has('s') || keys.has('arrowdown')) { kx += 1; ky += 1; }
+  if (keys.has('a') || keys.has('arrowleft')) { kx -= 1; ky += 1; }
+  if (keys.has('d') || keys.has('arrowright')) { kx += 1; ky -= 1; }
+  // 剛醒來：在床上躺一下，按鍵或點地板就起床
+  if (p.inBed > 0) {
+    if (kx || ky || p.queue.length) getUp();
+    else { p.inBed -= dt; if (p.inBed <= 0) getUp(); return; }
+  }
+  if (kx || ky) {
+    p.queue = []; p.job = null; p.path = null;
+    const l = Math.hypot(kx, ky);
+    const sp = (keys.has('shift') ? D.RUN_SPEED : D.WALK_SPEED) * 0.6;
+    const vx = kx / l * sp * dt, vy = ky / l * sp * dt;
+    const ok = (nx, ny) => {
+      const r = .22;
+      for (const [ox, oy] of [[-r, -r], [r, -r], [-r, r], [r, r]]) if (!homeWalkable(Math.floor(nx + ox), Math.floor(ny + oy))) return false;
+      return true;
+    };
+    if (ok(p.fx + vx, p.fy + vy)) { p.fx += vx; p.fy += vy; }
+    else if (ok(p.fx + vx, p.fy)) p.fx += vx;
+    else if (ok(p.fx, p.fy + vy)) p.fy += vy;
+    const d = dirFrom(kx, ky);
+    if (d !== null) p.dir = d;
+    animate(p, 'walk', dt);
+    if (p.fy > home().n - .1) exitHome();
+    return;
+  }
+  if (p.busy > 0) {
+    p.busy -= dt;
+    animate(p, 'stand', dt);
+    if (p.busy <= 0) { const j = p.job; p.job = null; if (j && j.type === 'furn') useFurniture(j.f); }
+    return;
+  }
+  if (!p.job && p.queue.length) { p.job = p.queue.shift(); p.path = null; p.tried = false; }
+  const job = p.job;
+  if (!job) { animate(p, 'stand', dt); return; }
+  if (!p.path) {
+    if (p.tried) {
+      // 走到了
+      p.job = null;
+      if (job.type === 'exit') { exitHome(); return; }
+      if (job.type === 'furn') {
+        const f = job.f;
+        const d = dirFrom(f.x + f.w / 2 - p.fx, f.y + f.h / 2 - p.fy);
+        if (d !== null) p.dir = d;
+        p.job = job; p.busy = .15; p.tried = false;
+      }
+      animate(p, 'stand', dt);
+      return;
+    }
+    p.path = planHome(job, p);
+    p.tried = true;
+    if (!p.path) { p.job = null; toast('走不過去', 'bad'); return; }
+    if (!p.path.length) { p.path = null; return; }
+  }
+  stepAlong(p, D.WALK_SPEED * .8, dt, homePass);
+  animate(p, 'walk', dt);
 }
 
 // ---------------------------------------------------------------- 員工
@@ -450,7 +547,7 @@ export function update(dt) {
   if (!st || G.paused) return;
   dt = Math.min(dt, 0.1);
   st.playMs += dt * 1000;
-  if (st.typhoonDay) return;
+  if (st.typhoonDay) { updatePlayer(dt); return; }
   st.time += dt * D.MIN_PER_SEC;
   if (st.time >= D.DAY_END) {
     st.time = D.DAY_END;

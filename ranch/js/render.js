@@ -1,6 +1,7 @@
 // 等角渲染：地塊 → 由遠到近排序的物件（建築切成 16px 直條）→ 天氣 → 晝夜
 import * as D from './data.js';
-import { obj, fenceSprite, charFrame, animalFrame, icon } from './sprites.js';
+import { obj, fenceSprite, charFrame, animalFrame, icon, data as spriteData, decode, lookKey } from './sprites.js';
+import { home, homeWalkable, PILLOW, DOOR_TILE } from './home.js';
 import { G, dateInfo, objAt, cropAt, cropStage, ground, idx, inMap, animalVariant, buildingAt, areaTiles, tileAction, canPlace, toolTier } from './game.js';
 
 const N = D.N;
@@ -104,8 +105,10 @@ export function draw(dt) {
   R.t += dt;
   const ctx = R.ctx;
   const p = G.player;
+  if (p.scene === 'home') { drawHome(dt); return; }
   const [pwx, pwy] = [(p.fx - p.fy) * 16, (p.fx + p.fy) * 8];
   const tx = pwx, ty = pwy - 10;
+  if (R._scene !== 'farm') { R.camX = tx; R.camY = ty; R._scene = 'farm'; }
   R.camX += (tx - R.camX) * Math.min(1, dt * 8);
   R.camY += (ty - R.camY) * Math.min(1, dt * 8);
   R.camX = Math.round(R.camX); R.camY = Math.round(R.camY);
@@ -360,15 +363,217 @@ function drawNight(ctx) {
   }
 }
 
+// ---------------------------------------------------------------- 屋裡
+function quadPath(ctx, pts) {
+  ctx.beginPath();
+  pts.forEach(([x, y, z], i) => { const [sx, sy] = W2S(x, y); i ? ctx.lineTo(sx, sy - z) : ctx.moveTo(sx, sy - z); });
+  ctx.closePath();
+}
+function drawHome(dt) {
+  const st = G.st;
+  const ctx = R.ctx;
+  const p = G.player;
+  const H = home();
+  const n = H.n;
+  // 鏡頭：房間放得下就固定在中間，放不下才跟著人走
+  const fits = R.W >= 300 && R.H >= 200;
+  const cx = fits ? n / 2 : p.fx, cy = fits ? n / 2 : p.fy;
+  const tx = (cx - cy) * 16, ty = (cx + cy) * 8 - (fits ? 18 : 10);
+  if (R._scene !== 'home') { R.camX = tx; R.camY = ty; R._scene = 'home'; }
+  R.camX += (tx - R.camX) * Math.min(1, dt * 8);
+  R.camY += (ty - R.camY) * Math.min(1, dt * 8);
+  R.camX = Math.round(R.camX); R.camY = Math.round(R.camY);
+  const s = dateInfo().season;
+  ctx.fillStyle = '#2a1d18';
+  ctx.fillRect(0, 0, R.W, R.H);
+  const [ox, oy] = W2S(0, 0);
+  const room = obj('home_room', s);
+  ctx.drawImage(room.cv, ox - room.ax, oy - room.ay);
+  const day = st.time >= 7 * 60 && st.time < 17 * 60;
+  const sunny = st.weather === 'sun' && !st.typhoonDay;
+  if (day && sunny) { const sp = obj('home_sun'); ctx.drawImage(sp.cv, ox - sp.ax, oy - sp.ay); }
+  // 窗外：晚上變暗、下雨下雪
+  drawWindows(ctx, H);
+  // 地板上的游標
+  const hv = R.hover;
+  if (hv && !p.inBed && homeWalkable(hv.x, hv.y) && !(hv.x === DOOR_TILE[0] && hv.y === DOOR_TILE[1])) {
+    const [sx, sy] = W2S(hv.x, hv.y);
+    ctx.drawImage(obj('cursor').cv, sx - 16, sy);
+  }
+  const list = [];
+  const add = (depth, cv, x, y, extra) => list.push({ depth, cv, x, y, ...extra });
+  for (const f of H.furniture) {
+    const spr = obj(f.spr);
+    const b = { id: 'home_' + f.id, x: f.x, y: f.y, w: f.w, h: f.h };
+    const [sx, sy] = W2S(f.x, f.y);
+    const layers = [spr];
+    if (f.id === 'fireplace') layers.push(obj('home_fire' + (Math.floor(R.t * 5) % 2)));
+    if (f.id === 'bed') layers.push(null, obj('home_blanket'));
+    layers.forEach((L, i) => {
+      if (!L) {
+        // 睡覺時：頭放在枕頭上（棉被蓋在上面）
+        if (!p.inBed) return;
+        const head = sleepingHead(st.look);
+        const [hx, hy] = W2S(PILLOW[0], PILLOW[1]);
+        add(f.x + f.w - 1 + f.y + f.h + i * .001, head.cv, hx - head.ax - 3, hy - 13 - 13, { sx: 0, sw: head.w, sh: 13, head: true });
+        return;
+      }
+      if (i === 2) {
+        // 棉被整張一起畫，才蓋得住枕頭上的頭
+        add(f.x + f.w - 1 + f.y + f.h + .002, L.cv, sx - L.ax, sy - L.ay, { pick: { kind: 'furn', f } });
+        return;
+      }
+      for (const strip of strips(b, L)) add(strip.depth + i * .001, L.cv, sx - L.ax + strip.sx, sy - L.ay, { sx: strip.sx, sw: strip.w, sh: L.h, pick: { kind: 'furn', f } });
+    });
+  }
+  if (!p.inBed) {
+    const [sx, sy] = W2S(p.fx, p.fy);
+    const spr = charFrame(st.look, p.dir, p.action || 'stand', p.frame || 0);
+    add(p.fx + p.fy + .01, spr.cv, sx - spr.ax, sy - spr.ay, {});
+  }
+  list.sort((a, b) => a.depth - b.depth);
+  R.picks = [];
+  for (const d of list) {
+    if (d.head) ctx.drawImage(d.cv, 0, 0, d.sw, d.sh, d.x, d.y, d.sw, d.sh);
+    else if (d.sw !== undefined) ctx.drawImage(d.cv, d.sx, 0, d.sw, d.sh, d.x, d.y, d.sw, d.sh);
+    else ctx.drawImage(d.cv, d.x, d.y);
+    if (d.pick) R.picks.push(d);
+  }
+  const front = obj('home_front');
+  ctx.drawImage(front.cv, ox - front.ax, oy - front.ay);
+  if (p.inBed) {
+    const ic = miniIcon('zz');
+    const [hx, hy] = W2S(PILLOW[0], PILLOW[1]);
+    ctx.drawImage(ic, hx + 6, hy - 34 + Math.round(Math.sin(R.t * 3) * 2));
+  }
+  drawHomeLight(ctx, H);
+  drawFloats(ctx, dt);
+}
+
+// 睡著的臉：把眼睛換成閉起來的一條線
+let headCache = { key: null, c: null };
+function sleepingHead(look) {
+  const k = lookKey(look);
+  if (headCache.key === k) return headCache.c;
+  const base = charFrame({ ...look, acc: 0 }, 4, 'stand', 0);
+  const ch = spriteData().char;
+  const cv = document.createElement('canvas');
+  cv.width = base.w; cv.height = base.h;
+  const x = cv.getContext('2d');
+  x.drawImage(base.cv, 0, 0);
+  const eyes = decode(ch.frames['1']['4'].stand[0].eyes, ch.w, ch.h);
+  const skin = ch.pal.skins[look.skin];
+  const pupils = [];
+  for (let i = 0; i < eyes.length; i++) if (eyes[i] === 1) pupils.push([i % ch.w, Math.floor(i / ch.w)]);
+  x.fillStyle = skin[0];
+  for (const [px, py] of pupils) x.fillRect(px, py, 1, 1);
+  const low = new Map();
+  for (const [px, py] of pupils) low.set(px, Math.max(low.get(px) ?? -1, py));
+  x.fillStyle = ch.pal.outline;
+  for (const [px, py] of low) x.fillRect(px, py, 1, 1);
+  headCache = { key: k, c: { cv, ax: base.ax, ay: base.ay, w: base.w, h: base.h } };
+  return headCache.c;
+}
+
+// 窗戶玻璃的位置：右後牆 (y=0) 和左後牆 (x=0)
+function windowQuads(H) {
+  const [xa, xb, za, zb] = H.winR, [ya, yb, wa, wb] = H.winL;
+  return [
+    [[xa, 0, za], [xb, 0, za], [xb, 0, zb], [xa, 0, zb]],
+    [[0, ya, wa], [0, yb, wa], [0, yb, wb], [0, ya, wb]],
+  ];
+}
+function drawWindows(ctx, H) {
+  const st = G.st;
+  const t = st.time;
+  const dark = t >= 20 * 60 ? .85 : t >= 17 * 60 ? (t - 17 * 60) / 180 * .85 : t < 6.5 * 60 ? .5 : 0;
+  const quads = windowQuads(H);
+  ctx.save();
+  for (const q of quads) {
+    quadPath(ctx, q);
+    ctx.clip();
+    if (st.typhoonDay || st.weather === 'rain' || st.weather === 'snow') {
+      ctx.globalAlpha = st.typhoonDay ? .55 : .3;
+      ctx.fillStyle = '#3a4a6a';
+      ctx.fillRect(0, 0, R.W, R.H);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = st.weather === 'snow' ? '#ffffff' : '#d7eef8';
+      const fast = st.typhoonDay ? 3 : 1;
+      for (let i = 0; i < 24; i++) {
+        const [sx, sy] = W2S(q[0][0], q[0][1]);
+        const x = sx - 30 + ((i * 37 + R.t * 9 * fast * (st.weather === 'snow' ? .3 : 1)) % 60);
+        const y = sy - q[2][2] + ((i * 23 + R.t * (st.weather === 'snow' ? 8 : 60) * fast) % 22);
+        ctx.fillRect(Math.round(x), Math.round(y), 1, st.weather === 'snow' ? 1 : 3);
+      }
+    }
+    if (dark > 0) {
+      ctx.globalAlpha = dark;
+      ctx.fillStyle = '#1c2340';
+      ctx.fillRect(0, 0, R.W, R.H);
+      ctx.globalAlpha = 1;
+      if (dark > .6) {
+        ctx.fillStyle = '#fff6e0';
+        const [sx, sy] = W2S(q[0][0], q[0][1]);
+        for (let i = 0; i < 5; i++) ctx.fillRect(sx - 20 + (i * 13) % 34, sy - q[2][2] + 2 + (i * 7) % 9, 1, 1);
+      }
+    }
+    ctx.restore();
+    ctx.save();
+  }
+  ctx.restore();
+}
+
+// 屋裡的光：傍晚以後整體偏暖偏暗，壁爐和檯燈周圍亮一圈
+function drawHomeLight(ctx, H) {
+  const st = G.st;
+  const a = nightAlpha(st.time);
+  const morning = st.time < 7 * 60 ? (7 * 60 - st.time) / 60 * 0.15 : 0;
+  if (morning > 0) {
+    ctx.globalAlpha = morning;
+    ctx.fillStyle = '#ffb070';
+    ctx.fillRect(0, 0, R.W, R.H);
+    ctx.globalAlpha = 1;
+  }
+  const gloom = (st.weather === 'rain' || st.weather === 'snow' || st.typhoonDay) ? .25 : 0;
+  const t = Math.min(1, a / 0.6 * .8 + gloom);
+  if (t <= 0) return;
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = `rgb(${Math.round(255 - t * 120)},${Math.round(255 - t * 150)},${Math.round(255 - t * 160)})`;
+  ctx.fillRect(0, 0, R.W, R.H);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.save();
+  const n = H.n, z = H.wallZ;
+  quadPath(ctx, [[-.3, -.3, z], [n, -.3, z], [n + .3, 0, 0], [n + .3, n + .3, 0], [0, n + .3, 0], [-.3, n, z]]);
+  ctx.clip();
+  const flick = Math.sin(R.t * 9) * .5 + Math.sin(R.t * 23) * .3;
+  const glow = (wx, wy, z, r, col, k) => {
+    const [sx, sy] = W2S(wx, wy);
+    for (let i = 3; i >= 1; i--) {
+      ctx.globalAlpha = k * t * .07 * (4 - i);
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.ellipse(sx, sy - z, r * i / 3 * 2, r * i / 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  glow(1.0, 6.0, 4, 34 + flick, '#ff9a40', 1.2);
+  glow(.45, 3.5, 20, 22, '#ffd070', 1);
+  ctx.globalAlpha = 1;
+  ctx.restore();
+  ctx.globalCompositeOperation = 'source-over';
+}
+
 // ---------------------------------------------------------------- 飄字
 export function floatText(fx, fy, text, iconName) {
-  R.floats.push({ fx, fy, text, icon: iconName, t: 0 });
+  R.floats.push({ fx, fy, text, icon: iconName, t: 0, scene: G.player ? G.player.scene : 'farm' });
 }
 function drawFloats(ctx, dt) {
   ctx.font = '12px "Fusion Pixel 12px Proportional Traditional Chinese", monospace';
   ctx.textBaseline = 'top';
   R.floats = R.floats.filter(f => (f.t += dt) < 1.4);
+  const scene = G.player ? G.player.scene : 'farm';
   for (const f of R.floats) {
+    if ((f.scene || 'farm') !== scene) continue;
     const [sx, sy] = W2S(f.fx, f.fy);
     const y = Math.round(sy - 30 - f.t * 16);
     let x = sx - 10;

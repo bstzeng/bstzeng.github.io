@@ -168,3 +168,7 @@ img.ic.s { width: 16px; height: 16px; }
   .task .ctrl { grid-column: 1 / -1; }
   h1 { font-size: 28px; }
 }
+
+/* 睡覺時畫面慢慢變暗 */
+.fade { position: fixed; inset: 0; background: #120c0a; opacity: 0; pointer-events: none; transition: opacity .7s ease; z-index: 20; }
+.fade.on { opacity: 1; pointer-events: auto; }
