@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#3b2723">
+  <title>小小牧場主 // NEON LAB</title>
+  <meta name="description" content="等角像素風牧場經營：種菜、養雞牛羊豬、動物會生寶寶、補飼料，農場上每件事都能雇人做，排班系統會預估哪些工作做不完。">
+  <link rel="stylesheet" href="fonts/pixel.css">
+  <link rel="stylesheet" href="ranch.css">
+</head>
+<body>
+  <canvas id="game" aria-label="牧場畫面"></canvas>
+
+  <!-- 標題畫面 -->
+  <section id="title" class="screen">
+    <div class="wood title-box">
+      <h1>小小牧場主</h1>
+      <p class="sub">種菜・養動物・雇人幫忙・每天 6 分鐘</p>
+      <div id="slots"></div>
+      <div class="row center">
+        <button class="btn" id="btnImport">匯入存檔</button>
+        <a class="btn" href="workshop.html">美術工坊</a>
+        <a class="btn" href="../">回首頁</a>
+      </div>
+      <input type="file" id="fileImport" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <!-- 捏人 -->
+  <section id="creator" class="screen" hidden>
+    <div class="wood creator-box">
+      <h2>捏一個牧場主</h2>
+      <div class="creator-grid">
+        <div class="preview"><canvas id="cPreview" width="18" height="24"></canvas><button class="btn small" id="cTurn">↻ 轉身</button></div>
+        <div id="cOptions"></div>
+      </div>
+      <label class="name-row">名字 <input id="cName" maxlength="8" value="牧場主"></label>
+      <div class="row center">
+        <button class="btn" id="cBack">返回</button>
+        <button class="btn" id="cRandom">隨機</button>
+        <button class="btn primary" id="cStart">開始經營！</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 遊戲中 HUD -->
+  <div id="hud" hidden>
+    <div class="wood hud-date">
+      <div id="hDate"></div>
+      <div class="hud-row"><span id="hTime"></span><span id="hWeather"></span></div>
+      <div class="hud-row"><span class="coin"></span><b id="hMoney"></b></div>
+      <div class="stamina" title="體力"><i id="hStamina"></i><span id="hStaminaTxt"></span></div>
+      <div id="hExtra" class="hud-extra"></div>
+    </div>
+    <nav class="side">
+      <button class="sbtn" data-open="shop"><b>🏪</b><span>商店</span></button>
+      <button class="sbtn" data-open="build"><b>🔨</b><span>建造</span></button>
+      <button class="sbtn" data-open="sched"><b>📋</b><span>排班</span><em id="schedBadge" hidden></em></button>
+      <button class="sbtn" data-open="staff"><b>👥</b><span>員工</span></button>
+      <button class="sbtn" data-open="inv"><b>🎒</b><span>背包</span></button>
+      <button class="sbtn" data-open="goals"><b>🏆</b><span>目標</span></button>
+      <button class="sbtn" data-open="menu"><b>☰</b><span>選單</span></button>
+    </nav>
+    <div class="zoom">
+      <button class="sbtn mini" id="bZoomIn" aria-label="放大">＋</button>
+      <button class="sbtn mini" id="bZoomOut" aria-label="縮小">－</button>
+      <button class="sbtn mini" id="bMute" aria-label="聲音">🔊</button>
+    </div>
+    <div id="seedbar" class="wood seedbar" hidden></div>
+    <div id="hotbar" class="hotbar"></div>
+    <div id="buildBanner" class="wood banner" hidden></div>
+  </div>
+
+  <div id="tip" class="tip" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal" class="modal" hidden>
+    <div class="wood panel" role="dialog">
+      <header><h2 id="mTitle"></h2><button class="x" id="mClose" aria-label="關閉">✕</button></header>
+      <div id="mBody" class="mbody"></div>
+    </div>
+  </div>
+  <div id="typhoon" class="screen typhoon" hidden>
+    <div class="wood title-box">
+      <h2>🌀 颱風天</h2>
+      <p>外面風雨太大，今天不能出門。員工也放假（不用付薪水）。</p>
+      <p>明天起來，地上會多出石塊和斷枝，有些作物可能會被吹走。</p>
+      <button class="btn primary" id="btnTyphoonSleep">睡到明天</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
