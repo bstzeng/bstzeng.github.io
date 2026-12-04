@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="光年之旅">
+  <title>光年之旅 // NEON LAB</title>
+  <meta name="description" content="用真實的天文距離飛行：從國際太空站出發，飛越太陽系，一路到 20 光年內的恆星和系外行星。行星位置是今天的真實排列。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 宇宙飛行畫面"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="cockpit" aria-hidden="true">
+    <i class="cf tl"></i><i class="cf tr"></i><i class="cf bl"></i><i class="cf br"></i>
+    <div class="reticle"></div>
+  </div>
+  <div id="vecMark" class="vec-mark" aria-hidden="true"></div>
+
+  <div id="hud" class="hidden">
+    <!-- 左上：速度 -->
+    <section class="panel speed" id="pSpeed">
+      <p class="cap">速度 <span id="refName" class="ref"></span></p>
+      <p class="big" id="spMain">0</p>
+      <p class="sub" id="spSub"></p>
+      <div class="thr" title="油門（W / S）"><div class="thr-fill" id="thrFill"></div><span class="thr-ticks"></span></div>
+      <p class="state" id="spState">手動駕駛</p>
+    </section>
+
+    <!-- 右上：目標 -->
+    <section class="panel target" id="pTarget">
+      <p class="cap">目標 <kbd>Tab</kbd></p>
+      <h2 id="tName">—</h2>
+      <p class="en" id="tEn"></p>
+      <dl class="tdata">
+        <dt>距離</dt><dd id="tDist">—</dd>
+        <dt>光要走</dt><dd id="tLight">—</dd>
+        <dt>預計到達</dt><dd id="tEta">—</dd>
+      </dl>
+      <div class="tbtns">
+        <button class="hb" id="bInfo" title="資訊（I）">ⓘ 資訊</button>
+        <button class="hb" id="bFace" title="對準（F）">◎ 對準</button>
+        <button class="hb go" id="bGo" title="自動駕駛（G）">➤ 飛往</button>
+      </div>
+      <button class="hb land" id="bLand" hidden>⬇ 降落看看</button>
+    </section>
+
+    <!-- 自動駕駛 -->
+    <section class="panel auto" id="pAuto" hidden>
+      <p class="cap">自動駕駛 → <b id="aTarget"></b></p>
+      <div class="abar"><div id="aFill"></div></div>
+      <p class="sub" id="aInfo"></p>
+      <div class="tbtns">
+        <button class="hb" id="bFaster">⏩ 加速</button>
+        <button class="hb" id="bSkip">⏭ 跳過</button>
+        <button class="hb" id="bCancel">✕ 取消</button>
+      </div>
+    </section>
+
+    <!-- 下方：時間 -->
+    <section class="panel time" id="pTime">
+      <div class="tline"><span id="clock">—</span><span id="rateName" class="rate">即時</span></div>
+      <div class="tbtns">
+        <button class="hb" id="bSlower" title="時間變慢（Shift+T）">◀</button>
+        <button class="hb" id="bNow" title="回到現在">現在</button>
+        <button class="hb" id="bFaster2" title="時間加快（T）">▶</button>
+      </div>
+    </section>
+
+    <!-- 工具列 -->
+    <nav class="tools" id="tools">
+      <button class="tb" id="bMap" title="地圖（M）"><b>⌖</b><span>地圖</span></button>
+      <button class="tb" id="bTour" title="導覽"><b>✦</b><span>導覽</span></button>
+      <button class="tb" id="bView" title="切換視角（V）"><b>◫</b><span>視角</span></button>
+      <button class="tb" id="bCons" title="星座連線（C）"><b>✧</b><span>星座</span></button>
+      <button class="tb" id="bOrbits" title="軌道線（O）"><b>◯</b><span>軌道</span></button>
+      <button class="tb" id="bLabels" title="標籤（L）"><b>A</b><span>標籤</span></button>
+      <button class="tb" id="bSnd" title="聲音"><b>♪</b><span>聲音</span></button>
+      <button class="tb" id="bSet" title="設定"><b>⚙</b><span>設定</span></button>
+      <button class="tb" id="bHelp" title="說明（?）"><b>?</b><span>說明</span></button>
+      <button class="tb" id="bFull" title="全螢幕"><b>⛶</b><span>全螢幕</span></button>
+    </nav>
+
+    <!-- 觸控用油門 -->
+    <div class="touch-thr" id="touchThr">
+      <span>油門</span>
+      <input type="range" id="thrSlider" min="0" max="1000" value="0" orient="vertical" aria-label="油門">
+      <button class="hb" id="bStop">停</button>
+    </div>
+
+    <!-- 地圖模式資訊 -->
+    <section class="panel mapinfo" id="pMap" hidden>
+      <p class="cap">地圖模式 <kbd>M</kbd></p>
+      <p id="mapScale" class="big2"></p>
+      <p class="sub">拖曳旋轉、滾輪或雙指縮放、點名稱選擇目標</p>
+      <div class="tbtns">
+        <button class="hb" id="bMapSun">太陽系</button>
+        <button class="hb" id="bMapStars">附近恆星</button>
+        <button class="hb" id="bMapFocus">以目標為中心</button>
+        <button class="hb" id="bMapShip">我的位置</button>
+      </div>
+    </section>
+
+    <!-- 導覽旁白 -->
+    <section class="panel narr" id="pNarr" hidden>
+      <p class="cap" id="nLabel"></p>
+      <h3 id="nTitle"></h3>
+      <p id="nText"></p>
+      <p class="sub mono" id="nExtra"></p>
+      <div class="tbtns">
+        <button class="hb" id="bNext">下一站 ⏭</button>
+        <button class="hb" id="bEndTour">結束導覽</button>
+      </div>
+    </section>
+
+    <div id="toasts" aria-live="polite"></div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <!-- 降落畫面 -->
+  <div id="landUI" hidden>
+    <div class="panel landcap">
+      <p class="cap" id="lLabel">地表</p>
+      <p id="lText"></p>
+      <p class="sub" id="lSub"></p>
+      <button class="hb go" id="bLeave">⬆ 返回軌道</button>
+    </div>
+  </div>
+
+  <!-- 資訊卡 -->
+  <div class="modal" id="mInfo" hidden>
+    <div class="card info">
+      <button class="x" data-close>✕</button>
+      <p class="cap" id="iType"></p>
+      <h2 id="iName"></h2>
+      <p class="en" id="iEn"></p>
+      <p class="badge" id="iBadge" hidden></p>
+      <dl class="facts" id="iFacts"></dl>
+      <p id="iText"></p>
+      <p class="sys" id="iSys"></p>
+      <div class="tbtns"><button class="hb go" id="iGo">➤ 飛往</button><button class="hb" data-close>關閉</button></div>
+    </div>
+  </div>
+
+  <!-- 導覽選單 -->
+  <div class="modal" id="mTour" hidden>
+    <div class="card">
+      <button class="x" data-close>✕</button>
+      <p class="cap">導覽模式</p>
+      <h2>選一條路線</h2>
+      <div class="tourlist" id="tourList"></div>
+    </div>
+  </div>
+
+  <!-- 設定 -->
+  <div class="modal" id="mSet" hidden>
+    <div class="card">
+      <button class="x" data-close>✕</button>
+      <p class="cap">設定</p>
+      <h2>飛行與畫面</h2>
+      <label class="row">畫質
+        <select id="sQuality"><option value="auto">自動</option><option value="low">低（手機）</option><option value="mid">中</option><option value="high">高</option></select>
+      </label>
+      <p class="sub">畫質會在重新載入後套用。</p>
+      <label class="row"><input type="checkbox" id="sSafety" checked> 安全限速（靠近星球時自動減速）</label>
+      <label class="row"><input type="checkbox" id="sInvert"> 滑鼠上下反轉</label>
+      <label class="row">滑鼠靈敏度 <input type="range" id="sSens" min="2" max="30" value="10"></label>
+      <label class="row"><input type="checkbox" id="sBelts" checked> 顯示小行星帶與古柏帶</label>
+      <p class="credits">
+        星球貼圖：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>（CC BY 4.0）<br>
+        星表：<a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG Database v4.1</a>（CC BY-SA 4.0）<br>
+        星座連線：<a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>（BSD）<br>
+        行星位置：NASA JPL 近似軌道要素；月球：Meeus 公式
+      </p>
+    </div>
+  </div>
+
+  <!-- 說明 -->
+  <div class="modal" id="mHelp" hidden>
+    <div class="card help">
+      <button class="x" data-close>✕</button>
+      <p class="cap">操作說明</p>
+      <h2>怎麼飛</h2>
+      <div class="cols">
+        <div>
+          <h4>電腦</h4>
+          <ul>
+            <li><kbd>點擊畫面</kbd> 鎖定滑鼠，用滑鼠轉向（<kbd>Esc</kbd> 放開）</li>
+            <li><kbd>W</kbd> / <kbd>S</kbd> 油門加減（按住）・<kbd>X</kbd> 停下</li>
+            <li><kbd>A</kbd> / <kbd>D</kbd> 左右翻滾・方向鍵也能轉向</li>
+            <li><kbd>Tab</kbd> 選擇畫面中央附近的天體</li>
+            <li><kbd>G</kbd> 自動駕駛飛往目標・<kbd>F</kbd> 對準目標</li>
+            <li><kbd>M</kbd> 地圖・<kbd>V</kbd> 視角・<kbd>I</kbd> 資訊</li>
+            <li><kbd>T</kbd> 時間加快・<kbd>Shift</kbd>+<kbd>T</kbd> 變慢</li>
+            <li><kbd>C</kbd> 星座・<kbd>O</kbd> 軌道・<kbd>L</kbd> 標籤・<kbd>H</kbd> 隱藏介面</li>
+          </ul>
+        </div>
+        <div>
+          <h4>手機／平板</h4>
+          <ul>
+            <li>點星球名稱選擇目標，按「飛往」自動駕駛</li>
+            <li>抵達後，用手指拖曳環繞觀看，雙指縮放</li>
+            <li>右側的油門可以手動飛行，拖曳畫面轉向</li>
+            <li>「地圖」可以從太陽系一路縮小到附近恆星</li>
+          </ul>
+          <h4>關於真實</h4>
+          <ul>
+            <li>距離、大小都是真實比例；行星是今天的真實位置</li>
+            <li>超光速是遊戲的妥協，畫面上會標示「光速 × N」</li>
+            <li>接近光速時，星空會因相對論效應往前方集中、變藍</li>
+            <li>系外行星的外觀都是藝術想像</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 開始畫面 -->
+  <div class="overlay" id="ovStart">
+    <div class="card start">
+      <p class="cap">LIGHT-YEAR · VOYAGE</p>
+      <h1>光年之旅</h1>
+      <p class="lead">用真實的天文距離飛行。從國際太空站出發，越過月球、行星、古柏帶，一路飛到 20 光年內的恆星。</p>
+      <ul class="facts-start">
+        <li>行星位置是<b>今天</b>的真實排列</li>
+        <li>星空來自 2.5 萬顆真實恆星的 3D 位置</li>
+        <li>39 個鄰近恆星系統、43 顆已知與候選的系外行星</li>
+      </ul>
+      <p class="loading" id="loading">載入星表中…</p>
+      <button class="start-btn" id="bStart" hidden>開始旅程</button>
+      <p class="sub">建議使用電腦，手機也可以玩（以點選目的地、自動駕駛為主）</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

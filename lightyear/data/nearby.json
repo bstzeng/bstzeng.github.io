@@ -1,0 +1,344 @@
+{
+  "_note": "20 光年內的恆星系統。座標為 J2000 赤經赤緯，距離單位光年；星等為從地球看到的目視星等。聯星軌道與行星資料取自公開文獻的近似值；行星外觀皆為藝術想像。",
+  "systems": [
+    {
+      "id": "alphacen", "name": "半人馬座α", "en": "Alpha Centauri", "ra": "14 39 36.5", "dec": "-60 50 02", "dist": 4.37,
+      "info": "離太陽最近的恆星系統之一，由兩顆和太陽很像的恆星 A、B 互相繞轉，週期約 80 年。從這裡回頭看，太陽會是仙后座裡一顆 0.5 等的亮星。",
+      "binary": { "P": 79.91, "a": 23.52, "e": 0.518, "tp": 1955.66, "q": 0.84, "i": 79.2, "node": 205.0, "w": 232.0 },
+      "stars": [
+        { "id": "alphacena", "name": "半人馬座α A", "en": "Rigil Kentaurus", "spect": "G2V", "R": 1.22, "T": 5790, "mass": 1.08, "V": 0.01,
+          "info": "光譜型和太陽一樣是 G2，但稍大稍亮。是全天第三亮的恆星（和 B 合在一起看）。" },
+        { "id": "alphacenb", "name": "半人馬座α B", "en": "Toliman", "spect": "K1V", "R": 0.86, "T": 5260, "mass": 0.91, "V": 1.33,
+          "info": "比太陽略小、略橘的 K 型星。和 A 最近時只隔 11 AU（約土星到太陽的距離），最遠 36 AU。" }
+      ]
+    },
+    {
+      "id": "proxima", "name": "比鄰星", "en": "Proxima Centauri", "ra": "14 29 43.0", "dec": "-62 40 46", "dist": 4.246,
+      "info": "離太陽最近的恆星，4.246 光年。它是一顆暗淡的紅矮星，肉眼看不到。它以約 55 萬年的週期，在 1.3 萬 AU 外繞著半人馬座α A、B 轉。",
+      "stars": [
+        { "id": "proximastar", "name": "比鄰星", "en": "Proxima Centauri", "spect": "M5.5Ve", "R": 0.154, "T": 3042, "mass": 0.122, "V": 11.13,
+          "info": "直徑只有太陽的 15%，亮度不到太陽的千分之二，卻常常爆發強烈的閃焰。" }
+      ],
+      "planets": [
+        { "id": "proximab", "name": "比鄰星 b", "en": "Proxima b", "star": "proximastar", "a": 0.0485, "P": 11.186, "mass": 1.07, "status": "confirmed", "kind": "rocky",
+          "info": "2016 年發現，質量約 1.07 個地球，位在恆星的「可居住帶」內。一年只有 11.2 天，而且可能潮汐鎖定：一面永遠白天，一面永遠黑夜。" },
+        { "id": "proximad", "name": "比鄰星 d", "en": "Proxima d", "star": "proximastar", "a": 0.02886, "P": 5.122, "mass": 0.26, "status": "confirmed", "kind": "rocky",
+          "info": "2022 年確認，質量只有地球的四分之一，是用徑向速度法找到最輕的行星之一。" },
+        { "id": "proximac", "name": "比鄰星 c", "en": "Proxima c", "star": "proximastar", "a": 1.49, "P": 1928, "mass": 7, "status": "candidate", "kind": "neptune",
+          "info": "候選行星：2019 年提出，至今仍有爭議，可能是一顆寒冷的超級地球或迷你海王星。" }
+      ]
+    },
+    {
+      "id": "barnard", "name": "巴納德星", "en": "Barnard's Star", "ra": "17 57 48.5", "dec": "+04 41 36", "dist": 5.96,
+      "info": "第二近的恆星系統，也是天空中「跑」得最快的恆星：每年在天球上移動 10.3 角秒，大約 180 年移動一個滿月的寬度。2024–2025 年確認有 4 顆小型岩石行星。",
+      "stars": [
+        { "id": "barnardstar", "name": "巴納德星", "en": "Barnard's Star", "spect": "M4V", "R": 0.187, "T": 3195, "mass": 0.162, "V": 9.51,
+          "info": "一顆約 100 億歲的老紅矮星，比太陽老一倍。" }
+      ],
+      "planets": [
+        { "id": "barnardd", "name": "巴納德星 d", "en": "Barnard d", "star": "barnardstar", "a": 0.0188, "P": 2.340, "mass": 0.26, "status": "confirmed", "kind": "rocky", "info": "四顆行星裡最靠內的一顆，一年只有 2.3 天。" },
+        { "id": "barnardb", "name": "巴納德星 b", "en": "Barnard b", "star": "barnardstar", "a": 0.0229, "P": 3.154, "mass": 0.37, "status": "confirmed", "kind": "rocky", "info": "2024 年發現，質量約地球的三分之一，表面溫度估計約 125°C。" },
+        { "id": "barnardc", "name": "巴納德星 c", "en": "Barnard c", "star": "barnardstar", "a": 0.0274, "P": 4.124, "mass": 0.34, "status": "confirmed", "kind": "rocky", "info": "2025 年和 d、e 一起確認。" },
+        { "id": "barnarde", "name": "巴納德星 e", "en": "Barnard e", "star": "barnardstar", "a": 0.0381, "P": 6.739, "mass": 0.19, "status": "confirmed", "kind": "rocky", "info": "質量只有地球的 19%，是用徑向速度法發現最輕的系外行星之一。" }
+      ]
+    },
+    {
+      "id": "luhman16", "name": "盧曼 16", "en": "Luhman 16", "ra": "10 49 18.7", "dec": "-53 19 10", "dist": 6.5,
+      "info": "最近的棕矮星，2013 年才被發現。兩顆棕矮星互相繞轉，表面有像木星一樣的雲帶和天氣。",
+      "binary": { "P": 27.5, "a": 3.5, "e": 0.34, "tp": 2016.0, "q": 0.83, "i": 80, "node": 130, "w": 130 },
+      "stars": [
+        { "id": "luhman16a", "name": "盧曼 16 A", "en": "Luhman 16 A", "spect": "L7.5", "R": 0.085, "T": 1350, "mass": 0.033, "V": 23.3, "info": "棕矮星：質量不夠大，無法穩定燃燒氫，介於行星和恆星之間。" },
+        { "id": "luhman16b", "name": "盧曼 16 B", "en": "Luhman 16 B", "spect": "T0.5", "R": 0.083, "T": 1210, "mass": 0.028, "V": 24.0, "info": "表面有快速變化的雲層，亮度會在幾小時內明顯改變。" }
+      ]
+    },
+    {
+      "id": "wise0855", "name": "WISE 0855", "en": "WISE 0855-0714", "ra": "08 55 10.8", "dec": "-07 14 42", "dist": 7.43,
+      "info": "已知最冷的棕矮星，表面溫度約 −20°C，比地球的北極還冷，大氣裡可能有水冰雲。",
+      "stars": [
+        { "id": "wise0855star", "name": "WISE 0855", "en": "WISE 0855-0714", "spect": "Y4", "R": 0.09, "T": 285, "mass": 0.006, "V": 30, "info": "質量只有 3–10 個木星，幾乎不發可見光，只能用紅外線看到。" }
+      ]
+    },
+    {
+      "id": "wolf359", "name": "沃夫 359", "en": "Wolf 359", "ra": "10 56 29.2", "dec": "+07 00 53", "dist": 7.86,
+      "info": "最暗、最小的近鄰恆星之一。科幻迷可能聽過它：《星艦迷航記》裡有一場以它為名的著名戰役。",
+      "stars": [
+        { "id": "wolf359star", "name": "沃夫 359", "en": "Wolf 359", "spect": "M6V", "R": 0.144, "T": 2800, "mass": 0.11, "V": 13.51, "info": "亮度只有太陽的千分之一左右，而且是活躍的閃焰星。" }
+      ]
+    },
+    {
+      "id": "lalande21185", "name": "拉蘭德 21185", "en": "Lalande 21185", "ra": "11 03 20.2", "dec": "+35 58 12", "dist": 8.31,
+      "info": "北半球天空中最亮的紅矮星，用小望遠鏡就看得到。",
+      "stars": [
+        { "id": "lalandestar", "name": "拉蘭德 21185", "en": "Lalande 21185", "spect": "M2V", "R": 0.39, "T": 3550, "mass": 0.39, "V": 7.52, "info": "質量約太陽的 39%，是一顆安靜的紅矮星。" }
+      ],
+      "planets": [
+        { "id": "lalandeb", "name": "拉蘭德 21185 b", "en": "Lalande 21185 b", "star": "lalandestar", "a": 0.0788, "P": 12.95, "mass": 2.7, "status": "confirmed", "kind": "super", "info": "質量約 2.7 個地球的超級地球，表面溫度估計約 100°C。" },
+        { "id": "lalandec", "name": "拉蘭德 21185 c", "en": "Lalande 21185 c", "star": "lalandestar", "a": 2.94, "P": 2946, "mass": 13.6, "status": "confirmed", "kind": "neptune", "info": "外側一顆類似海王星大小的冰冷行星，一年約 8 年。" }
+      ]
+    },
+    {
+      "id": "sirius", "name": "天狼星", "en": "Sirius", "ra": "06 45 08.9", "dec": "-16 42 58", "dist": 8.60,
+      "info": "夜空中最亮的恆星（−1.46 等）。旁邊有一顆白矮星伴星天狼星 B，兩者每 50 年互繞一圈。",
+      "binary": { "P": 50.13, "a": 19.8, "e": 0.592, "tp": 1994.57, "q": 0.495, "i": 136.3, "node": 45.4, "w": 149.2 },
+      "stars": [
+        { "id": "siriusa", "name": "天狼星 A", "en": "Sirius A", "spect": "A1V", "R": 1.71, "T": 9940, "mass": 2.06, "V": -1.46, "info": "質量是太陽的 2 倍，亮度是 25 倍，發出偏藍的白光。" },
+        { "id": "siriusb", "name": "天狼星 B", "en": "Sirius B", "spect": "DA2", "R": 0.0084, "T": 25200, "mass": 1.02, "V": 8.44, "info": "白矮星：質量和太陽差不多，卻只有地球大小。一茶匙的物質重達好幾噸。" }
+      ]
+    },
+    {
+      "id": "uvceti", "name": "鯨魚座 UV", "en": "Luyten 726-8", "ra": "01 39 01.3", "dec": "-17 57 01", "dist": 8.79,
+      "info": "一對紅矮星聯星。B 星（鯨魚座 UV）是「閃焰星」這類天體的原型：幾分鐘內亮度可以暴增好幾倍。",
+      "binary": { "P": 26.28, "a": 5.4, "e": 0.62, "tp": 2014.3, "q": 0.95, "i": 128, "node": 140, "w": 285 },
+      "stars": [
+        { "id": "uvcetia", "name": "BL Ceti", "en": "Luyten 726-8 A", "spect": "M5.5V", "R": 0.14, "T": 2670, "mass": 0.10, "V": 12.54, "info": "一顆非常小的紅矮星。" },
+        { "id": "uvcetib", "name": "UV Ceti", "en": "Luyten 726-8 B", "spect": "M6V", "R": 0.14, "T": 2650, "mass": 0.10, "V": 12.99, "info": "1948 年曾在 20 秒內變亮 75 倍。" }
+      ]
+    },
+    {
+      "id": "ross154", "name": "羅斯 154", "en": "Ross 154", "ra": "18 49 49.4", "dec": "-23 50 10", "dist": 9.70,
+      "info": "位在人馬座方向的紅矮星，大約 15.7 萬年後會來到離太陽只有 6.4 光年的地方。",
+      "stars": [ { "id": "ross154star", "name": "羅斯 154", "en": "Ross 154", "spect": "M3.5V", "R": 0.24, "T": 3340, "mass": 0.18, "V": 10.43, "info": "年輕而活躍的紅矮星。" } ]
+    },
+    {
+      "id": "ross248", "name": "羅斯 248", "en": "Ross 248", "ra": "23 41 55.0", "dec": "+44 10 30", "dist": 10.3,
+      "info": "正朝太陽靠近中：約 3.6 萬年後，它會取代比鄰星，成為離太陽最近的恆星（約 3 光年）。航海家 2 號約 4 萬年後會從它附近 1.7 光年處經過。",
+      "stars": [ { "id": "ross248star", "name": "羅斯 248", "en": "Ross 248", "spect": "M6V", "R": 0.16, "T": 2800, "mass": 0.14, "V": 12.29, "info": "暗淡的紅矮星。" } ]
+    },
+    {
+      "id": "epseri", "name": "波江座ε", "en": "Epsilon Eridani", "ra": "03 32 55.8", "dec": "-09 27 30", "dist": 10.47,
+      "info": "一顆年輕的類太陽恆星（約 4–8 億歲），周圍有類似太陽系小行星帶和古柏帶的塵埃環，還有一顆木星大小的行星。",
+      "stars": [ { "id": "epseristar", "name": "波江座ε", "en": "Epsilon Eridani", "spect": "K2V", "R": 0.735, "T": 5084, "mass": 0.82, "V": 3.73, "info": "肉眼可見，是最早被搜尋外星訊號的目標之一（1960 年奧茲瑪計畫）。" } ],
+      "planets": [
+        { "id": "epserib", "name": "波江座ε b", "en": "Epsilon Eridani b", "star": "epseristar", "a": 3.48, "P": 2690, "mass": 209, "status": "confirmed", "kind": "gas", "info": "約 0.66 個木星質量的氣體巨行星，軌道和木星差不多，一年約 7.4 年。" }
+      ]
+    },
+    {
+      "id": "lacaille9352", "name": "拉卡伊 9352", "en": "Lacaille 9352", "ra": "23 05 52.0", "dec": "-35 51 11", "dist": 10.72,
+      "info": "南魚座方向的紅矮星，有兩顆超級地球。",
+      "stars": [ { "id": "lacaille9352star", "name": "拉卡伊 9352", "en": "Lacaille 9352", "spect": "M0.5V", "R": 0.47, "T": 3670, "mass": 0.48, "V": 7.34, "info": "第一顆被直接量到直徑的紅矮星。" } ],
+      "planets": [
+        { "id": "lacaille9352b", "name": "拉卡伊 9352 b", "en": "Lacaille 9352 b", "star": "lacaille9352star", "a": 0.068, "P": 9.26, "mass": 4.2, "status": "confirmed", "kind": "super", "info": "超級地球，離恆星很近，表面很熱。" },
+        { "id": "lacaille9352c", "name": "拉卡伊 9352 c", "en": "Lacaille 9352 c", "star": "lacaille9352star", "a": 0.120, "P": 21.78, "mass": 7.6, "status": "confirmed", "kind": "super", "info": "質量約 7.6 個地球。" }
+      ]
+    },
+    {
+      "id": "ross128", "name": "羅斯 128", "en": "Ross 128", "ra": "11 47 44.4", "dec": "+00 48 16", "dist": 11.0,
+      "info": "一顆非常安靜、很少閃焰的紅矮星，對附近的行星比較友善。",
+      "stars": [ { "id": "ross128star", "name": "羅斯 128", "en": "Ross 128", "spect": "M4V", "R": 0.197, "T": 3192, "mass": 0.17, "V": 11.13, "info": "約 7.9 萬年後會成為離太陽最近的恆星之一。" } ],
+      "planets": [
+        { "id": "ross128b", "name": "羅斯 128 b", "en": "Ross 128 b", "star": "ross128star", "a": 0.0496, "P": 9.866, "mass": 1.4, "status": "confirmed", "kind": "rocky", "info": "溫和的岩石行星，平衡溫度估計在 −60°C 到 20°C 之間，是最可能適合生命的近鄰行星之一。" }
+      ]
+    },
+    {
+      "id": "61cyg", "name": "天鵝座 61", "en": "61 Cygni", "ra": "21 06 53.9", "dec": "+38 44 58", "dist": 11.4,
+      "info": "人類第一顆量出距離的恆星：1838 年白塞耳用視差法量到它，第一次證明恆星離我們有多遠。",
+      "binary": { "P": 678, "a": 84, "e": 0.40, "tp": 1709, "q": 0.90, "i": 51, "node": 178, "w": 149 },
+      "stars": [
+        { "id": "61cyga", "name": "天鵝座 61 A", "en": "61 Cygni A", "spect": "K5V", "R": 0.665, "T": 4526, "mass": 0.70, "V": 5.21, "info": "橘色的 K 型星，肉眼勉強可見。" },
+        { "id": "61cygb", "name": "天鵝座 61 B", "en": "61 Cygni B", "spect": "K7V", "R": 0.595, "T": 4077, "mass": 0.63, "V": 6.03, "info": "比 A 更小更紅，兩者相隔約 84 AU。" }
+      ]
+    },
+    {
+      "id": "procyon", "name": "南河三", "en": "Procyon", "ra": "07 39 18.1", "dec": "+05 13 30", "dist": 11.46,
+      "info": "小犬座最亮的星，和天狼星、參宿四組成「冬季大三角」。它也有一顆白矮星伴星。",
+      "binary": { "P": 40.84, "a": 15.0, "e": 0.407, "tp": 1967.97, "q": 0.40, "i": 31.1, "node": 97.3, "w": 92.2 },
+      "stars": [
+        { "id": "procyona", "name": "南河三 A", "en": "Procyon A", "spect": "F5IV-V", "R": 2.05, "T": 6530, "mass": 1.50, "V": 0.37, "info": "正在離開主序帶、慢慢膨脹的恆星，亮度約太陽的 7 倍。" },
+        { "id": "procyonb", "name": "南河三 B", "en": "Procyon B", "spect": "DQZ", "R": 0.012, "T": 7740, "mass": 0.60, "V": 10.7, "info": "白矮星，大小和地球差不多。" }
+      ]
+    },
+    {
+      "id": "struve2398", "name": "史特魯維 2398", "en": "Struve 2398", "ra": "18 42 46.7", "dec": "+59 37 49", "dist": 11.5,
+      "info": "天龍座方向的一對紅矮星。",
+      "binary": { "P": 408, "a": 56, "e": 0.53, "tp": 1990, "q": 0.80, "i": 60, "node": 30, "w": 100 },
+      "stars": [
+        { "id": "struve2398a", "name": "史特魯維 2398 A", "en": "Struve 2398 A", "spect": "M3V", "R": 0.35, "T": 3400, "mass": 0.33, "V": 8.94, "info": "紅矮星。" },
+        { "id": "struve2398b", "name": "史特魯維 2398 B", "en": "Struve 2398 B", "spect": "M3.5V", "R": 0.28, "T": 3300, "mass": 0.25, "V": 9.70, "info": "紅矮星。" }
+      ]
+    },
+    {
+      "id": "groombridge34", "name": "格魯姆布里奇 34", "en": "Groombridge 34", "ra": "00 18 22.9", "dec": "+44 01 23", "dist": 11.6,
+      "info": "仙女座方向的紅矮星聯星，A 星有一顆超級地球。",
+      "binary": { "P": 2600, "a": 147, "e": 0.3, "tp": 1900, "q": 0.43, "i": 60, "node": 50, "w": 20 },
+      "stars": [
+        { "id": "gx", "name": "格魯姆布里奇 34 A", "en": "Groombridge 34 A", "spect": "M1.5V", "R": 0.38, "T": 3700, "mass": 0.38, "V": 8.08, "info": "紅矮星。" },
+        { "id": "gq", "name": "格魯姆布里奇 34 B", "en": "Groombridge 34 B", "spect": "M3.5V", "R": 0.18, "T": 3300, "mass": 0.16, "V": 11.06, "info": "閃焰星。" }
+      ],
+      "planets": [
+        { "id": "gj15ab", "name": "格魯姆布里奇 34 Ab", "en": "GJ 15 Ab", "star": "gx", "a": 0.072, "P": 11.44, "mass": 3.0, "status": "confirmed", "kind": "super", "info": "約 3 個地球質量的超級地球。" }
+      ]
+    },
+    {
+      "id": "epsind", "name": "印第安座ε", "en": "Epsilon Indi", "ra": "22 03 21.7", "dec": "-56 47 10", "dist": 11.87,
+      "info": "一顆類太陽恆星加上一對棕矮星。2024 年，韋伯太空望遠鏡直接拍到了它的巨行星 Ab，是直接拍到的最近的系外行星之一。",
+      "stars": [
+        { "id": "epsinda", "name": "印第安座ε A", "en": "Epsilon Indi A", "spect": "K5V", "R": 0.71, "T": 4630, "mass": 0.76, "V": 4.69, "info": "肉眼可見的橘色恆星。" },
+        { "id": "epsindba", "name": "印第安座ε Ba", "en": "Epsilon Indi Ba", "spect": "T1", "R": 0.08, "T": 1300, "mass": 0.07, "V": 24, "wide": { "a": 1460, "P": 30000, "phase": 0.1 }, "info": "棕矮星，和 Bb 互相繞轉，兩者一起在 1460 AU 外繞 A 星。" },
+        { "id": "epsindbb", "name": "印第安座ε Bb", "en": "Epsilon Indi Bb", "spect": "T6", "R": 0.08, "T": 900, "mass": 0.065, "V": 25, "wide": { "a": 1462.4, "P": 30000, "phase": 0.10003 }, "info": "更冷的棕矮星。" }
+      ],
+      "planets": [
+        { "id": "epsindab", "name": "印第安座ε Ab", "en": "Epsilon Indi Ab", "star": "epsinda", "a": 28, "P": 62000, "mass": 2000, "status": "confirmed", "kind": "gas", "info": "質量約 6 個木星的冷巨行星，溫度約 0°C。2024 年韋伯望遠鏡直接拍到它的影像。" }
+      ]
+    },
+    {
+      "id": "tauceti", "name": "鯨魚座τ", "en": "Tau Ceti", "ra": "01 44 04.1", "dec": "-15 56 15", "dist": 11.91,
+      "info": "最近的單顆類太陽恆星之一，肉眼可見。科幻作品的常客，也是奧茲瑪計畫監聽外星訊號的目標。",
+      "stars": [ { "id": "tauceti_star", "name": "鯨魚座τ", "en": "Tau Ceti", "spect": "G8V", "R": 0.79, "T": 5344, "mass": 0.78, "V": 3.50, "info": "比太陽稍小、稍暗，年齡約 58 億年。周圍有比太陽系多 10 倍的塵埃和彗星。" } ],
+      "planets": [
+        { "id": "taucetig", "name": "鯨魚座τ g", "en": "Tau Ceti g", "star": "tauceti_star", "a": 0.133, "P": 20.0, "mass": 1.75, "status": "candidate", "kind": "rocky", "info": "候選行星。" },
+        { "id": "taucetih", "name": "鯨魚座τ h", "en": "Tau Ceti h", "star": "tauceti_star", "a": 0.243, "P": 49.41, "mass": 1.83, "status": "candidate", "kind": "rocky", "info": "候選行星。" },
+        { "id": "taucetie", "name": "鯨魚座τ e", "en": "Tau Ceti e", "star": "tauceti_star", "a": 0.538, "P": 162.87, "mass": 3.93, "status": "candidate", "kind": "super", "info": "候選行星，在可居住帶內側邊緣。" },
+        { "id": "taucetif", "name": "鯨魚座τ f", "en": "Tau Ceti f", "star": "tauceti_star", "a": 1.334, "P": 636.13, "mass": 3.93, "status": "candidate", "kind": "super", "info": "候選行星，在可居住帶外側邊緣。" }
+      ]
+    },
+    {
+      "id": "gj1061", "name": "GJ 1061", "en": "GJ 1061", "ra": "03 35 59.7", "dec": "-44 30 45", "dist": 11.98,
+      "info": "時鐘座方向的小紅矮星，有三顆和地球差不多大的行星。",
+      "stars": [ { "id": "gj1061star", "name": "GJ 1061", "en": "GJ 1061", "spect": "M5.5V", "R": 0.156, "T": 2953, "mass": 0.12, "V": 13.07, "info": "暗淡的紅矮星。" } ],
+      "planets": [
+        { "id": "gj1061b", "name": "GJ 1061 b", "en": "GJ 1061 b", "star": "gj1061star", "a": 0.021, "P": 3.204, "mass": 1.37, "status": "confirmed", "kind": "rocky", "info": "很熱的岩石行星。" },
+        { "id": "gj1061c", "name": "GJ 1061 c", "en": "GJ 1061 c", "star": "gj1061star", "a": 0.035, "P": 6.689, "mass": 1.74, "status": "confirmed", "kind": "rocky", "info": "在可居住帶內側。" },
+        { "id": "gj1061d", "name": "GJ 1061 d", "en": "GJ 1061 d", "star": "gj1061star", "a": 0.052, "P": 12.43, "mass": 1.64, "status": "confirmed", "kind": "rocky", "info": "在可居住帶內。" }
+      ]
+    },
+    {
+      "id": "yzceti", "name": "鯨魚座 YZ", "en": "YZ Ceti", "ra": "01 12 30.6", "dec": "-16 59 56", "dist": 12.1,
+      "info": "有三顆緊密排列的小行星。2023 年天文學家在這裡偵測到可能來自行星磁場的電波訊號。",
+      "stars": [ { "id": "yzcetistar", "name": "鯨魚座 YZ", "en": "YZ Ceti", "spect": "M4.5V", "R": 0.157, "T": 3150, "mass": 0.13, "V": 12.07, "info": "閃焰星。" } ],
+      "planets": [
+        { "id": "yzcetib", "name": "鯨魚座 YZ b", "en": "YZ Ceti b", "star": "yzcetistar", "a": 0.01634, "P": 2.021, "mass": 0.70, "status": "confirmed", "kind": "rocky", "info": "可能有磁場，產生和恆星互動的電波。" },
+        { "id": "yzcetic", "name": "鯨魚座 YZ c", "en": "YZ Ceti c", "star": "yzcetistar", "a": 0.02156, "P": 3.060, "mass": 1.14, "status": "confirmed", "kind": "rocky", "info": "岩石行星。" },
+        { "id": "yzcetid", "name": "鯨魚座 YZ d", "en": "YZ Ceti d", "star": "yzcetistar", "a": 0.02851, "P": 4.656, "mass": 1.09, "status": "confirmed", "kind": "rocky", "info": "岩石行星。" }
+      ]
+    },
+    {
+      "id": "luyten", "name": "盧伊滕星", "en": "Luyten's Star", "ra": "07 27 24.5", "dec": "+05 13 33", "dist": 12.35,
+      "info": "2017 年，人類從挪威向這裡發送了一則包含音樂的訊息「Sónar Calling GJ 273b」，預計 2029 年抵達。",
+      "stars": [ { "id": "luytenstar", "name": "盧伊滕星", "en": "Luyten's Star", "spect": "M3.5V", "R": 0.29, "T": 3150, "mass": 0.26, "V": 9.87, "info": "紅矮星，離南河三只有 1.2 光年。" } ],
+      "planets": [
+        { "id": "luytenc", "name": "盧伊滕星 c", "en": "GJ 273 c", "star": "luytenstar", "a": 0.0365, "P": 4.723, "mass": 1.18, "status": "confirmed", "kind": "rocky", "info": "很熱的岩石行星。" },
+        { "id": "luytenb", "name": "盧伊滕星 b", "en": "GJ 273 b", "star": "luytenstar", "a": 0.0911, "P": 18.65, "mass": 2.89, "status": "confirmed", "kind": "super", "info": "位在可居住帶內的超級地球。" }
+      ]
+    },
+    {
+      "id": "teegarden", "name": "蒂加登星", "en": "Teegarden's Star", "ra": "02 53 00.9", "dec": "+16 52 53", "dist": 12.5,
+      "info": "直到 2003 年才被發現的暗紅矮星。它的 b 行星是已知「地球相似指數」最高的系外行星之一。",
+      "stars": [ { "id": "teegardenstar", "name": "蒂加登星", "en": "Teegarden's Star", "spect": "M7V", "R": 0.107, "T": 2900, "mass": 0.097, "V": 15.1, "info": "質量不到太陽的 10%，接近恆星的下限。" } ],
+      "planets": [
+        { "id": "teegardenb", "name": "蒂加登星 b", "en": "Teegarden's Star b", "star": "teegardenstar", "a": 0.0259, "P": 4.91, "mass": 1.05, "status": "confirmed", "kind": "rocky", "info": "質量和地球幾乎一樣，位在可居住帶內，接收到的光比地球多約 15%。" },
+        { "id": "teegardenc", "name": "蒂加登星 c", "en": "Teegarden's Star c", "star": "teegardenstar", "a": 0.0455, "P": 11.42, "mass": 1.11, "status": "confirmed", "kind": "rocky", "info": "可居住帶外側，可能比較冷，類似火星。" },
+        { "id": "teegardend", "name": "蒂加登星 d", "en": "Teegarden's Star d", "star": "teegardenstar", "a": 0.0791, "P": 26.13, "mass": 0.82, "status": "confirmed", "kind": "rocky", "info": "2024 年發現的第三顆行星。" }
+      ]
+    },
+    {
+      "id": "kapteyn", "name": "卡普坦星", "en": "Kapteyn's Star", "ra": "05 11 40.6", "dec": "-45 01 06", "dist": 12.83,
+      "info": "一顆來自銀河系「暈」的古老恆星，約 115 億歲。它可能原本屬於一個被銀河系吞掉的矮星系，所以軌道和太陽很不一樣，相對太陽的速度高達每秒 245 公里。",
+      "stars": [ { "id": "kapteynstar", "name": "卡普坦星", "en": "Kapteyn's Star", "spect": "sdM1", "R": 0.29, "T": 3570, "mass": 0.27, "V": 8.85, "info": "次矮星：金屬含量很低，代表它形成於宇宙很早期。" } ]
+    },
+    {
+      "id": "lacaille8760", "name": "拉卡伊 8760", "en": "Lacaille 8760", "ra": "21 17 15.3", "dec": "-38 52 03", "dist": 12.95,
+      "info": "顯微鏡座 AX，是最亮的紅矮星之一，在很暗的夜空下肉眼勉強可見。",
+      "stars": [ { "id": "lacaille8760star", "name": "拉卡伊 8760", "en": "AX Microscopii", "spect": "M0V", "R": 0.51, "T": 3800, "mass": 0.60, "V": 6.67, "info": "紅矮星中的大個子。" } ]
+    },
+    {
+      "id": "kruger60", "name": "克魯格 60", "en": "Kruger 60", "ra": "22 27 59.5", "dec": "+57 41 45", "dist": 13.07,
+      "info": "仙王座方向的一對紅矮星，互繞週期約 45 年，常被用來示範聯星軌道。",
+      "binary": { "P": 44.6, "a": 9.5, "e": 0.41, "tp": 1969.0, "q": 0.66, "i": 167, "node": 136, "w": 18 },
+      "stars": [
+        { "id": "kruger60a", "name": "克魯格 60 A", "en": "Kruger 60 A", "spect": "M3V", "R": 0.35, "T": 3180, "mass": 0.27, "V": 9.79, "info": "紅矮星。" },
+        { "id": "kruger60b", "name": "克魯格 60 B", "en": "Kruger 60 B", "spect": "M4V", "R": 0.24, "T": 3100, "mass": 0.18, "V": 11.41, "info": "閃焰星（仙王座 DO）。" }
+      ]
+    },
+    {
+      "id": "vanmaanen", "name": "范瑪南星", "en": "Van Maanen's Star", "ra": "00 49 09.9", "dec": "+05 23 19", "dist": 14.07,
+      "info": "最近的單顆白矮星。1917 年拍攝它的光譜底片上，其實早就記錄了被行星殘骸「汙染」的痕跡，是人類最早的系外行星系統證據，只是直到 2016 年才被認出來。",
+      "stars": [ { "id": "vanmaanenstar", "name": "范瑪南星", "en": "Van Maanen 2", "spect": "DZ8", "R": 0.011, "T": 6220, "mass": 0.68, "V": 12.37, "info": "白矮星：恆星死亡後留下的核心，大小和地球差不多。" } ]
+    },
+    {
+      "id": "wolf1061", "name": "沃夫 1061", "en": "Wolf 1061", "ra": "16 30 18.1", "dec": "-12 39 45", "dist": 14.05,
+      "info": "蛇夫座方向的紅矮星，有三顆行星，其中 c 位在可居住帶內。",
+      "stars": [ { "id": "wolf1061star", "name": "沃夫 1061", "en": "Wolf 1061", "spect": "M3V", "R": 0.31, "T": 3340, "mass": 0.29, "V": 10.07, "info": "紅矮星。" } ],
+      "planets": [
+        { "id": "wolf1061b", "name": "沃夫 1061 b", "en": "Wolf 1061 b", "star": "wolf1061star", "a": 0.0375, "P": 4.888, "mass": 1.91, "status": "confirmed", "kind": "rocky", "info": "很熱的岩石行星。" },
+        { "id": "wolf1061c", "name": "沃夫 1061 c", "en": "Wolf 1061 c", "star": "wolf1061star", "a": 0.089, "P": 17.87, "mass": 3.41, "status": "confirmed", "kind": "super", "info": "可居住帶內的超級地球，但可能已經像金星一樣失控溫室化。" },
+        { "id": "wolf1061d", "name": "沃夫 1061 d", "en": "Wolf 1061 d", "star": "wolf1061star", "a": 0.470, "P": 217.2, "mass": 7.70, "status": "confirmed", "kind": "neptune", "info": "外側的冷行星。" }
+      ]
+    },
+    {
+      "id": "gj687", "name": "GJ 687", "en": "Gliese 687", "ra": "17 36 25.9", "dec": "+68 20 21", "dist": 14.84,
+      "info": "天龍座方向、靠近北黃極的紅矮星。",
+      "stars": [ { "id": "gj687star", "name": "GJ 687", "en": "Gliese 687", "spect": "M3V", "R": 0.42, "T": 3440, "mass": 0.41, "V": 9.17, "info": "紅矮星。" } ],
+      "planets": [ { "id": "gj687b", "name": "GJ 687 b", "en": "Gliese 687 b", "star": "gj687star", "a": 0.164, "P": 38.14, "mass": 17.2, "status": "confirmed", "kind": "neptune", "info": "類似海王星的行星。" } ]
+    },
+    {
+      "id": "gj674", "name": "GJ 674", "en": "Gliese 674", "ra": "17 28 39.9", "dec": "-46 53 43", "dist": 14.8,
+      "info": "天壇座方向的紅矮星。",
+      "stars": [ { "id": "gj674star", "name": "GJ 674", "en": "Gliese 674", "spect": "M3V", "R": 0.36, "T": 3400, "mass": 0.35, "V": 9.38, "info": "紅矮星。" } ],
+      "planets": [ { "id": "gj674b", "name": "GJ 674 b", "en": "Gliese 674 b", "star": "gj674star", "a": 0.039, "P": 4.694, "mass": 11.1, "status": "confirmed", "kind": "neptune", "info": "很熱的海王星型行星。" } ]
+    },
+    {
+      "id": "gj876", "name": "GJ 876", "en": "Gliese 876", "ra": "22 53 16.7", "dec": "-14 15 49", "dist": 15.24,
+      "info": "第一顆被發現有行星的紅矮星（1998 年）。它的三顆外側行星處在 1:2:4 的軌道共振，就像木星的衛星木衛一、二、三。",
+      "stars": [ { "id": "gj876star", "name": "GJ 876", "en": "Gliese 876", "spect": "M4V", "R": 0.376, "T": 3470, "mass": 0.37, "V": 10.17, "info": "紅矮星。" } ],
+      "planets": [
+        { "id": "gj876d", "name": "GJ 876 d", "en": "Gliese 876 d", "star": "gj876star", "a": 0.0208, "P": 1.938, "mass": 6.8, "status": "confirmed", "kind": "super", "info": "超級地球，表面可能有熔岩。" },
+        { "id": "gj876c", "name": "GJ 876 c", "en": "Gliese 876 c", "star": "gj876star", "a": 0.130, "P": 30.1, "mass": 226, "status": "confirmed", "kind": "gas", "info": "約 0.71 個木星質量的巨行星。" },
+        { "id": "gj876b", "name": "GJ 876 b", "en": "Gliese 876 b", "star": "gj876star", "a": 0.208, "P": 61.1, "mass": 723, "status": "confirmed", "kind": "gas", "info": "約 2.3 個木星質量，週期正好是 c 的兩倍。" },
+        { "id": "gj876e", "name": "GJ 876 e", "en": "Gliese 876 e", "star": "gj876star", "a": 0.334, "P": 124.3, "mass": 14.6, "status": "confirmed", "kind": "neptune", "info": "週期約是 b 的兩倍。" }
+      ]
+    },
+    {
+      "id": "gj1002", "name": "GJ 1002", "en": "Gliese 1002", "ra": "00 06 43.2", "dec": "-07 32 17", "dist": 15.8,
+      "info": "一顆很安靜的小紅矮星，兩顆行星都在可居住帶內。",
+      "stars": [ { "id": "gj1002star", "name": "GJ 1002", "en": "Gliese 1002", "spect": "M5.5V", "R": 0.137, "T": 3024, "mass": 0.12, "V": 13.76, "info": "紅矮星。" } ],
+      "planets": [
+        { "id": "gj1002b", "name": "GJ 1002 b", "en": "Gliese 1002 b", "star": "gj1002star", "a": 0.0457, "P": 10.35, "mass": 1.08, "status": "confirmed", "kind": "rocky", "info": "地球大小，在可居住帶內。" },
+        { "id": "gj1002c", "name": "GJ 1002 c", "en": "Gliese 1002 c", "star": "gj1002star", "a": 0.0738, "P": 20.2, "mass": 1.36, "status": "confirmed", "kind": "rocky", "info": "在可居住帶外側。" }
+      ]
+    },
+    {
+      "id": "gj832", "name": "GJ 832", "en": "Gliese 832", "ra": "21 33 34.0", "dec": "-49 00 32", "dist": 16.2,
+      "info": "天鶴座方向的紅矮星，有一顆類似木星的冷巨行星。",
+      "stars": [ { "id": "gj832star", "name": "GJ 832", "en": "Gliese 832", "spect": "M1.5V", "R": 0.48, "T": 3590, "mass": 0.45, "V": 8.66, "info": "紅矮星。" } ],
+      "planets": [ { "id": "gj832b", "name": "GJ 832 b", "en": "Gliese 832 b", "star": "gj832star", "a": 3.56, "P": 3416, "mass": 216, "status": "confirmed", "kind": "gas", "info": "約 0.68 個木星質量，軌道和木星相似。" } ]
+    },
+    {
+      "id": "40eri", "name": "波江座 40", "en": "40 Eridani", "ra": "04 15 16.3", "dec": "-07 39 10", "dist": 16.3,
+      "info": "三合星系統：一顆橘色恆星，加上一對白矮星與紅矮星。在《星艦迷航記》裡，瓦肯星就繞著這裡的 A 星轉。B 是人類第一顆認出來的白矮星（1910 年）。",
+      "stars": [
+        { "id": "40eria", "name": "波江座 40 A", "en": "40 Eridani A", "spect": "K0V", "R": 0.81, "T": 5100, "mass": 0.78, "V": 4.43, "info": "肉眼可見的橘色恆星。" },
+        { "id": "40erib", "name": "波江座 40 B", "en": "40 Eridani B", "spect": "DA4", "R": 0.014, "T": 16500, "mass": 0.57, "V": 9.52, "wide": { "a": 400, "P": 8000, "phase": 0.3 }, "info": "白矮星，在 400 AU 外繞著 A 星。" },
+        { "id": "40eric", "name": "波江座 40 C", "en": "40 Eridani C", "spect": "M4.5V", "R": 0.31, "T": 3100, "mass": 0.20, "V": 11.24, "wide": { "a": 435, "P": 8000, "phase": 0.3015 }, "info": "紅矮星，和 B 互繞，週期約 230 年。" }
+      ],
+      "planets": [ { "id": "40erib_p", "name": "波江座 40 Ab", "en": "40 Eridani Ab", "star": "40eria", "a": 0.22, "P": 42.4, "mass": 8.5, "status": "candidate", "kind": "super", "info": "候選行星，可能只是恆星本身的活動造成的訊號。科幻迷稱它「瓦肯星」。" } ]
+    },
+    {
+      "id": "70oph", "name": "蛇夫座 70", "en": "70 Ophiuchi", "ra": "18 05 27.3", "dec": "+02 30 00", "dist": 16.6,
+      "info": "一對橘色恆星聯星，互繞週期約 88 年。",
+      "binary": { "P": 88.38, "a": 23.2, "e": 0.499, "tp": 1895.9, "q": 0.81, "i": 121.2, "node": 302.1, "w": 194.0 },
+      "stars": [
+        { "id": "70opha", "name": "蛇夫座 70 A", "en": "70 Ophiuchi A", "spect": "K0V", "R": 0.91, "T": 5300, "mass": 0.89, "V": 4.2, "info": "橘色主序星。" },
+        { "id": "70ophb", "name": "蛇夫座 70 B", "en": "70 Ophiuchi B", "spect": "K4V", "R": 0.67, "T": 4400, "mass": 0.73, "V": 6.0, "info": "更小更紅的伴星。" }
+      ]
+    },
+    {
+      "id": "altair", "name": "牛郎星（河鼓二）", "en": "Altair", "ra": "19 50 47.0", "dec": "+08 52 06", "dist": 16.73,
+      "info": "七夕故事裡的牛郎星。它自轉得非常快，約 9 小時轉一圈，赤道的轉速達每秒 286 公里，把整顆星甩成扁的：赤道比兩極寬 20% 以上。",
+      "stars": [ { "id": "altairstar", "name": "牛郎星", "en": "Altair", "spect": "A7V", "R": 1.79, "T": 7550, "mass": 1.86, "V": 0.76, "oblate": 0.2, "info": "全天第 12 亮的恆星，夏季大三角的一角。" } ]
+    },
+    {
+      "id": "sigmadra", "name": "天龍座σ", "en": "Sigma Draconis", "ra": "19 32 21.6", "dec": "+69 39 40", "dist": 18.8,
+      "info": "一顆安靜的類太陽恆星，位在北天極附近。",
+      "stars": [ { "id": "sigmadrastar", "name": "天龍座σ", "en": "Alsafi", "spect": "G9V", "R": 0.78, "T": 5300, "mass": 0.87, "V": 4.67, "info": "肉眼可見的黃橙色恆星。" } ]
+    },
+    {
+      "id": "etacas", "name": "仙后座η", "en": "Eta Cassiopeiae", "ra": "00 49 06.3", "dec": "+57 48 55", "dist": 19.4,
+      "info": "一顆和太陽非常相似的恆星，和一顆紅矮星組成聯星。從這裡回頭看，太陽會出現在南十字座旁邊。",
+      "binary": { "P": 480, "a": 71, "e": 0.497, "tp": 1889.6, "q": 0.59, "i": 34.8, "node": 278.4, "w": 88.6 },
+      "stars": [
+        { "id": "etacasa", "name": "仙后座η A", "en": "Achird", "spect": "G0V", "R": 1.04, "T": 5973, "mass": 0.97, "V": 3.44, "info": "比太陽稍熱、稍亮的 G 型星。" },
+        { "id": "etacasb", "name": "仙后座η B", "en": "Eta Cassiopeiae B", "spect": "K7V", "R": 0.6, "T": 4000, "mass": 0.57, "V": 7.51, "info": "橘紅色的伴星。" }
+      ]
+    }
+  ]
+}
