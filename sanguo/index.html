@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#2b2118">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="棋盤三國">
+  <title>棋盤三國 // NEON LAB</title>
+  <meta name="description" content="3D 立體地圖的三國戰棋：高低差、背擊、計略與武將技能。從涿郡討黃巾一路打到定軍山。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="cv" aria-label="3D 戰場"></canvas>
+    <div id="overlay" aria-hidden="true"></div>
+    <div id="facing" class="hidden"></div>
+  </div>
+
+  <!-- 戰鬥 HUD -->
+  <div id="hud" class="hidden">
+    <header class="top">
+      <button class="ib" id="bMenu" aria-label="選單">☰</button>
+      <div class="lvl"><b id="hLevel">涿郡之戰</b><small id="hGoal">殲滅所有黃巾軍</small></div>
+      <div class="turn"><span id="hTurn">第 1 回合</span><span id="hPhase" class="ph player">我軍</span></div>
+    </header>
+    <div class="cam">
+      <button class="ib" id="bRotL" aria-label="向左旋轉">⟲</button>
+      <button class="ib" id="bRotR" aria-label="向右旋轉">⟳</button>
+      <button class="ib" id="bZoomIn" aria-label="放大">＋</button>
+      <button class="ib" id="bZoomOut" aria-label="縮小">－</button>
+      <button class="ib" id="bCamReset" aria-label="重設鏡頭">⌂</button>
+    </div>
+    <div id="tileInfo" class="tileinfo"></div>
+    <div id="info" class="info hidden"></div>
+    <div id="forecast" class="forecast hidden"></div>
+    <div id="menu" class="menu hidden"></div>
+    <button id="bEnd" class="endturn">結束回合</button>
+    <div id="hint" class="hint"></div>
+  </div>
+
+  <div id="banner" class="banner hidden"><span></span></div>
+  <div id="cutin" class="cutin hidden"><img alt=""><div><b></b><small></small></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 對話 -->
+  <div id="dialog" class="dialog hidden">
+    <div class="box">
+      <img id="dPortrait" alt="">
+      <div class="txt"><b id="dName"></b><p id="dText"></p></div>
+      <span class="next">▼</span>
+    </div>
+    <button id="dSkip" class="skip">略過 ≫</button>
+  </div>
+
+  <!-- 升級 -->
+  <div id="lvup" class="modal hidden"><div class="card lvcard"></div></div>
+
+  <!-- 系統選單 -->
+  <div id="sysmenu" class="modal hidden">
+    <div class="card">
+      <h3>選單</h3>
+      <label class="tog"><input type="checkbox" id="oSound"> 音效與音樂</label>
+      <label class="tog"><input type="checkbox" id="oCloseUp"> 攻擊特寫鏡頭</label>
+      <label class="tog"><input type="checkbox" id="oWeather"> 天氣粒子</label>
+      <div class="help">
+        <p><b>操作</b>：點我方武將 → 點綠色格移動 → 選擇行動。拖曳旋轉鏡頭，雙指或滾輪縮放。</p>
+        <p><b>高低差</b>：居高攻擊 +20%／層，仰攻 -15%／層；弓兵居高射程 +1；相差一層須走階梯。</p>
+        <p><b>方向</b>：側擊 +10%、背擊 +30%。待機時可以選擇面向，別把背後留給敵人。</p>
+        <p><b>地形</b>：深雪／沙丘／泥沼、樹林移動消耗 2（騎兵 3），樹林防禦 +15%。拒馬、木箱、城門可以打破。</p>
+      </div>
+      <div class="row">
+        <button class="btn" id="bRetry">重新開始本關</button>
+        <button class="btn" id="bTitle">回到標題</button>
+        <button class="btn primary" id="bClose">繼續</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 標題 -->
+  <section id="title" class="screen">
+    <div class="tcard">
+      <p class="pre">立體戰棋 · 蜀漢篇</p>
+      <h1>棋盤三國</h1>
+      <p class="sub">桃園結義、溫酒斬華雄、長坂救主、赤壁火攻、定軍山——在 3D 立體棋盤上爭奪天下。</p>
+      <div class="tbtns">
+        <button class="btn primary big" id="bContinue">繼續征程</button>
+        <button class="btn big" id="bNew">新的征程</button>
+        <button class="btn" id="bSelect">選擇關卡</button>
+      </div>
+      <div id="levelList" class="levels hidden"></div>
+      <a class="home" href="../">← 回到 NEON LAB</a>
+    </div>
+  </section>
+
+  <!-- 出陣準備 -->
+  <section id="prep" class="screen hidden">
+    <div class="pcard">
+      <header>
+        <div><small id="pYear"></small><h2 id="pName"></h2><p id="pGoal" class="goal"></p></div>
+        <button class="btn primary big" id="bGo">出 陣</button>
+      </header>
+      <div class="pbody">
+        <div id="pUnits" class="punits"></div>
+        <aside>
+          <h4>軍需庫</h4>
+          <div id="pInv" class="inv"></div>
+          <p class="note">點武將的裝備欄可以更換裝備。撤退的武將下一關會回來。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div id="picker" class="modal hidden"><div class="card"></div></div>
+
+  <!-- 戰果 -->
+  <section id="result" class="screen hidden">
+    <div class="rcard">
+      <h2 id="rTitle">勝利</h2>
+      <p id="rSub"></p>
+      <div id="rList" class="rlist"></div>
+      <div id="rReward" class="reward"></div>
+      <div class="row" id="rBtns"></div>
+    </div>
+  </section>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
