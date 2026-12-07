@@ -70,6 +70,13 @@ export function newGame(map, name, look) {
 
 export function load(st) {
   G.st = st;
+  // 舊存檔補上新欄位
+  for (const t of D.TOOLS) if (st.tools[t.id] === undefined) st.tools[t.id] = 0;
+  st.stats.fishKinds = st.stats.fishKinds || {};
+  st.stats.dishKinds = st.stats.dishKinds || {};
+  st.buff = st.buff || {};
+  for (const a of st.animals) if (a.love === undefined) a.love = 0;
+  if (st.pet) Object.assign(st.pet, { _path: null, _t: 0, _action: 'stand', _frame: 0, _ft: 0, _repath: 0 });
   G.ver++;
   rebuildOcc();
   G.player = { fx: st.player.fx, fy: st.player.fy, dir: st.player.dir, scene: st.player.scene || 'farm', inBed: 0, path: null, queue: [], busy: 0, action: 'stand', frame: 0, t: 0, job: null };
@@ -191,7 +198,10 @@ export function spend(m) {
 
 // ---------------------------------------------------------------- 工具
 export const toolTier = (id) => G.st.tools[id];
-export function toolCost(id) { return D.TOOLS.find(t => t.id === id).cost * D.TIER_COST_MUL[toolTier(id)]; }
+export function toolCost(id) {
+  const thrift = G.st.buff && (G.st.buff.thrift || G.st.buff.both) ? .5 : 1;
+  return D.TOOLS.find(t => t.id === id).cost * D.TIER_COST_MUL[toolTier(id)] * thrift;
+}
 export function areaTiles(tool, tx, ty, px, py) {
   const tier = D.AREA_TOOLS.includes(tool) ? toolTier(tool) : 0;
   if (tier === 0) return [[tx, ty]];
@@ -231,6 +241,9 @@ export function tileAction(tool, x, y, who = 'player') {
       return null;
     case 'axe':
       if (o && (o.k === 'tree' || o.k === 'stump' || o.k === 'branch')) return 'chop';
+      return null;
+    case 'rod':
+      if (g === 4) return 'fish';
       return null;
     case 'pick':
       if (o && (o.k === 'stone' || o.k === 'boulder')) return 'mine';
@@ -294,9 +307,12 @@ export function applyAction(act, x, y, who = 'player', bag = null) {
       emit('sfx', 'harvest');
       return true;
     }
+    case 'fish':
+      emit('fish', { x, y });
+      return true;
     case 'collect': {
       if (!o) return false;
-      give(o.k);
+      give(o.q && D.GOOD[o.k] ? D.GOOD[o.k] : o.k);
       delete st.objs[k];
       G.ver++;
       emit('sfx', 'pop');
@@ -384,7 +400,7 @@ export function addAnimal(sp, sex, penId, opts = {}) {
   for (let i = 0; i < 10 && used.has(name); i++) name = pick(D.ANIMAL_NAMES);
   const a = {
     id: st.nextId++, sp, sex, name, age: opts.baby ? 0 : 10, baby: !!opts.baby, mood: opts.baby ? 70 : 60,
-    hunger: 0, sick: false, preg: 0, prod: sp === 'sheep' && !opts.baby, woolDays: 0, brushed: false, petted: false,
+    hunger: 0, sick: false, preg: 0, love: 0, prod: sp === 'sheep' && !opts.baby, woolDays: 0, brushed: false, petted: false,
     fx: x + .5, fy: y + .5, dir: rnd(0, 7), pen: penId,
   };
   if (opts.x !== undefined) { a.fx = opts.x; a.fy = opts.y; }
@@ -395,7 +411,7 @@ export function addAnimal(sp, sex, penId, opts = {}) {
 export function animalPrice(a) {
   const d = D.ANIMALS[a.sp];
   const base = a.baby ? d.sellBaby : d.sell;
-  return Math.round(base * (0.6 + a.mood / 250) * (a.sick ? 0.5 : 1));
+  return Math.round(base * (0.6 + a.mood / 250) * (1 + (a.love || 0) * 0.05) * (a.sick ? 0.5 : 1));
 }
 export function sellAnimal(a) {
   const st = G.st;
@@ -406,6 +422,16 @@ export function sellAnimal(a) {
   emit('sfx', 'coin');
   toast('賣掉了 ' + a.name + '，得到 ' + p + ' 元');
 }
+// 好感度（0～10 顆心）：摸摸、刷毛、吃飽會慢慢增加；餓肚子、生病會掉
+export function addLove(a, n) {
+  const before = Math.floor(a.love || 0);
+  a.love = Math.max(0, Math.min(D.LOVE_MAX, (a.love || 0) + n));
+  if (Math.floor(a.love) > before && a.love >= D.LOVE_MAX) toast('💖 ' + a.name + '的好感滿了！之後產品一定是優質的');
+  checkGoals();
+}
+const rollGood = (a) => Math.random() < D.goodChance(a.love);
+export function productOf(a, base) { return a.prodQ && D.GOOD[base] ? D.GOOD[base] : base; }
+
 export function canBreed(a) {
   if (a.baby || a.sex !== 'f' || a.preg || a.sick) return '只有健康、沒懷孕的成年母' + D.ANIMALS[a.sp].name + '可以配種';
   const male = G.st.animals.find(b => b.sp === a.sp && b.sex === 'm' && !b.baby && b.pen === a.pen);
@@ -419,17 +445,18 @@ export function animalAct(a, act) {
   switch (act) {
     case 'pet':
       if (a.petted) return toast(a.name + '今天已經摸過了');
-      a.petted = true; a.mood = Math.min(100, a.mood + 6); emit('sfx', 'love'); emit('heart', a); return;
+      a.petted = true; a.mood = Math.min(100, a.mood + 6); addLove(a, .5); emit('sfx', 'love'); emit('heart', a); return;
     case 'brush': {
       if (a.brushed && !(a.sp === 'sheep' && a.prod && !a.baby)) return toast(a.name + '今天已經刷過了');
-      if (!a.brushed) { a.brushed = true; a.mood = Math.min(100, a.mood + D.BRUSH_MOOD[toolTier('brush')]); }
+      if (!a.brushed) { a.brushed = true; a.mood = Math.min(100, a.mood + D.BRUSH_MOOD[toolTier('brush')]); addLove(a, .5); }
       emit('sfx', 'brush'); emit('heart', a);
-      if (a.sp === 'sheep' && a.prod && !a.baby && !a.sick) { a.prod = false; a.woolDays = 0; addItem('wool'); emit('gain', { item: 'wool', n: 1, x: a.fx, y: a.fy }); }
+      if (a.sp === 'sheep' && a.prod && !a.baby && !a.sick) { const it = productOf(a, 'wool'); a.prod = false; a.prodQ = false; a.woolDays = 0; addItem(it); emit('gain', { item: it, n: 1, x: a.fx, y: a.fy }); }
       return;
     }
     case 'milk':
       if (!(a.sp === 'cow' && a.prod)) return;
-      a.prod = false; addItem('milk'); emit('gain', { item: 'milk', n: 1, x: a.fx, y: a.fy }); emit('sfx', 'milk'); return;
+      { const it = productOf(a, 'milk'); a.prod = false; a.prodQ = false; addItem(it); emit('gain', { item: it, n: 1, x: a.fx, y: a.fy }); emit('sfx', 'milk'); }
+      return;
     case 'medicine':
       if (!a.sick) return;
       if (inv('medicine') <= 0) return toast('背包裡沒有動物藥，可以到商店買', 'bad');
@@ -603,6 +630,10 @@ export function goalProgress(g) {
     case 'taskKinds': return Object.keys(st.stats.taskKinds).length;
     case 'goldTools': return Object.values(st.tools).filter(t => t === 2).length;
     case 'money': return st.money;
+    case 'fishKinds': return Object.keys(st.stats.fishKinds || {}).length;
+    case 'dishKinds': return Object.keys(st.stats.dishKinds || {}).length;
+    case 'maxLove': return Math.floor(st.animals.reduce((m, a) => Math.max(m, a.love || 0), 0));
+    case 'petLove': return Math.floor(st.pet ? st.pet.love : 0);
   }
   return st.goals[g.id] ? 1 : 0;
 }
@@ -665,6 +696,20 @@ export function endDay(passedOut = false) {
     const lose = Math.min(500, Math.floor(st.money * 0.1));
     st.money -= lose;
     sum.notes.push('半夜累倒了，醫藥費 ' + lose + ' 元');
+  }
+  // 料理的效果只到今天
+  st.buff = {};
+  // 寵物：今天沒摸會有點失落；好感夠的話明天可能叼東西回來
+  if (st.pet) {
+    const pt = st.pet;
+    if (!pt.petted) pt.love = Math.max(0, pt.love - .2);
+    pt.petted = false;
+    pt.gift = null;
+    if (pt.love >= 2 && Math.random() < .3 + pt.love * .04) {
+      const pool = D.PET_GIFTS.filter(([id]) => id !== 'truffle' || pt.love >= 6);
+      let r = Math.random() * pool.reduce((t, g) => t + g[1], 0);
+      for (const [id, w] of pool) { r -= w; if (r <= 0) { pt.gift = id; break; } }
+    }
   }
   // 3. 動物：長大、懷孕倒數、自然懷孕
   for (const a of st.animals.slice()) {
@@ -752,33 +797,33 @@ function morning(sum) {
     const d = D.ANIMALS[a.sp];
     const f = d.feed * (a.baby ? .5 : 1);
     const p = ps.list.find(pp => pp.id === a.pen);
-    if (st.feed >= f && feedCap() > 0) { st.feed -= f; a.hunger = 0; a.mood = Math.min(100, a.mood + 3); }
-    else { a.hunger++; a.mood = Math.max(0, a.mood - 15); hungry.push(a); }
+    if (st.feed >= f && feedCap() > 0) { st.feed -= f; a.hunger = 0; a.mood = Math.min(100, a.mood + 3); a.love = Math.min(D.LOVE_MAX, (a.love || 0) + .1); }
+    else { a.hunger++; a.mood = Math.max(0, a.mood - 15); a.love = Math.max(0, (a.love || 0) - .5); hungry.push(a); }
     need += f;
     if (p && p.barn) a.mood = Math.min(100, a.mood + 3);
     if ((st.weather === 'rain' || st.weather === 'snow') && !(p && p.barn)) a.mood = Math.max(0, a.mood - 4);
     if (a.hunger >= 2 && !a.sick) { a.sick = true; sum.notes.push(a.name + '餓太久生病了，要餵藥'); }
-    if (a.sick) a.mood = Math.max(0, a.mood - 5);
+    if (a.sick) { a.mood = Math.max(0, a.mood - 5); a.love = Math.max(0, (a.love || 0) - .3); }
     // 產品
     if (a.baby || a.sick || a.hunger > 0 || st.typhoonDay) continue;
     if (d.femaleOnly && a.sex !== 'f') continue;
-    if (a.sp === 'chicken' && a.mood >= 20) dropProduct(a, 'egg');
-    if (a.sp === 'cow' && a.mood >= 20) a.prod = true;
-    if (a.sp === 'sheep') { a.woolDays++; if (a.woolDays >= d.every) a.prod = true; }
-    if (a.sp === 'pig' && season() !== 3 && st.weather === 'sun' && Math.random() < 0.65) dropProduct(a, 'truffle');
+    if (a.sp === 'chicken' && a.mood >= 20) dropProduct(a, 'egg', rollGood(a));
+    if (a.sp === 'cow' && a.mood >= 20) { if (!a.prod) a.prodQ = rollGood(a); a.prod = true; }
+    if (a.sp === 'sheep') { a.woolDays++; if (a.woolDays >= d.every && !a.prod) { a.prod = true; a.prodQ = rollGood(a); } }
+    if (a.sp === 'pig' && season() !== 3 && st.weather === 'sun' && Math.random() < 0.65) dropProduct(a, 'truffle', rollGood(a));
   }
   if (hungry.length) sum.notes.push('飼料倉不夠，' + hungry.length + ' 隻動物沒吃飽');
   const daily = st.animals.reduce((s, a) => s + D.ANIMALS[a.sp].feed * (a.baby ? .5 : 1), 0);
   if (st.animals.length && st.feed < daily) sum.notes.push('⚠ 飼料倉只剩 ' + st.feed + ' 份，明天不夠吃（每天要 ' + daily + ' 份）');
 }
 
-function dropProduct(a, kind) {
+function dropProduct(a, kind, good = false) {
   const p = penInfo(a.pen);
   if (!p) return;
   const cand = p.free.filter(([x, y]) => !objAt(x, y) && !cropAt(x, y));
   if (!cand.length) return;
   const [x, y] = pick(cand);
-  G.st.objs[key(x, y)] = { k: kind };
+  G.st.objs[key(x, y)] = good ? { k: kind, q: 1 } : { k: kind };
   G.ver++;
 }
 

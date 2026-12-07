@@ -71,7 +71,6 @@ export function lieDown() {
 // 家具點了會怎樣
 const LINES = {
   bookshelf: ['翻了翻《好吃的蕪菁料理 100 道》。', '書裡夾著一張乾掉的四葉草。', '《牧場經營入門》：員工的薪水要記得準備好喔。', '《動物的心情》：每天刷毛，動物會更開心。'],
-  counter: ['鍋子裡的蔬菜湯還溫溫的，好香。', '今天也要吃飽飽再出門！'],
   cupboard: ['碗盤洗得亮晶晶的。'],
   plant: ['葉子綠油油的，長得很好。'],
   nightstand: ['檯燈發出暖暖的光。'],
@@ -82,6 +81,7 @@ const LINES = {
 export function useFurniture(f) {
   const st = G.st;
   if (f.id === 'bed') { emit('open', { panel: 'bed' }); return; }
+  if (f.id === 'counter') { emit('open', { panel: 'cook' }); return; }
   if (f.id === 'armchair') {
     if (st.restDay === st.day) { toast('今天已經在扶手椅上休息過了'); return; }
     st.restDay = st.day;

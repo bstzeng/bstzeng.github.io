@@ -12,6 +12,7 @@ import { audioInit, sfx, music, isMuted, setMuted } from './audio.js';
 import { listSlots, saveGame, deleteSlot, exportSlot, importText, SLOTS } from './save.js';
 import { forecast } from './sched.js';
 import { lieDown, furnAt, DOOR_TILE, homeWalkable, inHome } from './home.js';
+import { rollFish, catchFish, petPet } from './extras.js';
 
 const $ = s => document.querySelector(s);
 let mode = 'title';      // title | creator | game
@@ -32,8 +33,13 @@ on((type, p) => {
       if (p.panel === 'animal') openPanel('animal', { a: p.a });
       if (p.panel === 'building') openPanel('building', { b: p.b });
       if (p.panel === 'bed') openPanel('bed', {});
+      if (p.panel === 'cook') openPanel('cook', {});
       break;
-    case 'scene': R.hover = null; $('#tip').hidden = true; fitZoom(); break;
+    case 'scene':
+      R.hover = null; $('#tip').hidden = true; fitZoom();
+      if (p === 'farm') maybeOfferPet();
+      break;
+    case 'fish': startFishing(p.x, p.y); break;
     case 'passOut': sleep(true); break;
     case 'hour': refreshBadge(); break;
   }
@@ -64,6 +70,85 @@ function fitZoom() {
     else z = innerWidth >= 1500 ? 3 : 2;
   }
   if (z !== R.zoom) setZoom(z);
+}
+
+// ---------------------------------------------------------------- 寵物：第一次出門時，門口有小狗和小貓
+function maybeOfferPet() {
+  const st = G.st;
+  if (!st || st.pet || st.petAsk === st.day || mode !== 'game') return;
+  setTimeout(() => { if (!G.st.pet && !UI.open && G.player.scene === 'farm') openPanel('petPick'); }, 700);
+}
+
+// ---------------------------------------------------------------- 釣魚小遊戲
+// 拋竿 → 等 1～3 秒 → 上鉤！指針在條上來回跑，跑進綠區時按下去就釣到
+let fishing = null;
+function startFishing(x, y) {
+  const p = G.player;
+  fishing = { x, y, phase: 'wait', t: 1 + Math.random() * 2.2, mark: 0, dir: 1 };
+  R.ui.bobber = { x, y, bite: false };
+  G.paused = true;
+  $('#fishing').hidden = false;
+  $('#fishing').className = 'fishing wait';
+  $('#fishMsg').textContent = '浮標漂著……';
+  $('#fishMsg').className = 'fish-msg';
+  sfx('refill');
+}
+function fishPhaseBite() {
+  const f = fishing;
+  f.fish = rollFish();
+  const diff = f.fish === 'boot' ? 1 : D.FISH[f.fish].diff;
+  f.zw = D.ROD_ZONE[G.st.tools.rod] * (1 - (diff - 1) * .1);
+  f.za = .08 + Math.random() * (.84 - f.zw);
+  f.speed = .55 + diff * .22;
+  f.mark = Math.random() < .5 ? 0 : 1;
+  f.dir = f.mark ? -1 : 1;
+  f.phase = 'bite';
+  f.t = 4;
+  R.ui.bobber.bite = true;
+  $('#fishing').className = 'fishing';
+  $('#fishMsg').textContent = '！上鉤了！';
+  $('#fishMsg').className = 'fish-msg bite';
+  $('#fishZone').style.left = (f.za * 100) + '%';
+  $('#fishZone').style.width = (f.zw * 100) + '%';
+  sfx('pop');
+}
+function updateFishing(dt) {
+  const f = fishing;
+  if (!f) return;
+  f.t -= dt;
+  if (f.phase === 'wait') { if (f.t <= 0) fishPhaseBite(); return; }
+  if (f.phase === 'bite') {
+    f.mark += f.dir * f.speed * dt;
+    if (f.mark > 1) { f.mark = 1; f.dir = -1; }
+    if (f.mark < 0) { f.mark = 0; f.dir = 1; }
+    $('#fishMark').style.left = (f.mark * 100) + '%';
+    if (f.t <= 0) endFishing('魚跑掉了……（太慢了）', false);
+    return;
+  }
+  if (f.phase === 'done' && f.t <= 0) {
+    fishing = null;
+    R.ui.bobber = null;
+    $('#fishing').hidden = true;
+    G.paused = !!UI.open;
+  }
+}
+function fishPress() {
+  const f = fishing;
+  if (!f) return;
+  if (f.phase === 'wait') { endFishing('太早拉了，魚被嚇跑了', false); return; }
+  if (f.phase !== 'bite') return;
+  const hit = f.mark >= f.za && f.mark <= f.za + f.zw;
+  if (hit) { endFishing(f.fish === 'boot' ? '咦？好像不是魚……' : '釣到了！', true); catchFish(f.fish, f.x, f.y); }
+  else endFishing('差一點！魚跑掉了', false);
+}
+function endFishing(msg, ok) {
+  const f = fishing;
+  f.phase = 'done';
+  f.t = ok ? .9 : .7;
+  R.ui.bobber.bite = false;
+  $('#fishMsg').textContent = msg;
+  $('#fishMsg').className = 'fish-msg';
+  if (!ok) sfx('bad');
 }
 
 // ---------------------------------------------------------------- 睡覺、換日
@@ -220,6 +305,8 @@ function startGame(slot, fresh) {
   $('#fade').classList.remove('on');
   if (fresh) G.player.inBed = 2.2;
   fitZoom();
+  fishing = null; R.ui.bobber = null; $('#fishing').hidden = true;
+  if (G.player.scene === 'farm') maybeOfferPet();
   mode = 'game';
   $('#title').hidden = true; $('#creator').hidden = true; $('#hud').hidden = false;
   G.paused = false;
@@ -292,8 +379,10 @@ const cv = $('#game');
 let down = null;
 let longTimer = null;
 cv.addEventListener('contextmenu', e => e.preventDefault());
+$('#fishing').addEventListener('pointerdown', e => { e.preventDefault(); fishPress(); });
 cv.addEventListener('pointerdown', e => {
   audioInit();
+  if (fishing) { if (mode === 'game') fishPress(); return; }
   if (mode !== 'game' || G.paused && !R.ui.build) return;
   const [tx, ty] = screenToTile(e.clientX, e.clientY);
   down = { x: e.clientX, y: e.clientY, tx, ty, button: e.button, type: e.pointerType, tiles: [], moved: false, t: performance.now() };
@@ -353,6 +442,7 @@ addEventListener('pointerup', e => {
 function homeClick(cx, cy) {
   const pk = pickAt(cx, cy);
   const [tx, ty] = screenToTile(cx, cy);
+  if (pk && pk.kind === 'pet') { petPet(); return; }
   if (pk && pk.kind === 'furn') { queueJob({ type: 'furn', f: pk.f }); return; }
   if ((tx === DOOR_TILE[0] && (ty === DOOR_TILE[1] || ty === DOOR_TILE[1] - 1))) { queueJob({ type: 'exit' }); return; }
   const f = furnAt(tx, ty);
@@ -365,7 +455,8 @@ function homeTip(e) {
   const { x, y } = R.hover;
   let t = '';
   const f = pk && pk.kind === 'furn' ? pk.f : furnAt(x, y);
-  if (f) t = `<b>${f.name}</b><br><span class="muted">${{ bed: '點一下：上床睡覺（結束今天）', armchair: '點一下：坐下來休息（每天一次，體力 +15）' }[f.id] || '點一下：看看'}</span>`;
+  if (pk && pk.kind === 'pet') t = petTip();
+  else if (f) t = `<b>${f.name}</b><br><span class="muted">${{ bed: '點一下：上床睡覺（結束今天）', armchair: '點一下：坐下來休息（每天一次，體力 +15）', counter: '點一下：做料理' }[f.id] || '點一下：看看'}</span>`;
   else if (x === DOOR_TILE[0] && (y === DOOR_TILE[1] || y === DOOR_TILE[1] - 1)) t = '<b>門口</b><br><span class="muted">點一下：出門去牧場</span>';
   if (!t) { tip.hidden = true; return; }
   tip.innerHTML = t;
@@ -374,12 +465,18 @@ function homeTip(e) {
   tip.style.top = (e.clientY + 18) + 'px';
 }
 
+function petTip() {
+  const pt = G.st.pet;
+  return `<b>${pt.name.replace(/[<>&"]/g, '')}</b>（${D.PETS[pt.sp].word}）<span class="hearts">${'♥'.repeat(Math.floor(pt.love))}</span>${pt.petted ? '' : '<br><span class="good">今天還沒摸</span>'}<br><span class="muted">左鍵：摸摸・右鍵：看資料</span>`;
+}
+
 function leftClick(cx, cy) {
   const st = G.st;
   if (inHome()) { homeClick(cx, cy); return; }
   const tool = D.TOOLS[st.tool].id;
   const pk = pickAt(cx, cy);
   let [tx, ty] = screenToTile(cx, cy);
+  if (pk && pk.kind === 'pet') { petPet(); return; }
   if (pk && pk.kind === 'animal') {
     if (tool === 'brush') queueJob({ type: 'animal', id: pk.a.id, act: 'brush' });
     else openPanel('animal', { a: pk.a });
@@ -401,8 +498,9 @@ function leftClick(cx, cy) {
 function rightClick(cx, cy) {
   const st = G.st;
   if (R.ui.build) { endBuild(); return; }
-  if (inHome()) { cancelJobs(); return; }
+  if (inHome()) { const hp = pickAt(cx, cy); if (hp && hp.kind === 'pet') openPanel('pet'); else cancelJobs(); return; }
   const pk = pickAt(cx, cy);
+  if (pk && pk.kind === 'pet') { openPanel('pet'); return; }
   if (pk && pk.kind === 'building' && pk.b.kind === 'farmhouse') { queueJob({ type: 'door' }); return; }
   let [tx, ty] = screenToTile(cx, cy);
   if (pk && pk.kind === 'animal') { openPanel('animal', { a: pk.a }); return; }
@@ -426,9 +524,11 @@ function updateTip(e) {
   let t = '';
   const tool = D.TOOLS[st.tool].id;
   R.ui.target = null;
-  if (pk && pk.kind === 'animal') {
+  if (pk && pk.kind === 'pet') {
+    t = petTip();
+  } else if (pk && pk.kind === 'animal') {
     const a = pk.a, d = D.ANIMALS[a.sp];
-    t = `<b>${a.name}</b> ${a.sex === 'f' ? '♀' : '♂'}${a.baby ? d.baby : d.name}・心情 ${Math.round(a.mood)}${a.sick ? '・<span class="bad">生病</span>' : ''}${a.preg ? '・' + d.pregWord + '中' : ''}${a.prod && a.sp === 'cow' ? '・可以擠奶' : ''}${a.prod && a.sp === 'sheep' && !a.baby ? '・羊毛長好了' : ''}<br><span class="muted">${tool === 'brush' ? '左鍵：刷毛' : '左鍵 / 右鍵：看資料'}</span>`;
+    t = `<b>${a.name}</b> ${a.sex === 'f' ? '♀' : '♂'}${a.baby ? d.baby : d.name}・心情 ${Math.round(a.mood)}・<span class="hearts">♥${Math.floor(a.love || 0)}</span>${a.sick ? '・<span class="bad">生病</span>' : ''}${a.preg ? '・' + d.pregWord + '中' : ''}${a.prod && a.sp === 'cow' ? '・可以擠奶' : ''}${a.prod && a.sp === 'sheep' && !a.baby ? '・羊毛長好了' : ''}<br><span class="muted">${tool === 'brush' ? '左鍵：刷毛' : '左鍵 / 右鍵：看資料'}</span>`;
   } else if (pk && pk.kind === 'building') {
     const b = pk.b;
     const name = { farmhouse: '農舍', bin: '出貨箱' }[b.kind] || D.BUILDINGS[b.kind]?.name;
@@ -443,14 +543,14 @@ function updateTip(e) {
     }
     if (o) {
       const names = { tree: '樹', edge: '邊界樹林（砍不掉）', stump: '樹樁', stone: '石頭', boulder: '大石頭', weed: '雜草', branch: '斷枝', fence: '柵欄', gate: '柵欄門', egg: '雞蛋', truffle: '松露' };
-      parts.push('<b>' + (names[o.k] || o.k) + '</b>');
+      parts.push('<b>' + (o.q ? '優質' : '') + (names[o.k] || o.k) + '</b>' + (o.q ? ' ✨' : ''));
     }
     if (!o && !c) {
       const g = ground(tx, ty);
       parts.push(['草地', '翻好的土', '', '石板路', '池塘'][g] + (g === 1 && st.wet[ty * D.N + tx] ? '（濕的）' : ''));
     }
     const act = tileAction(tool, tx, ty);
-    const ACT = { till: '翻土', water: '澆水', refill: '裝水', plant: '種' + D.CROPS[st.selSeed].name, cut: '割草', harvest: '收成', clearcrop: '清掉', chop: '砍', mine: '敲', unground: '敲回草地', collect: '撿起來', empty: '水壺空了' };
+    const ACT = { till: '翻土', water: '澆水', refill: '裝水', plant: '種' + D.CROPS[st.selSeed].name, cut: '割草', harvest: '收成', clearcrop: '清掉', chop: '砍', mine: '敲', unground: '敲回草地', collect: '撿起來', empty: '水壺空了', fish: '釣魚' };
     if (act) { parts.push('<span class="muted">左鍵：' + ACT[act] + '</span>'); R.ui.target = 'tile'; }
     else if (c && ripe(c)) parts.push('<span class="muted">右鍵：收成</span>');
     if (penAt(tx, ty)) parts.push('<span class="muted">（牧場裡）</span>');
@@ -474,6 +574,11 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (mode !== 'game') return;
   if (e.target.tagName === 'INPUT') return;
+  if (fishing) {
+    if (k === ' ' || k === 'enter') { e.preventDefault(); fishPress(); }
+    if (k === 'escape') endFishing('收竿了', false);
+    return;
+  }
   if (k === 'escape') {
     if (UI.open) closePanel();
     else if (R.ui.build) endBuild();
@@ -481,7 +586,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (UI.open) return;
-  if (k >= '1' && k <= '7') { selectTool(+k - 1); return; }
+  if (k >= '1' && k <= String(D.TOOLS.length)) { selectTool(+k - 1); return; }
   keys.add(k);
   if (k === 'shift') keys.add('shift');
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
@@ -498,6 +603,7 @@ function loop(now) {
   const dt = Math.min(0.1, (now - lastT) / 1000);
   lastT = now;
   if (mode === 'game') {
+    updateFishing(dt);
     update(dt);
     updateHUD(dt);
     saveTimer += dt;

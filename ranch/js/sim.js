@@ -2,11 +2,12 @@
 import * as D from './data.js';
 import {
   G, emit, toast, walkable, animalWalkable, pathTo, near, adjacentGoal, tileAction, applyAction, areaTiles, toolCost,
-  objAt, cropAt, penAt, penInfo, inMap, rnd, pick, ENTRANCE, depositFeed, inv, addItem, checkGoals, animalAct,
+  objAt, cropAt, penAt, penInfo, inMap, rnd, pick, ENTRANCE, depositFeed, inv, addItem, checkGoals, animalAct, productOf,
 } from './game.js';
 import { genTasks, pickNext, nearestWater } from './sched.js';
 import { findPath } from './path.js';
-import { home, homeWalkable, enterHome, exitHome, getUp, useFurniture, farmDoor, DOOR_TILE } from './home.js';
+import { speedBuff, initPetRuntime } from './extras.js';
+import { home, homeWalkable, enterHome, exitHome, getUp, useFurniture, farmDoor, DOOR_TILE, DOOR_IN } from './home.js';
 
 const N = D.N;
 export function dirFrom(dx, dy) {
@@ -158,7 +159,7 @@ function updatePlayer(dt) {
   if (kx || ky) {
     cancel();
     const l = Math.hypot(kx, ky);
-    const sp = (keys.has('shift') ? D.RUN_SPEED : D.WALK_SPEED) * 0.75;
+    const sp = (keys.has('shift') ? D.RUN_SPEED : D.WALK_SPEED) * 0.75 * speedBuff();
     const vx = kx / l * sp * dt, vy = ky / l * sp * dt;
     const tryMove = (nx, ny) => {
       const r = .22;
@@ -207,7 +208,7 @@ function updatePlayer(dt) {
       if (p.repath > .6) { p.repath = 0; p.path = null; p.tried = false; return; }
     }
     const run = p.pathLen > 6;
-    const arrived = stepAlong(p, run ? D.RUN_SPEED : D.WALK_SPEED, dt);
+    const arrived = stepAlong(p, (run ? D.RUN_SPEED : D.WALK_SPEED) * speedBuff(), dt);
     animate(p, run ? 'run' : 'walk', dt);
     if (arrived && job.type === 'move') p.job = null;
     return;
@@ -247,7 +248,7 @@ function updatePlayerHome(dt) {
   if (kx || ky) {
     p.queue = []; p.job = null; p.path = null;
     const l = Math.hypot(kx, ky);
-    const sp = (keys.has('shift') ? D.RUN_SPEED : D.WALK_SPEED) * 0.6;
+    const sp = (keys.has('shift') ? D.RUN_SPEED : D.WALK_SPEED) * 0.6 * speedBuff();
     const vx = kx / l * sp * dt, vy = ky / l * sp * dt;
     const ok = (nx, ny) => {
       const r = .22;
@@ -295,6 +296,70 @@ function updatePlayerHome(dt) {
   animate(p, 'walk', dt);
 }
 
+// ---------------------------------------------------------------- 寵物：跟著你走，晚上在壁爐前睡
+const PET_BED = [1.5, 6.5];
+function petAnim(pt, action, dt) {
+  const n = { stand: 2, walk: 4, eat: 2, sleep: 1 }[action];
+  const rate = { stand: 1.4, walk: 9, eat: 3, sleep: 1 }[action];
+  if (pt._action !== action) { pt._action = action; pt._ft = 0; }
+  pt._ft += dt * rate;
+  pt._frame = Math.floor(pt._ft) % n;
+}
+function petPath(pt, goal, hx, hy) {
+  const inside = pt.scene === 'home';
+  const n = inside ? home().n + 1 : N;
+  const pass = inside ? homeWalkable : walkable;
+  const sx = Math.floor(pt.fx), sy = Math.floor(pt.fy);
+  if (!pass(sx, sy)) return null;
+  if (goal(sx, sy)) return [];
+  return findPath(n, pass, sx, sy, goal, hx, hy, 1500);
+}
+function updatePet(dt) {
+  const st = G.st, pt = st.pet, p = G.player;
+  if (!pt) return;
+  if (pt._action === undefined) initPetRuntime(pt);
+  const sleepy = p.inBed > 0 || (p.scene === 'home' && st.time >= 20 * 60);
+  if (sleepy) {
+    if (pt.scene !== 'home') { pt.scene = 'home'; pt.fx = PET_BED[0]; pt.fy = PET_BED[1]; pt._path = null; }
+    if (Math.hypot(pt.fx - PET_BED[0], pt.fy - PET_BED[1]) > .25) {
+      if (!pt._path) pt._path = petPath(pt, (x, y) => x === Math.floor(PET_BED[0]) && y === Math.floor(PET_BED[1]), 1, 6);
+      if (!pt._path || !pt._path.length) { pt.fx = PET_BED[0]; pt.fy = PET_BED[1]; pt._path = null; }
+      else { stepAlong(pt, 2.4, dt); petAnim(pt, 'walk', dt); return; }
+    }
+    pt.dir = 7;
+    petAnim(pt, 'sleep', dt);
+    return;
+  }
+  // 你換場景（進屋 / 出門）牠就跟過去
+  if (pt.scene !== p.scene) {
+    pt.scene = p.scene;
+    if (p.scene === 'home') { pt.fx = DOOR_IN[0] - .2; pt.fy = DOOR_IN[1] - .1; }
+    else { pt.fx = p.fx + .7; pt.fy = p.fy + .3; }
+    pt._path = null;
+  }
+  const d = Math.hypot(p.fx - pt.fx, p.fy - pt.fy);
+  if (d > 14) { pt.fx = p.fx + .6; pt.fy = p.fy + .6; pt._path = null; }
+  if (d > 1.8) {
+    pt._repath -= dt;
+    if (!pt._path || pt._repath <= 0) {
+      pt._repath = .7;
+      const tx = Math.floor(p.fx), ty = Math.floor(p.fy);
+      const pass = pt.scene === 'home' ? homeWalkable : walkable;
+      pt._path = petPath(pt, (x, y) => pass(x, y) && Math.max(Math.abs(x - tx), Math.abs(y - ty)) <= 1, tx, ty);
+    }
+    if (pt._path && pt._path.length) {
+      stepAlong(pt, d > 4 ? 5.2 : 3.2, dt);
+      petAnim(pt, 'walk', dt);
+      return;
+    }
+    pt._path = null;
+  }
+  // 在旁邊：站著，偶爾低頭聞一聞，面向你
+  pt._t += dt;
+  if (d > .4) { const dd = dirFrom(p.fx - pt.fx, p.fy - pt.fy); if (dd !== null && pt._action !== 'eat') pt.dir = dd; }
+  petAnim(pt, pt._t % 9 > 7.5 ? 'eat' : 'stand', dt);
+}
+
 // ---------------------------------------------------------------- 員工
 const claimed = new Map();      // 工作 id → 員工 id
 const skipUntil = new Map();    // 工作 id → 遊戲時間（走不過去的先跳過）
@@ -338,12 +403,13 @@ function finishWorkerTask(w) {
     case 'replant': ok = applyAction('plant', t.x, t.y, 'worker'); break;
     case 'collect':
       if (animal) {
-        if (animal.sp === 'cow' && animal.prod) { animal.prod = false; (bag || st.inv).milk = ((bag || st.inv).milk || 0) + 1; ok = true; }
-        if (animal.sp === 'sheep' && animal.prod) { animal.prod = false; animal.woolDays = 0; (bag || st.inv).wool = ((bag || st.inv).wool || 0) + 1; ok = true; }
+        const B = bag || st.inv;
+        if (animal.sp === 'cow' && animal.prod) { const it = productOf(animal, 'milk'); animal.prod = false; animal.prodQ = false; B[it] = (B[it] || 0) + 1; ok = true; }
+        if (animal.sp === 'sheep' && animal.prod) { const it = productOf(animal, 'wool'); animal.prod = false; animal.prodQ = false; animal.woolDays = 0; B[it] = (B[it] || 0) + 1; ok = true; }
       } else ok = applyAction('collect', t.x, t.y, 'worker', bag);
       break;
     case 'brush':
-      if (animal && !animal.brushed) { animal.brushed = true; animal.mood = Math.min(100, animal.mood + D.BRUSH_MOOD[st.tools.brush]); ok = true; emit('heart', animal); }
+      if (animal && !animal.brushed) { animal.brushed = true; animal.mood = Math.min(100, animal.mood + D.BRUSH_MOOD[st.tools.brush]); animal.love = Math.min(D.LOVE_MAX, (animal.love || 0) + .25); ok = true; emit('heart', animal); }
       break;
     case 'nurse':
       if (animal && animal.sick) {
@@ -547,7 +613,7 @@ export function update(dt) {
   if (!st || G.paused) return;
   dt = Math.min(dt, 0.1);
   st.playMs += dt * 1000;
-  if (st.typhoonDay) { updatePlayer(dt); return; }
+  if (st.typhoonDay) { updatePlayer(dt); updatePet(dt); return; }
   st.time += dt * D.MIN_PER_SEC;
   if (st.time >= D.DAY_END) {
     st.time = D.DAY_END;
@@ -558,6 +624,7 @@ export function update(dt) {
   const h = Math.floor(st.time / 60);
   if (h !== hourMark) { hourMark = h; emit('hour', h); }
   updatePlayer(dt);
+  updatePet(dt);
   for (const w of st.workers) updateWorker(w, dt);
   for (const a of st.animals) updateAnimal(a, dt);
   updateBuilders(dt);

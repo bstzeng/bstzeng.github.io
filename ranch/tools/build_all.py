@@ -47,6 +47,10 @@ def animal_block():
             o[name] = {a: [[ag.frame_for_dir(sp, baby, a, f, d, sheared, cache).encode() for d in range(5)]
                            for f in range(n)] for a, n in ag.ACTIONS.items()}
         out[sp] = o
+    for sp in ag.PETS:
+        w, h, ax, ay = ag.CANVAS[sp]
+        out[sp] = dict(w=w, h=h, ax=ax, ay=ay, adult={a: [[ag.frame_for_dir(sp, False, a, f, d, False, cache).encode() for d in range(5)]
+                                                          for f in range(n)] for a, n in ag.ACTIONS.items()})
     return out
 
 
