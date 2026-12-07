@@ -44,9 +44,10 @@ function miniIcon(kind) {
     sick: ['..#..', '.###.', '#####', '#####', '.###.'],
     bang: ['##', '##', '##', '..', '##'],
     zz: ['####', '..#.', '.#..', '####'],
+    crown: ['#.#.#', '#####', '#####'],
     hungry: ['#...#', '#.#.#', '#####', '.###.'],
   };
-  const col = { heart: '#ff7aa8', sick: '#86c45a', bang: '#ffde4a', zz: '#dde3ef', hungry: '#e0bf62' }[kind];
+  const col = { heart: '#ff7aa8', sick: '#86c45a', bang: '#ffde4a', zz: '#dde3ef', hungry: '#e0bf62', crown: '#ffe27a' }[kind];
   const p = pats[kind];
   const c = document.createElement('canvas');
   c.width = p[0].length + 2; c.height = p.length + 2;
@@ -171,6 +172,8 @@ export function draw(dt) {
     const shk = R.shakes.get(k);
     if (shk && shk > R.t) sh = Math.round(Math.sin(R.t * 60));
     add(x + y + 1, spr.cv, sx - spr.ax + sh, sy - spr.ay, { pick: { kind: 'obj', x, y } });
+    // 優質產品：一閃一閃的金色光點
+    if (o.q && Math.floor(R.t * 3 + x) % 3 === 0) add(x + y + 1.001, null, sx + 2, sy - spr.ay - 2, { dot: '#ffe27a' });
   }
   for (const [k, c] of Object.entries(st.crops)) {
     const i = k.indexOf(',');
@@ -207,6 +210,21 @@ export function draw(dt) {
     const spr = animalFrame(a.sp, animalVariant(a), a._action || 'stand', a._frame || 0, a.dir, a.sick ? 'sick' : null);
     add(a.fx + a.fy, spr.cv, sx - spr.ax, sy - spr.ay, { pick: { kind: 'animal', a }, status: animalStatus(a), top: sy - spr.ay });
   }
+  // 寵物
+  const pet = st.pet;
+  if (pet && pet.scene === 'farm') {
+    const [sx, sy] = W2S(pet.fx, pet.fy);
+    const spr = animalFrame(pet.sp, 'adult', pet._action || 'stand', pet._frame || 0, pet.dir);
+    add(pet.fx + pet.fy, spr.cv, sx - spr.ax, sy - spr.ay, { pick: { kind: 'pet' }, status: pet.petted ? null : 'heart', top: sy - spr.ay });
+  }
+  // 釣魚的浮標
+  if (R.ui.bobber) {
+    const bb = R.ui.bobber;
+    const [bx, by] = W2S(bb.x + .5, bb.y + .5);
+    const dip = bb.bite ? (Math.floor(R.t * 10) % 2) * 2 : Math.round(Math.sin(R.t * 3));
+    add(bb.x + bb.y + 1.5, null, bx, by - 3 + dip, { dot: '#e84a4a' });
+    add(bb.x + bb.y + 1.5, null, bx, by - 1 + dip, { dot: '#ffffff' });
+  }
   // 人
   const person = (e, look, tag) => {
     const [sx, sy] = W2S(e.fx, e.fy);
@@ -220,7 +238,7 @@ export function draw(dt) {
   list.sort((a, b) => a.depth - b.depth);
   R.picks = [];
   for (const d of list) {
-    if (d.dot) { ctx.fillStyle = d.dot; ctx.fillRect(d.x, d.y, 1, 2); continue; }
+    if (d.dot) { ctx.fillStyle = d.dot; ctx.fillRect(d.x, d.y, d.dot === '#ffe27a' || d.dot === '#e84a4a' || d.dot === '#ffffff' ? 2 : 1, 2); continue; }
     if (d.sw !== undefined) ctx.drawImage(d.cv, d.sx, 0, d.sw, d.sh, d.x, d.y, d.sw, d.sh);
     else ctx.drawImage(d.cv, d.x, d.y);
     if (d.pick) R.picks.push(d);
@@ -245,6 +263,7 @@ function animalStatus(a) {
   if (a.hunger > 0) return 'hungry';
   if (a.preg) return 'heart';
   if (a.prod && !a.baby && (a.sp === 'cow' || a.sp === 'sheep')) return 'bang';
+  if ((a.love || 0) >= D.LOVE_MAX) return 'crown';
   return null;
 }
 
@@ -425,6 +444,12 @@ function drawHome(dt) {
       }
       for (const strip of strips(b, L)) add(strip.depth + i * .001, L.cv, sx - L.ax + strip.sx, sy - L.ay, { sx: strip.sx, sw: strip.w, sh: L.h, pick: { kind: 'furn', f } });
     });
+  }
+  const pet = st.pet;
+  if (pet && pet.scene === 'home') {
+    const [sx, sy] = W2S(pet.fx, pet.fy);
+    const spr = animalFrame(pet.sp, 'adult', pet._action || 'stand', pet._frame || 0, pet.dir);
+    add(pet.fx + pet.fy, spr.cv, sx - spr.ax, sy - spr.ay, { pick: { kind: 'pet' } });
   }
   if (!p.inBed) {
     const [sx, sy] = W2S(p.fx, p.fy);

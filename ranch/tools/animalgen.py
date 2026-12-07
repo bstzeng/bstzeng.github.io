@@ -29,12 +29,21 @@ M = {
     'wool': (74, 75, 76),
     'eye': (4, 4, 4),
     'chick': (86, 81, 69),       # 小雞黃
+    'tan': (28, 29, 30),         # 柴犬色
+    'cream': (3, 39, 40),
+    'ears': (29, 30, 31),
+    'ginger': (66, 67, 30),      # 橘貓
+    'gdark': (67, 30, 31),
+    'nose': (1, 1, 1),
 }
 
 ACTIONS = {'stand': 2, 'walk': 4, 'eat': 2, 'sleep': 1}
 SPECIES = ['chicken', 'cow', 'sheep', 'pig']
 SPECIES_ZH = {'chicken': '雞', 'cow': '牛', 'sheep': '羊', 'pig': '豬'}
-CANVAS = {'chicken': (20, 18, 10, 14), 'cow': (36, 30, 18, 24), 'sheep': (30, 26, 15, 21), 'pig': (30, 24, 15, 20)}
+CANVAS = {'chicken': (20, 18, 10, 14), 'cow': (36, 30, 18, 24), 'sheep': (30, 26, 15, 21), 'pig': (30, 24, 15, 20),
+          'dog': (26, 22, 13, 17), 'cat': (24, 20, 12, 16)}
+PETS = ['dog', 'cat']
+PET_ZH = {'dog': '狗', 'cat': '貓'}
 
 
 class E:
@@ -245,6 +254,56 @@ def model(species, baby, action, f, sheared=False):
         parts.append(E(S((-7.4, by + 1.2, 0)), S((.6, .8, .6)), 'dpink'))
         if not sleep:
             parts += legs([-4.2 * s, 4.2 * s], [-2.3 * s, 2.3 * s], 3.4 * s, 1.2 * s, 'pink', phase, 1.3 * s, 'dpink', s)
+    elif species == 'dog':
+        # 柴犬：捲尾巴、立耳、白口鼻
+        by = 5.2 if not sleep else 2.4
+        parts.append(E((0, by - bob * .3, 0), (4.4, 2.7, 2.4), 'tan'))
+        parts.append(E((.8, by - 1.4, 0), (3.0, 1.4, 1.9), 'cream'))
+        hx, hy = 4.4, 8.4
+        if eat:
+            hx, hy = 5.4, 3.6 + (1 - eatdip) * 1.5
+        if sleep:
+            hx, hy = 4.0, 2.6
+        hy -= bob * .3
+        parts.append(E((hx, hy, 0), (2.5, 2.3, 2.3), 'tan'))
+        parts.append(E((hx + 2.0, hy - .7, 0), (1.4, 1.0, 1.2), 'cream'))
+        parts.append(E((hx + 3.3, hy - .4, 0), (.45, .45, .5), 'nose'))
+        for z in (-1, 1):
+            parts.append(E((hx - .3, hy + 2.2, z * 1.3), (.6, 1.2, .55), 'ears'))
+            if not sleep:
+                decals.append(((hx + 1.7, hy + .5, z * 1.0), 4))
+        wag = (math.sin(f * 2.4) * .9) if action in ('stand', 'walk') else 0
+        parts.append(E((-4.2, by + 2.2, wag), (1.0, 1.3, 1.0), 'tan'))
+        parts.append(E((-3.7, by + 3.0, wag), (.7, .7, .7), 'cream'))
+        if not sleep:
+            parts += legs([-2.8, 2.8], [-1.4, 1.4], 3.2, .7, 'tan', phase, 1.3, 'cream', 1.0)
+    elif species == 'cat':
+        # 橘貓：虎斑、尖耳、長尾巴翹起來
+        def cat_mat(P):
+            return 'gdark' if math.sin(P[0] * 1.7) > .55 and P[1] > 3.5 else 'ginger'
+        by = 4.6 if not sleep else 2.2
+        parts.append(E((0, by - bob * .3, 0), (3.9, 2.3, 2.0), cat_mat))
+        parts.append(E((.6, by - 1.2, 0), (2.5, 1.2, 1.6), 'cream'))
+        hx, hy = 3.9, 7.2
+        if eat:
+            hx, hy = 4.8, 3.2 + (1 - eatdip) * 1.5
+        if sleep:
+            hx, hy = 3.4, 2.4
+        hy -= bob * .3
+        parts.append(E((hx, hy, 0), (2.2, 2.0, 2.1), 'ginger'))
+        parts.append(E((hx + 1.7, hy - .7, 0), (.9, .7, 1.0), 'cream'))
+        parts.append(E((hx + 2.4, hy - .3, 0), (.3, .3, .35), 'nose'))
+        for z in (-1, 1):
+            parts.append(E((hx - .2, hy + 2.0, z * 1.2), (.55, 1.0, .45), 'gdark'))
+            if not sleep:
+                decals.append(((hx + 1.5, hy + .4, z * .95), 4))
+        sway = (math.sin(f * 1.9) * .7) if action in ('stand', 'walk') else 0
+        if sleep:
+            parts.append(E((-1.0, 1.2, 2.2), (3.2, .6, .6), 'ginger'))
+        else:
+            parts.append(E((-4.0, by + 1.6, sway), (.55, 2.4, .55), 'ginger'))
+            parts.append(E((-4.3, by + 3.8, sway), (.6, .8, .6), 'gdark'))
+            parts += legs([-2.4, 2.4], [-1.2, 1.2], 2.8, .6, 'ginger', phase, 1.2, 'cream', 1.0)
     return parts, decals
 
 

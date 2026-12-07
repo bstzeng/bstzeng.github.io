@@ -18,6 +18,7 @@ export const TOOLS = [
   { id: 'brush', name: '刷子', key: '5', cost: 1, desc: '刷動物讓牠開心；羊毛長好時順便收羊毛' },
   { id: 'axe', name: '斧頭', key: '6', cost: 3, desc: '砍樹、樹樁、斷枝，得到木材' },
   { id: 'pick', name: '十字鎬', key: '7', cost: 3, desc: '敲石頭得到石材；也能把土地、石板路敲回草地' },
+  { id: 'rod', name: '釣竿', key: '8', cost: 2, desc: '點池塘釣魚；升級後綠色區塊變寬、比較容易釣到稀有的魚' },
 ];
 export const TIER_NAMES = ['銅', '銀', '金'];
 export const TIER_COST_MUL = [1, 0.75, 0.5];         // 升級後體力消耗變少
@@ -60,6 +61,67 @@ export const ITEMS = {
   breed: { name: '配種劑', sell: 0, buy: 500, icon: 'item_breed' },
 };
 for (const [id, c] of Object.entries(CROPS)) ITEMS[id] = { name: c.name, sell: c.sell, icon: 'crop_' + id, crop: true };
+
+// 好感度高的動物會產出優質產品
+export const GOOD = { egg: 'egg_good', milk: 'milk_good', wool: 'wool_good', truffle: 'truffle_good' };
+Object.assign(ITEMS, {
+  egg_good: { name: '優質雞蛋', sell: 90, icon: 'item_egg_good', base: 'egg' },
+  milk_good: { name: '濃郁牛奶', sell: 260, icon: 'item_milk_good', base: 'milk' },
+  wool_good: { name: '極品羊毛', sell: 650, icon: 'item_wool_good', base: 'wool' },
+  truffle_good: { name: '黑松露', sell: 550, icon: 'item_truffle_good', base: 'truffle' },
+});
+export const LOVE_MAX = 10;
+// 好感 → 優質的機率：3 顆心以上開始有機會，10 顆心一定是優質
+export const goodChance = (love) => Math.max(0, Math.min(1, ((love || 0) - 2) / 8));
+
+// ---------------------------------------------------------------- 釣魚
+// seasons：哪些季節有；hours：[開始, 結束)（遊戲時間的小時，可跨午夜）；rain：只有雨天；night：晚上或雨天
+// diff：難度 1～5（指針越快、綠區越窄）；w：出現的權重
+export const FISH = {
+  crucian: { name: '鯽魚', sell: 40, seasons: [0, 1, 2, 3], diff: 1, w: 30 },
+  tilapia: { name: '吳郭魚', sell: 50, seasons: [0, 1, 2], hours: [6, 18], diff: 1, w: 25 },
+  carp: { name: '鯉魚', sell: 90, seasons: [0, 1, 2, 3], diff: 2, w: 18 },
+  loach: { name: '泥鰍', sell: 70, seasons: [0, 1, 2], rain: true, diff: 2, w: 30 },
+  sweetfish: { name: '香魚', sell: 150, seasons: [1], hours: [6, 12], diff: 3, w: 16 },
+  trout: { name: '鱒魚', sell: 140, seasons: [0, 2], diff: 3, w: 15 },
+  catfish: { name: '鯰魚', sell: 200, seasons: [1, 2], night: true, diff: 3, w: 18 },
+  smelt: { name: '公魚', sell: 80, seasons: [3], diff: 2, w: 32 },
+  koi: { name: '錦鯉', sell: 400, seasons: [0, 1, 2, 3], diff: 4, w: 4 },
+  goldfish: { name: '傳說中的金魚', sell: 1200, seasons: [0, 1, 2, 3], diff: 5, w: .7 },
+};
+export const FISH_IDS = Object.keys(FISH);
+for (const [id, f] of Object.entries(FISH)) ITEMS['fish_' + id] = { name: f.name, sell: f.sell, icon: 'fish_' + id, fish: true };
+ITEMS.boot = { name: '舊靴子', sell: 1, icon: 'item_boot', junk: true };
+export const ROD_ZONE = [0.22, 0.29, 0.37];      // 綠區寬度（銅 / 銀 / 金）
+export const ROD_RARE = [1, 1.6, 2.4];           // 稀有魚權重加成
+
+// ---------------------------------------------------------------- 料理
+// need 的 'fish' = 任何一條魚；egg / milk / truffle 也可以用優質版
+// buff：speed 今天走路變快、thrift 今天用工具少花一半體力
+export const RECIPES = {
+  hot_milk: { name: '熱牛奶', need: { milk: 1 }, sta: 25, sell: 150 },
+  fried_egg: { name: '荷包蛋', need: { egg: 1 }, sta: 20, sell: 60 },
+  turnip_soup: { name: '蕪菁湯', need: { turnip: 1 }, sta: 25, sell: 90 },
+  baked_potato: { name: '烤馬鈴薯', need: { potato: 1 }, sta: 35, sell: 160 },
+  eggplant_dish: { name: '燒茄子', need: { eggplant: 1 }, sta: 25, sell: 90 },
+  jam_toast: { name: '藍莓果醬吐司', need: { blueberry: 2 }, sta: 30, sell: 150 },
+  tomato_egg: { name: '番茄炒蛋', need: { tomato: 1, egg: 1 }, sta: 40, sell: 140 },
+  grilled_fish: { name: '鹽烤魚', need: { fish: 1 }, sta: 45, sell: 130 },
+  omelet: { name: '歐姆蛋', need: { egg: 2, milk: 1 }, sta: 50, sell: 260 },
+  corn_soup: { name: '玉米濃湯', need: { corn: 1, milk: 1 }, sta: 55, sell: 260 },
+  fish_soup: { name: '鮮魚湯', need: { fish: 1, potato: 1 }, sta: 60, sell: 240, buff: 'thrift' },
+  strawberry_cake: { name: '草莓蛋糕', need: { strawberry: 2, egg: 1, milk: 1 }, sta: 60, sell: 420, buff: 'speed' },
+  pumpkin_pie: { name: '南瓜派', need: { pumpkin: 1, egg: 1, milk: 1 }, sta: 80, sell: 560, buff: 'speed' },
+  truffle_risotto: { name: '松露燉飯', need: { truffle: 1, milk: 1 }, sta: 100, sell: 520, buff: 'both' },
+};
+export const BUFF_ZH = { speed: '今天走路變快', thrift: '今天用工具只花一半體力', both: '今天走路變快、用工具只花一半體力' };
+for (const [id, r] of Object.entries(RECIPES)) ITEMS['dish_' + id] = { name: r.name, sell: r.sell, icon: 'dish_' + id, dish: true };
+export const INGREDIENT_ZH = { fish: '任何一條魚' };
+
+// ---------------------------------------------------------------- 寵物
+export const PETS = { dog: { name: '小狗', word: '狗' }, cat: { name: '小貓', word: '貓' } };
+export const PET_NAMES = { dog: ['小黑', '阿柴', '旺財', '豆豆', '來福', '麻吉'], cat: ['橘子', '咪咪', '小虎', '奶油', '肉鬆', '喵喵'] };
+export const PET_GIFTS = [['wood', 3], ['hay', 3], ['stone', 2], ['fish_crucian', 1], ['truffle', .6]];
 
 // 建築：建築公司蓋 7 天（加急多付一倍錢，3 天）
 export const BUILD_DAYS = 7;
@@ -116,7 +178,11 @@ export const GOALS = [
   { id: 'g11', name: '雇到 3 位員工', need: 3, stat: 'workers', reward: { money: 1000 } },
   { id: 'g12', name: '每種工作都交給員工做過一次', need: 10, stat: 'taskKinds', reward: { money: 3000 } },
   { id: 'g13', name: '撐過第一次颱風', reward: { money: 1000 } },
-  { id: 'g14', name: '把所有工具升到金', need: 7, stat: 'goldTools', reward: { money: 5000 } },
+  { id: 'g14', name: '把所有工具升到金', need: 8, stat: 'goldTools', reward: { money: 5000 } },
+  { id: 'g16', name: '釣到 5 種不同的魚', need: 5, stat: 'fishKinds', reward: { money: 800 } },
+  { id: 'g17', name: '做出 5 道不同的料理', need: 5, stat: 'dishKinds', reward: { money: 800 } },
+  { id: 'g18', name: '一隻動物的好感到滿（10 顆心）', need: 10, stat: 'maxLove', reward: { money: 1000 } },
+  { id: 'g19', name: '和寵物變成好朋友（10 顆心）', need: 10, stat: 'petLove', reward: { money: 500 } },
   { id: 'g15', name: '存到 100,000 元', need: 100000, stat: 'money', reward: {} },
 ];
 

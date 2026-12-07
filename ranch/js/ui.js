@@ -6,7 +6,8 @@ import {
   WEATHER_ZH, WEATHER_ICON, toolTier, season, sellAnimal,
 } from './game.js';
 import { forecast } from './sched.js';
-import { iconURL, charFrame } from './sprites.js';
+import { iconURL, charFrame, animalFrame } from './sprites.js';
+import { canCook, cook, eat, haveIng, adoptPet, petPet, fishNow } from './extras.js';
 import { R } from './render.js';
 import { sfx } from './audio.js';
 
@@ -14,6 +15,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ic = (name, cls = '') => `<img class="ic ${cls}" src="${iconURL(name)}" alt="">`;
 const money = n => n.toLocaleString('zh-TW');
+const hearts = (v) => { const n = Math.floor(v || 0); return '<span class="hearts" title="好感 ' + n + ' / 10">' + '♥'.repeat(n) + '<span class="off">' + '♥'.repeat(10 - n) + '</span></span>'; };
 export const UI = { open: null, tab: {}, onClose: null };
 
 // ---------------------------------------------------------------- 訊息
@@ -52,6 +54,8 @@ export function updateHUD(dt, force = false) {
   if (st.animals.length || st.feed) extra.push('🌾 飼料倉 ' + st.feed + ' / ' + feedCap());
   const working = st.workers.filter(w => w._on).length;
   if (st.workers.length) extra.push('👥 ' + (st.strike ? '員工罷工中' : st.time >= D.WORK_END ? '員工已下班' : working + ' 人上工中'));
+  if (tool === 'rod') extra.push('🎣 池塘現在有 ' + fishNow().length + ' 種魚');
+  if (st.buff && (st.buff.speed || st.buff.thrift || st.buff.both)) extra.push('🍰 ' + D.BUFF_ZH[st.buff.both ? 'both' : st.buff.speed && st.buff.thrift ? 'both' : st.buff.speed ? 'speed' : 'thrift']);
   if (st.tomorrow === 'typhoon') extra.push('<b class="bad">🌀 颱風警報：明天颱風</b>');
   $('#hExtra').innerHTML = extra.join('<br>');
   if (UI.open === 'sched' && st.time - (UI.schedT || 0) > 15) renderPanel();
@@ -129,6 +133,11 @@ export function renderPanel() {
   $('#mTitle').innerHTML = title;
   $('#mBody').innerHTML = body;
   if (name === 'sched') drawTimeline();
+  for (const cv of $('#mBody').querySelectorAll('canvas[data-pet]')) {
+    const fr = animalFrame(cv.dataset.pet, 'adult', 'stand', 0, 3);
+    cv.width = fr.w; cv.height = fr.h;
+    cv.getContext('2d').drawImage(fr.cv, 0, 0);
+  }
   for (const cv of $('#mBody').querySelectorAll('canvas[data-look]')) {
     const look = JSON.parse(cv.dataset.look);
     const fr = charFrame(look, +(cv.dataset.dir || 4), 'stand', 0);
@@ -197,6 +206,7 @@ const PANELS = {
         if (t2.id === 'can') eff += '・水量 ' + D.CAN_CAP[tier] + (next < 3 ? ' → ' + D.CAN_CAP[next] : '');
         if (t2.id === 'axe' || t2.id === 'pick') eff = '力道 ×' + D.TIER_POWER[tier] + (next < 3 ? ' → ×' + D.TIER_POWER[next] : '');
         if (t2.id === 'brush') eff = '心情 +' + D.BRUSH_MOOD[tier] + (next < 3 ? ' → +' + D.BRUSH_MOOD[next] : '');
+        if (t2.id === 'rod') eff = '綠區 ' + Math.round(D.ROD_ZONE[tier] * 100) + '%' + (next < 3 ? ' → ' + Math.round(D.ROD_ZONE[next] * 100) + '%' : '') + '・稀有魚 ×' + D.ROD_RARE[tier] + (next < 3 ? ' → ×' + D.ROD_RARE[next] : '');
         eff += '・體力 ' + (t2.cost * D.TIER_COST_MUL[tier]).toFixed(1).replace('.0', '') + (next < 3 ? ' → ' + (t2.cost * D.TIER_COST_MUL[next]).toFixed(1).replace('.0', '') : '');
         h += `<div class="item">${ic('tool_' + t2.id + '_' + tier)}<div class="grow"><b>${t2.name}</b>（${D.TIER_NAMES[tier]}）<br><span class="muted">${eff}</span></div>
           ${next < 3 ? `<span class="price">${money(D.UPGRADE_PRICE[next])} 元</span><button class="btn" data-upgrade="${t2.id}">升到${D.TIER_NAMES[next]}</button>` : '<span class="good">已經最強</span>'}</div>`;
@@ -300,10 +310,19 @@ const PANELS = {
     let h = `<div class="box">🌾 飼料倉 ${st.feed} / ${feedCap()} 份　💧 水壺 ${st.water} / ${D.CAN_CAP[toolTier('can')]}</div><h3>物品</h3><div class="grid">`;
     const items = Object.entries(st.inv).filter(([, n]) => n > 0);
     if (!items.length) h += '<p class="muted">背包是空的。</p>';
-    for (const [id, n] of items) h += `<div class="cell">${ic(D.ITEMS[id].icon)}<span>${D.ITEMS[id].name}<br>×${n}</span></div>`;
+    for (const [id, n] of items) {
+      const it = D.ITEMS[id];
+      h += `<div class="cell">${ic(it.icon)}<span>${it.name}<br>×${n}</span>${it.dish ? `<button class="btn small primary" data-eat="${id}" title="體力 +${D.RECIPES[id.slice(5)].sta}">吃</button>` : ''}</div>`;
+    }
     h += '</div><h3>種子</h3><div class="grid">';
     for (const id of D.CROP_IDS) if (st.seeds[id]) h += `<div class="cell">${ic('seed_' + id)}<span>${D.CROPS[id].name}<br>×${st.seeds[id]}</span></div>`;
-    h += '</div><p class="muted">要賣東西：點農舍旁邊的出貨箱。要補飼料：點飼料倉。</p>';
+    h += `</div><h3>🐟 魚類圖鑑　<span class="muted">${Object.keys(st.stats.fishKinds).length} / ${D.FISH_IDS.length}</span></h3><div class="grid">`;
+    for (const id of D.FISH_IDS) {
+      const f = D.FISH[id], n = st.stats.fishKinds[id];
+      const when = [f.seasons.length === 4 ? '四季' : f.seasons.map(x => D.SEASONS[x]).join('、') + '天', f.hours ? f.hours[0] + '～' + f.hours[1] + ' 點' : '', f.rain ? '雨天' : '', f.night ? '晚上或雨天' : ''].filter(Boolean).join('・');
+      h += `<div class="cell" title="${n ? f.name + '：賣 ' + f.sell + ' 元・' + when : '還沒釣過'}">${ic('fish_' + id, n ? '' : 'unknown')}<span>${n ? f.name + '<br>×' + n : '？？？<br><span class="muted">' + when + '</span>'}</span></div>`;
+    }
+    h += '</div><p class="muted">要賣東西：點農舍旁邊的出貨箱。要補飼料：點飼料倉。料理在家裡的廚房做。</p>';
     return ['🎒 背包', h];
   },
 
@@ -359,6 +378,7 @@ const PANELS = {
     const h = `<div class="row"><div class="grow">
       <b style="font-size:16px">${esc(a.name)}</b> ${a.sex === 'f' ? '♀ 母' : '♂ 公'}${a.baby ? d.baby : d.name}・${a.age} 天大<br>
       心情 <div class="bar" style="display:inline-block;width:120px;vertical-align:middle"><i style="width:${a.mood}%;background:${a.mood > 60 ? '#9ad06a' : a.mood > 30 ? '#f2b84a' : '#e07a62'}"></i></div> ${Math.round(a.mood)}<br>
+      好感 ${hearts(a.love)}<br>
       今天：${a.petted ? '摸過了 ✓' : '還沒摸'}・${a.brushed ? '刷過了 ✓' : '還沒刷'}<br>${status.join('<br>')}</div></div>
       <div class="row" style="margin-top:8px">
         <button class="btn" data-aact="pet">🤚 摸摸</button>
@@ -367,8 +387,51 @@ const PANELS = {
         ${!a.baby && a.sex === 'f' && !a.preg ? `<button class="btn ${breedWhy || !inv('breed') ? 'off' : ''}" data-aact="breed" title="${breedWhy || ''}">💗 用配種劑（背包 ${inv('breed')}）</button>` : ''}
         <button class="btn danger" data-aact="sell">賣掉（${animalPrice(a)} 元）</button>
       </div>
-      <p class="muted">${breedWhy && !a.baby && a.sex === 'f' ? '配種：' + breedWhy + '。' : ''}心情好（60 以上）的母動物，同牧場有公的就有機會自然懷孕；用配種劑一定成功。刷毛請拿刷子點牠。</p>`;
+      <p class="muted">${breedWhy && !a.baby && a.sex === 'f' ? '配種：' + breedWhy + '。' : ''}心情好（60 以上）的母動物，同牧場有公的就有機會自然懷孕；用配種劑一定成功。刷毛請拿刷子點牠。</p>
+      <p class="muted">好感：每天摸摸、刷毛、讓牠吃飽會慢慢增加（員工刷毛也會加一點），餓肚子或生病會掉。3 顆心以上開始有機會產出<b>優質產品</b>（賣比較貴），10 顆心一定是優質的。現在優質機率 ${Math.round(D.goodChance(a.love) * 100)}%。</p>`;
     return [(a.sp === 'chicken' ? '🐔 ' : a.sp === 'cow' ? '🐮 ' : a.sp === 'sheep' ? '🐑 ' : '🐷 ') + esc(a.name), h];
+  },
+
+  // ---------------- 廚房
+  cook() {
+    const st = G.st;
+    let h = '<p class="muted">用作物、雞蛋、牛奶、魚做菜。做好的料理可以吃（補體力，有些還有特別效果），也可以放進出貨箱賣。</p><div class="list">';
+    for (const [id, r] of Object.entries(D.RECIPES)) {
+      const ok = canCook(id);
+      const made = st.stats.dishKinds[id];
+      const need = Object.entries(r.need).map(([k, n]) => {
+        const have = haveIng(k);
+        const name = D.INGREDIENT_ZH[k] || D.ITEMS[k].name;
+        return `<span class="${have >= n ? '' : 'lack'}">${name} ${have}/${n}</span>`;
+      }).join('、');
+      h += `<div class="item recipe">${ic('dish_' + id, made ? '' : 'unknown')}<div class="grow"><b>${r.name}</b> ${made ? '<span class="good">★ 做過 ' + made + ' 次</span>' : '<span class="muted">新食譜</span>'}<br>
+        <span class="need">${need}</span><br><span class="muted">體力 +${r.sta}${r.buff ? '・<b>' + D.BUFF_ZH[r.buff] + '</b>' : ''}・賣 ${r.sell} 元・背包 ${inv('dish_' + id)}</span></div>
+        <button class="btn ${ok ? 'primary' : 'off'}" data-cook="${id}">做</button>${inv('dish_' + id) ? `<button class="btn" data-eat="dish_${id}">吃</button>` : ''}</div>`;
+    }
+    h += '</div>';
+    return ['🍳 廚房　<span class="muted">食譜 ' + Object.keys(st.stats.dishKinds).length + ' / ' + Object.keys(D.RECIPES).length + '　體力 ' + Math.ceil(st.stamina) + ' / ' + st.maxStamina + '</span>', h];
+  },
+
+  // ---------------- 寵物
+  petPick() {
+    const st = G.st;
+    const card = (sp) => `<div class="card"><canvas data-pet="${sp}" width="26" height="22"></canvas><b>${D.PETS[sp].name}</b><br>
+      名字 <input id="petName_${sp}" maxlength="8" value="${D.PET_NAMES[sp][st.day % D.PET_NAMES[sp].length]}"><br>
+      <button class="btn primary" data-adopt="${sp}" style="margin-top:6px">帶牠回家</button></div>`;
+    return ['🐾 門口有小動物', `<p>農舍門口縮著一隻小狗和一隻小貓，看起來又冷又餓……要收養哪一隻呢？</p>
+      <div class="pet-pick">${card('dog')}${card('cat')}</div>
+      <p class="muted">寵物會跟著你走，晚上在壁爐前睡覺。每天摸摸牠會增加好感，好感夠了牠會叼東西回來給你。</p>
+      <div class="row center"><button class="btn" data-petlater="1">以後再說</button></div>`];
+  },
+  pet() {
+    const st = G.st;
+    const pt = st.pet;
+    if (!pt) return ['寵物', '<p>還沒有寵物。</p>'];
+    return [(pt.sp === 'dog' ? '🐕 ' : '🐈 ') + esc(pt.name), `<div class="row"><canvas data-pet="${pt.sp}" width="26" height="22" style="width:78px;height:66px;image-rendering:pixelated"></canvas>
+      <div class="grow"><b style="font-size:16px">${esc(pt.name)}</b>（${D.PETS[pt.sp].word}）・在家第 ${st.day - pt.adopted + 1} 天<br>
+      好感 ${hearts(pt.love)}<br>今天：${pt.petted ? '摸過了 ✓' : '還沒摸'}${pt.gift && !pt.petted ? '・<span class="good">嘴巴裡好像叼著什麼</span>' : ''}</div></div>
+      <div class="row" style="margin-top:8px"><button class="btn primary" data-petpet="1">🤚 摸摸</button><button class="btn" data-petrename="1">改名字</button></div>
+      <p class="muted">每天摸一次好感 +1，一天沒摸會掉一點。好感 2 顆心以上，牠有時會叼木材、乾草、石頭或魚回來；6 顆心以上還可能叼松露。</p>`];
   },
 
   // ---------------- 床（一天的結束）
@@ -551,6 +614,12 @@ export function bindUI(handlers) {
       animalAct(a, d.aact); renderPanel(); return;
     }
     if (d.sleep) { closePanel(); handlers.sleep(); return; }
+    if (d.cook) { cook(d.cook); renderPanel(); updateHUD(0, true); return; }
+    if (d.eat) { eat(d.eat); renderPanel(); updateHUD(0, true); return; }
+    if (d.adopt) { const name = ($('#petName_' + d.adopt).value || '').trim(); closePanel(); adoptPet(d.adopt, name); return; }
+    if (d.petlater) { st.petAsk = st.day; closePanel(); return; }
+    if (d.petpet) { petPet(); renderPanel(); return; }
+    if (d.petrename) { const n = prompt('幫' + st.pet.name + '取新名字（最多 8 個字）', st.pet.name); if (n && n.trim()) st.pet.name = n.trim().slice(0, 8); renderPanel(); return; }
     if (d.ship !== undefined) {
       const id = d.ship, n = d.n === 'all' ? inv(id) : Math.min(1, inv(id));
       if (n <= 0) return;
