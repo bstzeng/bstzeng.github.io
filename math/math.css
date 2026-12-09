@@ -220,6 +220,7 @@ main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 16px 14p
 .caption.done { background: #e5f7ea; }
 @keyframes capIn { from { opacity: 0.3; transform: translateY(4px); } }
 .modal-btns { display: flex; gap: 12px; justify-content: center; }
+.stage > div:not([class]) { width: 100%; display: flex; justify-content: center; }
 .sgroup { display: flex; align-items: center; gap: 8px; width: 100%; justify-content: center; }
 .slabel { font-weight: 900; min-width: 3.5em; text-align: right; }
 .sbox { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-items: center; }
