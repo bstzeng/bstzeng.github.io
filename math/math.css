@@ -445,3 +445,21 @@ tr.weak .pbar i, .lg.weak { background: var(--red); }
 @media (max-width: 480px) { .pvt { grid-template-columns: repeat(4, 56px); } .ldiv { font-size: 1.55rem; } .cmpd { font-size: 1.5rem; } }
 .strip.tl { gap: 14px; row-gap: 18px; }
 .tbl td.hl, .tbl th.hl { background: #c8f0d3; }
+
+/* ---------- 四年級 ---------- */
+.pvtn { display: grid; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; max-width: 100%; }
+.pvtn b { background: #e8f0ff; text-align: center; font-size: .72rem; padding: 4px 0; border-right: 2px solid #c5d3ee; transition: background .3s; white-space: nowrap; }
+.pvtn .pv-d { position: relative; min-height: 1.4em; text-align: center; font-size: 1.9rem; font-weight: 900; color: var(--blue); border-top: 2px solid #c5d3ee; border-right: 2px solid #c5d3ee; transition: background .3s; }
+.pvtn .pv-d.dotr::after { content: '.'; position: absolute; right: -.18em; bottom: .05em; color: var(--ink); z-index: 1; }
+.pvtn .hl { background: #fff4c2; filter: none; }
+.protr, .trisvg, .chart, .linesfig, .quadsvg, .lshape, .hgrid { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.gl.row { flex-direction: row; justify-content: center; gap: 10px; }
+.fbars { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fbar { border-radius: 8px; transition: background .3s; }
+.fbar.full { background: #c8f0d3; }
+.mixed { display: inline-flex; align-items: center; gap: 2px; }
+.whole { font-size: 1.6em; font-weight: 900; }
+.cc.ghost { color: #b0bec5; }
+.cc.dp { position: relative; }
+.cc.dp::after { content: '.'; position: absolute; right: -.2em; bottom: 0; color: var(--ink); }
+@media (max-width: 480px) { .pvtn b { font-size: .62rem; } .pvtn .pv-d { font-size: 1.5rem; } }
