@@ -20,8 +20,10 @@
 | `js/curriculum.js` | 年級、學期總表與一回合的選題規則 |
 | `js/topics/g1a.js`、`g1b.js` | 一上、一下的題型（出題＋解答動畫） |
 | `js/topics/g2a.js`、`g2b.js` | 二上、二下的題型 |
-| `js/shared.js`、`shared2.js` | 跨題型共用的動畫（位值、直式加減、分組、時鐘…） |
+| `js/topics/g3a.js`、`g3b.js` | 三上、三下的題型 |
+| `js/shared.js`、`shared2.js`、`shared3.js` | 跨題型共用的動畫（位值、直式加減乘除、分組、時鐘…） |
 | `js/art2.js` | 二年級用的插圖（百格板、尺、分數、月曆、積木、天平…） |
+| `js/art3.js` | 三年級用的插圖（位值表、毫米尺、角、量杯、秤、圓、數線、統計表、24 時制…） |
 | `js/core.js` | 亂數、選項產生、角色與故事情境 |
 | `js/story.js` | 加減應用題共用的文字與動畫 |
 | `js/art.js` | 所有 SVG 插圖（物品、錢幣、時鐘、形狀…） |
@@ -30,11 +32,11 @@
 
 ## 擴充新年級
 
-1. 新增 `js/topics/g3a.js`，`export default` 一個題型陣列。每個題型長這樣：
+1. 新增 `js/topics/g4a.js`，`export default` 一個題型陣列。每個題型長這樣：
 
    ```js
    {
-     id: '3a-xxx',          // 全站唯一，錯題本靠它找回題型
+     id: '4a-xxx',          // 全站唯一，錯題本靠它找回題型
      name: '題型名稱',
      gen(rng) {             // rng 由種子產生，同一個種子要出同一題
        return {
@@ -50,6 +52,6 @@
    }
    ```
 
-2. 在 `js/curriculum.js` 的 `TOPICS` 登記：`'3a': g3a`。首頁就會自動開放那個學期。
+2. 在 `js/curriculum.js` 的 `TOPICS` 登記：`'4a': g4a`。首頁就會自動開放那個學期。
 
 已發布的題型不要改 `id`，也盡量不要改 `gen` 裡亂數的使用順序，否則錯題本裡的舊題目會變成別題。
