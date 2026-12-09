@@ -26,9 +26,9 @@ export function protractor(deg, { side = 'R', size = 300, ray = true } = {}) {
     if (big && a % 10 === 0) {
       // 外圈：從左邊 0 開始；內圈：從右邊 0 開始
       const edge = a === 0 || a === 180;
-      const ty = (rr) => f1(edge ? cy - 5 : cy - rr * sn + 3);
-      s += `<text x="${f1(cx + (R - 15) * c)}" y="${ty(R - 15)}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#c62828">${180 - a}</text>`;
-      s += `<text x="${f1(cx + (R - 36) * c)}" y="${ty(R - 36)}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1565c0">${a}</text>`;
+      const ty = (rr) => f1(edge ? cy - 4 : cy - rr * sn + 2.5);
+      s += `<text x="${f1(cx + (R - 15) * c)}" y="${ty(R - 15)}" text-anchor="middle" font-size="7" font-weight="800" fill="#c62828">${180 - a}</text>`;
+      s += `<text x="${f1(cx + (R - 31) * c)}" y="${ty(R - 31)}" text-anchor="middle" font-size="6.2" font-weight="800" fill="#1565c0">${a}</text>`;
     }
   }
   s += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="#0d47a1" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="3" fill="#0d47a1"/>`;
@@ -132,12 +132,17 @@ export function linesFig(lines, { size = 240, grid = true } = {}) {
     }
     return [t0, t1];
   };
+  const placed = [];
   lines.forEach((l, i) => {
     const r = (l.ang * Math.PI) / 180, dx = Math.cos(r), dy = -Math.sin(r);
     const px = cx - dy * l.off, py = cy + dx * l.off;
     const [t0, t1] = clip(px, py, dx, dy, 6);
     const [u0, u1] = clip(px, py, dx, dy, 18);
-    const ue = i % 2 ? u1 : u0; // 相鄰的線把名字寫在不同端，比較不會疊在一起
+    // 名字寫在離其他名字比較遠的那一端，比較不會疊在一起
+    const end = (u) => [px + dx * u - dy * 10, py + dy * u + dx * 10];
+    const far = (u) => Math.min(1e9, ...placed.map(([x, y]) => Math.hypot(x - end(u)[0], y - end(u)[1])));
+    const ue = far(u0) >= far(u1) ? u0 : u1;
+    placed.push(end(ue));
     s += `<line class="ln" data-i="${i}" x1="${f1(px + dx * t0)}" y1="${f1(py + dy * t0)}" x2="${f1(px + dx * t1)}" y2="${f1(py + dy * t1)}" stroke="${l.color || '#37474f'}" stroke-width="3.5" stroke-linecap="round"/>`;
     if (l.label) s += `<text class="lnl" x="${f1(px + dx * ue - dy * 10)}" y="${f1(py + dy * ue + dx * 10 + 5)}" text-anchor="middle" font-size="15" font-weight="900" fill="${l.color || '#37474f'}">${l.label}</text>`;
   });
