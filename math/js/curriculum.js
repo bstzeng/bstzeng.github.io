@@ -7,9 +7,13 @@ import g3a from './topics/g3a.js';
 import g3b from './topics/g3b.js';
 import g4a from './topics/g4a.js';
 import g4b from './topics/g4b.js';
+import g5a from './topics/g5a.js';
+import g5b from './topics/g5b.js';
+import g6a from './topics/g6a.js';
+import g6b from './topics/g6b.js';
 
 const CN = ['', '一', '二', '三', '四', '五', '六'];
-const TOPICS = { '1a': g1a, '1b': g1b, '2a': g2a, '2b': g2b, '3a': g3a, '3b': g3b, '4a': g4a, '4b': g4b };
+const TOPICS = { '1a': g1a, '1b': g1b, '2a': g2a, '2b': g2b, '3a': g3a, '3b': g3b, '4a': g4a, '4b': g4b, '5a': g5a, '5b': g5b, '6a': g6a, '6b': g6b };
 
 export const GRADES = [1, 2, 3, 4, 5, 6].map((g) => ({
   id: g,
