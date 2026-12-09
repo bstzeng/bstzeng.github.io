@@ -1,0 +1,48 @@
+// 課程總表：要擴充新年級，只要在 topics/ 新增一個檔案（匯出題型陣列），再登記到這裡
+import g1a from './topics/g1a.js';
+import g1b from './topics/g1b.js';
+
+const CN = ['', '一', '二', '三', '四', '五', '六'];
+const TOPICS = { '1a': g1a, '1b': g1b };
+
+export const GRADES = [1, 2, 3, 4, 5, 6].map((g) => ({
+  id: g,
+  name: `${CN[g]}年級`,
+  sems: ['a', 'b'].map((h) => {
+    const id = `${g}${h}`;
+    return {
+      id,
+      name: `${CN[g]}年級${h === 'a' ? '上' : '下'}學期`,
+      short: `${CN[g]}${h === 'a' ? '上' : '下'}`,
+      types: TOPICS[id] || [],
+    };
+  }),
+}));
+
+export const ROUND_SIZE = 10;
+
+export const allSems = () => GRADES.flatMap((g) => g.sems);
+export const findSem = (id) => allSems().find((s) => s.id === id);
+export function findType(typeId) {
+  for (const s of allSems()) {
+    const i = s.types.findIndex((t) => t.id === typeId);
+    if (i >= 0) return { sem: s, type: s.types[i], no: i + 1 };
+  }
+  return null;
+}
+
+// 每種題型各出一題；題型超過一回合題數時，優先出練得最少的，再照課本順序排
+export function pickTypes(sem, stats, rng) {
+  const types = sem.types;
+  if (types.length <= ROUND_SIZE) {
+    const out = types.slice();
+    let i = 0;
+    while (out.length < ROUND_SIZE && types.length) out.push(types[i++ % types.length]);
+    return out;
+  }
+  const ranked = rng
+    .shuffle(types)
+    .sort((a, b) => (stats[a.id]?.n || 0) - (stats[b.id]?.n || 0))
+    .slice(0, ROUND_SIZE);
+  return types.filter((t) => ranked.includes(t));
+}
