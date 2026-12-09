@@ -1,9 +1,11 @@
 // 課程總表：要擴充新年級，只要在 topics/ 新增一個檔案（匯出題型陣列），再登記到這裡
 import g1a from './topics/g1a.js';
 import g1b from './topics/g1b.js';
+import g2a from './topics/g2a.js';
+import g2b from './topics/g2b.js';
 
 const CN = ['', '一', '二', '三', '四', '五', '六'];
-const TOPICS = { '1a': g1a, '1b': g1b };
+const TOPICS = { '1a': g1a, '1b': g1b, '2a': g2a, '2b': g2b };
 
 export const GRADES = [1, 2, 3, 4, 5, 6].map((g) => ({
   id: g,

@@ -29,6 +29,7 @@ export function speechText(t) {
     .replace(/<[^>]+>/g, '')
     .replace(/\+/g, '加')
     .replace(/−/g, '減')
+    .replace(/×/g, '乘')
     .replace(/=/g, '等於')
     .replace(/□/g, '框框')
     .replace(/＞|>/g, '大於')
