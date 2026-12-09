@@ -30,6 +30,12 @@ const ICONS = {
     `<path d="M20 3l5 10.5 11.5 1.5-8.5 8 2.2 11.5L20 29l-10.2 5.5L12 23l-8.5-8L15 13.5Z" fill="#ffd54f" stroke="#e09b00" stroke-width="1.5" stroke-linejoin="round"/>`,
   pencil: () =>
     `<path d="M3 16H30L38 20L30 24H3Z" fill="#ffca28" stroke="#a37c06" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 16L38 20L30 24Z" fill="#f5d6a8"/><path d="M35 18.6L38 20L35 21.4Z" fill="#333"/><rect x="1" y="16" width="5" height="8" rx="1.5" fill="#f48fb1" stroke="#a37c06" stroke-width="1.2"/>`,
+  paw: () =>
+    `<g fill="#8d6e63"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><circle cx="9" cy="16" r="4"/><circle cx="16" cy="10" r="4"/><circle cx="24" cy="10" r="4"/><circle cx="31" cy="16" r="4"/></g>`,
+  wheel: () =>
+    `<circle cx="20" cy="20" r="16" fill="#37474f"/><circle cx="20" cy="20" r="8" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/><circle cx="20" cy="20" r="2.5" fill="#607d8b"/>`,
+  cup: () =>
+    `<path d="M8 8H32L29 35H11Z" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 17H30.5L29 35H11Z" fill="#64b5f6"/>`,
   kite: () =>
     `<path d="M22 3L35 16L22 29L9 16Z" fill="#4fc3f7" stroke="#01579b" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 3V29M9 16H35" stroke="#01579b" stroke-width="1"/><path d="M22 29Q16 33 20 35Q24 37 14 39" stroke="#777" stroke-width="1.2" fill="none"/><path d="M17 33l3 -1l-1 3z M15 37l3 -1l-1 3z" fill="#ef5350"/>`,
   dot: (o = {}) => `<circle cx="20" cy="20" r="13" fill="${o.color || '#ff8a3d'}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`,
