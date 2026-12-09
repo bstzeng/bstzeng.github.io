@@ -49,14 +49,24 @@ export async function animColumn(S, a, b, op, { intro, end } = {}) {
       if (k === 0 && x === 0 && db[k] === 0) break;
       col.forEach((c) => c.classList.add('colhl'));
       if (x < db[k]) {
-        A[k].classList.add('struck');
-        da[k - 1] -= 1;
-        top[k].textContent = da[k - 1];
-        top[k].classList.add('pop');
+        // 往左找到不是 0 的那一位借；中間的 0 借完變成 9
+        let j = k - 1;
+        while (j > 0 && da[j] === 0) j--;
+        const chain = j < k - 1;
+        if (chain) await S.say(`${name}：${x} 不夠減 ${db[k]}，可是${next}是 0，要再往前，向${PLACE[W - 1 - j]}借。`, 100);
+        for (let i = j; i < k; i++) {
+          A[i + 1].classList.add('struck');
+          da[i] = i === j ? da[i] - 1 : 9;
+          top[i + 1].textContent = da[i];
+          top[i + 1].classList.add('pop');
+          if (i === j) await S.wait(300);
+        }
         x += 10;
+        if (!A[k + 1].classList.contains('struck')) A[k + 1].classList.add('struck');
         top[k + 1].textContent = x;
         top[k + 1].classList.add('pop');
-        await S.say(`${name}：${x - 10} 不夠減 ${db[k]}，向${next}借 1 個十，變成 ${x}。`, 100);
+        if (chain) await S.say(`${PLACE[W - 1 - j]}少 1，中間的 0 變成 9，${name}變成 ${x}。`, 100);
+        else await S.say(`${name}：${x - 10} 不夠減 ${db[k]}，向${next}借 1，變成 ${x}。`, 100);
       }
       const d = x - db[k];
       if (!(k === 0 && d === 0 && W > 1)) R[k + 1].textContent = d;
