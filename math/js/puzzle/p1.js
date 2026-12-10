@@ -1237,7 +1237,7 @@ const snail = Z('snail', '過河與搬運', '蝸牛爬井', 3, [
     });
   },
   (rng) => {
-    const d = rng.int(4, 8), up = 2, down = 1;
+    const d = rng.int(5, 8), up = 2, down = 1;
     return PQ(rng, {
       text: `井深 ${d} 公尺，蝸牛白天爬 2 公尺，晚上滑 1 公尺。第 3 天晚上滑下來以後，蝸牛在幾公尺的地方？`,
       ans: 3, traps: [6, 4, 2], unit: ' 公尺',
