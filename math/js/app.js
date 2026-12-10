@@ -2,9 +2,10 @@
 import { makeRng, newSeed } from './core.js';
 import { GRADES, findSem, findType, pickTypes, ROUND_SIZE } from './curriculum.js';
 import { speak, stopSpeak, sfx, setMuted, isMuted } from './audio.js';
-import { createPlayer } from './anim.js';
+import { createPlayer, setSlow } from './anim.js';
 import * as store from './store.js';
 import { icon } from './art.js';
+import { GIFTED, THEMES } from './gifted/index.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
@@ -17,7 +18,10 @@ const player = createPlayer({
   capEl: $('#caption'),
   replayBtn: $('#animReplay'),
   closeBtn: $('#animClose'),
+  slowBtn: $('#animSlow'),
+  onSlow: (v) => store.setSetting('slow', v),
 });
+setSlow(!!store.get().settings.slow);
 
 // ---------- 聲音開關 ----------
 const btnSound = $('#btnSound');
@@ -48,6 +52,7 @@ function build(type, seed) {
 }
 
 let round = null;
+let backFn = null; // 左上角返回鍵要回哪裡（資優專區用）
 
 function startRound(semId) {
   const sem = findSem(semId);
@@ -80,7 +85,9 @@ function showHome() {
   player.close();
   stopSpeak();
   round = null;
+  backFn = null;
   const wrongN = store.get().wrong.length;
+  const gd = store.get().gifted || {};
   app.innerHTML = `
     <section class="home">
       <div class="hero">
@@ -105,6 +112,17 @@ function showHome() {
           </div>`,
         ).join('')}
       </div>
+      <div class="gifted-home">
+        <h3>🧠 資優數學專區</h3>
+        <p>深度思考題：慢慢想、可以打開提示，自己想出來就拿一顆星！</p>
+        <div class="ggrades">
+          ${GIFTED.map((g) => {
+            if (!g.problems.length) return `<button class="gg" disabled><b>${g.short}</b><small>即將推出</small></button>`;
+            const stars = g.problems.filter((p) => gd[p.id]?.best === 'star').length;
+            return `<button class="gg" data-gg="${g.id}"><b>${g.short}</b><small>${g.problems.length} 題 · ⭐ ${stars}</small></button>`;
+          }).join('')}
+        </div>
+      </div>
       <div class="home-tools">
         <button class="tool" id="goReview" ${wrongN ? '' : 'disabled'}>📒 錯題本練習<small>${wrongN ? `${wrongN} 題待訂正` : '目前沒有錯題'}</small></button>
         <button class="tool" id="goParent">👨‍👩‍👧 家長專區<small>看各題型答對率</small></button>
@@ -112,6 +130,7 @@ function showHome() {
     </section>`;
   app.querySelectorAll('[data-sem]').forEach((b) => b.addEventListener('click', () => startRound(b.dataset.sem)));
   $('#goReview').addEventListener('click', startReview);
+  app.querySelectorAll('[data-gg]').forEach((b) => b.addEventListener('click', () => showGiftedList(+b.dataset.gg)));
   $('#goParent').addEventListener('click', showParent);
   $('#btnBack').hidden = true;
 }
@@ -286,6 +305,7 @@ function showResult() {
 
 // ---------- 家長專區 ----------
 function showParent(semId) {
+  backFn = null;
   player.close();
   stopSpeak();
   const d = store.get();
@@ -330,6 +350,8 @@ function showParent(semId) {
       ${hist ? `<ul class="hist">${hist}</ul>` : '<p class="empty">還沒有玩過這個學期。</p>'}
       <h3>錯題本（${d.wrong.length} 題）</h3>
       ${d.wrong.length ? `<button class="btn" id="pReview">讓孩子練習錯題（最多 ${ROUND_SIZE} 題）</button><ul class="wrong">${wrong}</ul>` : '<p class="empty">目前沒有錯題，太棒了！</p>'}
+      <h3>資優數學專區</h3>
+      ${giftedParent()}
       <div class="fb-btns"><button class="btn ghost" id="pHome">回首頁</button><button class="btn danger" id="pReset">清除所有紀錄</button></div>
     </section>`;
   $('#btnBack').hidden = false;
@@ -358,7 +380,194 @@ function showParent(semId) {
   });
 }
 
+// ---------- 資優數學專區 ----------
+const LV = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+const GMARK = { star: '⭐', hint: '👍', miss: '💪' };
+
+function showGiftedList(gid) {
+  player.close();
+  stopSpeak();
+  round = null;
+  backFn = showHome;
+  const g = GIFTED.find((x) => x.id === gid);
+  const gd = store.get().gifted || {};
+  const done = g.problems.filter((p) => gd[p.id]).length;
+  const stars = g.problems.filter((p) => gd[p.id]?.best === 'star').length;
+  app.innerHTML = `
+    <section class="glist">
+      <div class="ghead">
+        <h2>🧠 資優數學・${g.name}</h2>
+        <p>已挑戰 <b>${done}</b> / ${g.problems.length} 題　⭐ <b>${stars}</b></p>
+        <p class="note">不用急，慢慢想。想不出來可以打開提示；沒看提示、第一次就答對，就能拿到一顆 ⭐。</p>
+      </div>
+      ${THEMES.map((th) => {
+        const list = g.problems.map((p, i) => ({ p, i })).filter(({ p }) => p.theme === th);
+        if (!list.length) return '';
+        return `<h3 class="gtheme">${th}</h3><div class="gcards">${list
+          .map(({ p, i }) => {
+            const r = gd[p.id]?.best;
+            return `<button class="gcard ${r || ''}" data-gi="${i}"><span class="gno">${i + 1}</span><span class="gname">${esc(p.name)}</span><span class="glv">${LV(p.level)}</span><span class="gst">${r ? GMARK[r] : ''}</span></button>`;
+          })
+          .join('')}</div>`;
+      }).join('')}
+      <p class="legend">⭐ 自己想出來　👍 用了提示或第二次答對　💪 再挑戰一次</p>
+      <div class="fb-btns"><button class="btn ghost" id="gHome">回首頁</button></div>
+    </section>`;
+  $('#btnBack').hidden = false;
+  app.querySelectorAll('[data-gi]').forEach((b) => b.addEventListener('click', () => showGifted(gid, +b.dataset.gi)));
+  $('#gHome').addEventListener('click', showHome);
+  window.scrollTo({ top: 0 });
+}
+
+function buildGifted(p) {
+  let seed = newSeed();
+  for (let tries = 0; tries < 6; tries++) {
+    try {
+      const q = p.gen(makeRng(seed));
+      if (q.choices.length === 4 && q.choices.some((c) => c.value === q.answer)) return q;
+    } catch (e) {
+      console.warn('出題失敗，換一題', p.id, seed, e);
+    }
+    seed = newSeed();
+  }
+  throw new Error('無法出題：' + p.id);
+}
+
+function showGifted(gid, idx) {
+  player.close();
+  const g = GIFTED.find((x) => x.id === gid);
+  const p = g.problems[idx];
+  const q = buildGifted(p);
+  const st = { tries: 0, hints: 0, done: false };
+  backFn = () => showGiftedList(gid);
+  app.innerHTML = `
+    <section class="quiz gifted">
+      <div class="progress"><span class="ptext">🧠 資優・${g.name} · 第 ${idx + 1} / ${g.problems.length} 題</span><span class="glv big">${LV(p.level)}</span></div>
+      <div class="qcard">
+        <div class="qhead"><span class="qtag">${esc(p.theme)} · ${esc(p.name)}</span>
+          <button class="speak" id="btnSpeak" aria-label="再唸一次題目">🔊 唸題目</button></div>
+        <p class="qtext">${esc(q.text)}</p>
+        ${q.visual ? `<div class="visual">${q.visual}</div>` : ''}
+      </div>
+      <div class="hints">
+        <button class="hbtn" id="h1">💡 提示一</button>
+        <button class="hbtn" id="h2" disabled>💡 提示二</button>
+      </div>
+      <div class="hintbox" id="hbox" hidden></div>
+      <div class="choices ${q.choices.some((c) => c.html) ? 'pics' : ''}">
+        ${q.choices
+          .map(
+            (c, k) =>
+              `<button class="choice" data-k="${k}" aria-label="${esc(c.label)}">${c.html ? `<span class="chtml">${c.html}</span>` : `<span class="clabel">${esc(c.label)}</span>`}</button>`,
+          )
+          .join('')}
+      </div>
+      <div class="feedback" id="fb" hidden></div>
+    </section>`;
+  $('#btnBack').hidden = false;
+  const showHint = (k) => {
+    if (st.hints >= k) return;
+    st.hints = k;
+    const box = $('#hbox');
+    box.hidden = false;
+    box.innerHTML = q.hints.slice(0, k).map((h, i) => `<p><b>提示${i ? '二' : '一'}：</b>${esc(h)}</p>`).join('');
+    $('#h1').disabled = true;
+    $('#h2').disabled = k >= 2;
+    speak(`提示${k === 1 ? '一' : '二'}：` + q.hints[k - 1], { interrupt: true });
+  };
+  $('#h1').addEventListener('click', () => { sfx('tap'); showHint(1); });
+  $('#h2').addEventListener('click', () => { sfx('tap'); showHint(2); });
+  $('#btnSpeak').addEventListener('click', () => {
+    sfx('tap');
+    speak(q.text, { interrupt: true });
+  });
+  const finish = (result) => {
+    st.done = true;
+    app.querySelectorAll('.choice').forEach((b) => (b.disabled = true));
+    $('#h1').disabled = $('#h2').disabled = true;
+    store.recordGifted(p.id, result);
+    const title = { star: '自己想出來了！拿到一顆星 ⭐', hint: '答對了！有用心想很棒 👍', miss: '這題真的很難，我們一起看解法 💪' }[result];
+    const ans = q.choices.find((c) => c.value === q.answer);
+    const last = idx === g.problems.length - 1;
+    const fb = $('#fb');
+    fb.hidden = false;
+    fb.className = `feedback ${result === 'star' ? 'first' : result === 'hint' ? 'second' : 'miss'}`;
+    fb.innerHTML = `
+      <p class="fb-title">${title}</p>
+      ${result === 'miss' ? `<p class="fb-ans">正確答案：<b>${esc(ans.label)}</b></p>` : ''}
+      <p>${esc(q.explain)}</p>
+      <div class="fb-btns">
+        <button class="btn ghost" id="btnAnim">▶ 觀賞動畫</button>
+        <button class="btn" id="btnNext">${last ? '回題目列表' : '下一題 ➜'}</button>
+      </div>
+      <div class="fb-btns"><button class="btn ghost small" id="btnList">題目列表</button><button class="btn ghost small" id="btnRetry">換數字再挑戰</button></div>`;
+    speak(title.replace(/[^\p{L}\p{N}，！。]/gu, '') + (result === 'miss' ? q.explain : ''), { interrupt: true });
+    $('#btnAnim').addEventListener('click', () => {
+      stopSpeak();
+      player.open((S) => q.anim(S));
+    });
+    $('#btnNext').addEventListener('click', () => {
+      stopSpeak();
+      sfx('tap');
+      last ? showGiftedList(gid) : showGifted(gid, idx + 1);
+    });
+    $('#btnList').addEventListener('click', () => showGiftedList(gid));
+    $('#btnRetry').addEventListener('click', () => showGifted(gid, idx));
+    fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  app.querySelectorAll('.choice').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (st.done || btn.disabled) return;
+      const c = q.choices[+btn.dataset.k];
+      st.tries++;
+      if (c.value === q.answer) {
+        btn.classList.add('right');
+        sfx(st.tries === 1 && !st.hints ? 'yay' : 'ding');
+        burst(btn);
+        return finish(st.tries === 1 && !st.hints ? 'star' : 'hint');
+      }
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      sfx('oops');
+      if (st.tries === 1) {
+        const fb = $('#fb');
+        fb.hidden = false;
+        fb.className = 'feedback hint';
+        fb.innerHTML = '<p class="fb-title">再想一想 🤔</p><p>打開提示幫忙想想看，還有一次機會！</p>';
+        showHint(Math.max(1, st.hints));
+        return;
+      }
+      app.querySelectorAll('.choice').forEach((b) => {
+        if (q.choices[+b.dataset.k].value === q.answer) b.classList.add('right', 'reveal');
+      });
+      finish('miss');
+    }),
+  );
+  speak(q.text, { interrupt: true });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function giftedParent() {
+  const gd = store.get().gifted || {};
+  const rows = GIFTED.filter((g) => g.problems.length)
+    .map((g) => {
+      const cnt = (r) => g.problems.filter((p) => gd[p.id]?.best === r).length;
+      const done = g.problems.filter((p) => gd[p.id]).length;
+      const themes = THEMES.map((th) => {
+        const ps = g.problems.filter((p) => p.theme === th);
+        const s = ps.filter((p) => gd[p.id]?.best === 'star').length;
+        const d = ps.filter((p) => gd[p.id]).length;
+        return `<tr><td class="small">　${th}</td><td>${d} / ${ps.length}</td><td>${s}</td><td class="small"></td></tr>`;
+      }).join('');
+      return `<tr class="grow"><td><b>${g.name}</b></td><td>${done} / ${g.problems.length}</td><td>${cnt('star')}</td><td class="small">${cnt('hint')} / ${cnt('miss')}</td></tr>${themes}`;
+    })
+    .join('');
+  return `<table class="stats"><thead><tr><th>年級／主題</th><th>挑戰過</th><th>⭐</th><th class="small">👍 / 💪</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="legend">⭐ 沒看提示、第一次就答對　👍 用了提示或第二次答對　💪 還沒答對（每題記最好的一次）</p>`;
+}
+
 $('#btnBack').addEventListener('click', () => {
+  if (backFn) return backFn();
   if (round && round.i < round.items.length - 1 && !confirm('要離開這一回合嗎？這回合還沒做完喔。')) return;
   showHome();
 });

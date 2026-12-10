@@ -3,7 +3,7 @@ const KEY = 'mathRescue.v1';
 const WRONG_MAX = 60;
 
 function blank() {
-  return { stats: {}, wrong: [], history: [], settings: { muted: false } };
+  return { stats: {}, wrong: [], history: [], gifted: {}, settings: { muted: false } };
 }
 
 let data = load();
@@ -57,6 +57,17 @@ export function addHistory(h) {
 
 export function removeWrong(typeId, seed) {
   data.wrong = data.wrong.filter((w) => !(w.typeId === typeId && w.seed === seed));
+  save();
+}
+
+// 資優專區：每題只留最好的成績（star 自己想出來 > hint 用了提示或第二次才對 > miss）
+const RANK = { miss: 0, hint: 1, star: 2 };
+export function recordGifted(id, result) {
+  data.gifted ||= {};
+  const g = (data.gifted[id] ||= { best: result, n: 0 });
+  g.n++;
+  if (RANK[result] > RANK[g.best]) g.best = result;
+  g.at = Date.now();
   save();
 }
 
