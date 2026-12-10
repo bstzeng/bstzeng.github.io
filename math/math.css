@@ -693,3 +693,22 @@ tr.grow td { background: #f3e5f5; }
 .xshelf div:last-child { border-bottom: 0; }
 .xbill { display: inline-block; font-size: 1rem; font-weight: 900; padding: 6px 10px; border-radius: 6px; border: 2px solid #5d4037; background: #fff8e1; }
 .xbill.b1000 { background: #bbdefb; } .xbill.b500 { background: #ffccbc; } .xbill.b100 { background: #f8bbd0; } .xbill.b50, .xbill.b10 { border-radius: 50%; background: #ffe082; }
+
+/* 概念動畫教室 */
+.lab-wrap { width: 100%; display: flex; justify-content: center; }
+.lab-svg { width: 100%; max-width: 460px; height: auto; overflow: visible; }
+.lab-svg text { font-family: inherit; user-select: none; }
+.lab-eq { font-size: 1.4rem; font-weight: 900; color: #1b5e20; background: #e5f7ea; padding: 4px 16px; border-radius: 14px; text-align: center; line-height: 1.5; }
+.lab-eq .c1 { color: #c62828; }
+.lab-eq .frac { font-size: 0.9em; }
+@media (max-width: 480px) { .lab-eq { font-size: 1.15rem; } }
+.lab-fo { font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center; height: 100%; }
+.lab-home { background: linear-gradient(135deg, #e0f2f1, #fff8e1); }
+.lab-home h3 { color: #00695c; }
+.ggrades.lab .gg { border-color: #4db6ac; box-shadow: 0 4px 0 #b2dfdb; }
+.ggrades.lab .gg b { color: #00796b; }
+.labl .ghead h2 { color: #00695c; }
+.lcard { border-color: #b2dfdb; box-shadow: 0 4px 0 #e0f2f1; }
+.lcard .lic { grid-row: span 2; font-size: 1.8rem; line-height: 1; align-self: center; }
+.lcard .lsub { color: var(--muted); font-size: 0.8rem; }
+.lcard.seen { border-color: #66bb6a; background: #f1f8e9; }

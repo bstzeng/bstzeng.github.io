@@ -12,12 +12,13 @@ const ZONES = {
   gifted: { list: [], themes: [], icon: '🧠', title: '資優數學' },
   puzzle: { list: [], themes: [], icon: '🧩', title: '益智挑戰' },
 };
-let GIFTED = ZONES.gifted.list, PUZZLE = ZONES.puzzle.list, mountPlay = null, extrasOk = false, extrasP = null;
+let GIFTED = ZONES.gifted.list, PUZZLE = ZONES.puzzle.list, LAB = [], mountPlay = null, extrasOk = false, extrasP = null;
 function loadExtras() {
-  extrasP ||= Promise.all([import('./gifted/index.js'), import('./puzzle/index.js'), import('./puzzle/play.js')]).then(([G, P, PL]) => {
+  extrasP ||= Promise.all([import('./gifted/index.js'), import('./puzzle/index.js'), import('./puzzle/play.js'), import('./lab/index.js')]).then(([G, P, PL, LB]) => {
     GIFTED = ZONES.gifted.list = G.GIFTED; ZONES.gifted.themes = G.THEMES;
     PUZZLE = ZONES.puzzle.list = P.PUZZLE; ZONES.puzzle.themes = P.PZ_THEMES;
     mountPlay = PL.mountPlay;
+    LAB = LB.LAB;
     extrasOk = true;
   }).catch((e) => { extrasP = null; throw e; });
   return extrasP;
@@ -113,6 +114,7 @@ function showHome() {
   backFn = null;
   const wrongN = store.get().wrong.length;
   const gd = store.get().gifted || {};
+  const labSeen = store.get().lab || {};
   app.innerHTML = `
     <section class="home">
       <div class="hero">
@@ -159,6 +161,16 @@ function showHome() {
           }).join('')}
         </div>
       </div>
+      <div class="gifted-home lab-home">
+        <h3>🎬 概念動畫教室</h3>
+        <p>不用作答，按一下就看動畫：把課本裡的觀念「演」給你看！</p>
+        <div class="ggrades lab">
+          ${extrasOk ? '' : WAIT}${LAB.map((g) => {
+            const seen = g.lessons.filter((l) => labSeen[l.id]).length;
+            return `<button class="gg" data-lab="${g.id}"><b>${g.short}</b><small>${g.lessons.length} 部 · 看過 ${seen}</small></button>`;
+          }).join('')}
+        </div>
+      </div>
       <div class="home-tools">
         <button class="tool" id="goReview" ${wrongN ? '' : 'disabled'}>📒 錯題本練習<small>${wrongN ? `${wrongN} 題待訂正` : '目前沒有錯題'}</small></button>
         <button class="tool" id="goParent">👨‍👩‍👧 家長專區<small>看各題型答對率</small></button>
@@ -167,6 +179,7 @@ function showHome() {
   app.querySelectorAll('[data-sem]').forEach((b) => b.addEventListener('click', () => startRound(b.dataset.sem)));
   $('#goReview').addEventListener('click', startReview);
   app.querySelectorAll('[data-gg]').forEach((b) => b.addEventListener('click', () => showGiftedList(/^\d+$/.test(b.dataset.gg) ? +b.dataset.gg : b.dataset.gg)));
+  app.querySelectorAll('[data-lab]').forEach((b) => b.addEventListener('click', () => showLab(+b.dataset.lab)));
   $('#goParent').addEventListener('click', showParent);
   $('#btnBack').hidden = true;
   whenExtras(showHome);
@@ -422,6 +435,38 @@ function showParent(semId) {
 
 // ---------- 資優數學專區 ----------
 const LV = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+// ---------- 概念動畫教室 ----------
+function showLab(gid) {
+  player.close();
+  stopSpeak();
+  round = null;
+  backFn = showHome;
+  const g = LAB.find((x) => x.id === gid);
+  const seen = store.get().lab || {};
+  app.innerHTML = `
+    <section class="glist labl">
+      <div class="ghead">
+        <h2>🎬 概念動畫教室・${g.name}</h2>
+        <p>看過 <b>${g.lessons.filter((l) => seen[l.id]).length}</b> / ${g.lessons.length} 部</p>
+        <p class="note">選一個觀念看動畫。看完可以按「再看一次」，或按「慢速」慢慢看。</p>
+      </div>
+      <div class="gcards lcards">${g.lessons
+        .map((l, i) => `<button class="gcard lcard ${seen[l.id] ? 'seen' : ''}" data-li="${i}"><span class="lic">${l.icon}</span><span class="gname">${esc(l.title)}</span><span class="lsub">${esc(l.sub)}</span><span class="gst">${seen[l.id] ? '✅' : ''}</span></button>`)
+        .join('')}</div>
+      <div class="fb-btns"><button class="btn ghost" id="gHome">回首頁</button></div>
+    </section>`;
+  $('#btnBack').hidden = false;
+  app.querySelectorAll('[data-li]').forEach((b) => b.addEventListener('click', () => {
+    const l = g.lessons[+b.dataset.li];
+    store.markLab(l.id);
+    b.classList.add('seen');
+    b.querySelector('.gst').textContent = '✅';
+    player.open(l.run);
+  }));
+  $('#gHome').addEventListener('click', showHome);
+  window.scrollTo({ top: 0 });
+}
+
 const GMARK = { star: '⭐', hint: '👍', miss: '💪' };
 
 function showGiftedList(gid) {

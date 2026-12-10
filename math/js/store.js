@@ -3,7 +3,7 @@ const KEY = 'mathRescue.v1';
 const WRONG_MAX = 60;
 
 function blank() {
-  return { stats: {}, wrong: [], history: [], gifted: {}, settings: { muted: false } };
+  return { stats: {}, wrong: [], history: [], gifted: {}, lab: {}, settings: { muted: false } };
 }
 
 let data = load();
@@ -75,5 +75,11 @@ export function resetAll() {
   const muted = data.settings.muted;
   data = blank();
   data.settings.muted = muted;
+  save();
+}
+
+// 概念動畫教室：記下看過哪些課
+export function markLab(id) {
+  (data.lab ||= {})[id] = (data.lab[id] || 0) + 1;
   save();
 }
