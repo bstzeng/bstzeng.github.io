@@ -24,16 +24,17 @@ export function beadRow(colors, { q = false } = {}) {
 }
 
 // ---------- 數三角形：一個大三角形，從頂點畫 k 條線 ----------
-export function triFan(k, { size = 280 } = {}) {
+export function triFan(k, { size = 280, cut = false } = {}) {
   const A = [150, 18], n = k + 2;
   const P = Array.from({ length: n }, (_, i) => [24 + (252 * i) / (n - 1), 176]);
-  let s = `<g class="hls"></g>`;
-  s += `<polygon points="${A} ${P[0]} ${P[n - 1]}" fill="#fff8e1" stroke="#37474f" stroke-width="3.5" stroke-linejoin="round"/>`;
+  let s = `<polygon points="${A} ${P[0]} ${P[n - 1]}" fill="#fff8e1" stroke="#37474f" stroke-width="3.5" stroke-linejoin="round"/>`;
   for (let i = 1; i < n - 1; i++) s += `<line x1="${A[0]}" y1="${A[1]}" x2="${P[i][0]}" y2="${P[i][1]}" stroke="#37474f" stroke-width="3"/>`;
-  s = s.replace('<g class="hls"></g>', '') + '<g class="hls"></g>';
-  return { html: svg('0 0 300 196', s, 'trifan', size), A, P };
+  const Q = P.map(([x, y]) => [(A[0] + x) / 2, (A[1] + y) / 2]);
+  if (cut) s += `<line x1="${Q[0][0]}" y1="${Q[0][1]}" x2="${Q[n - 1][0]}" y2="${Q[n - 1][1]}" stroke="#37474f" stroke-width="3"/>`;
+  s += '<g class="hls"></g>';
+  return { html: svg('0 0 300 196', s, 'trifan', size), A, P, Q };
 }
-// 回傳所有小三角形的頂點（給動畫用）
+// 回傳所有三角形的頂點（給動畫用）；有橫線時，上面那一層也算
 export const fanTris = ({ A, P }) => {
   const out = [];
   for (let w = 1; w < P.length; w++) for (let i = 0; i + w < P.length; i++) out.push([A, P[i], P[i + w]]);

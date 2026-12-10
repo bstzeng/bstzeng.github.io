@@ -9,6 +9,7 @@ import {
   HL, SHP_NAME, shp, shapeRow, beadRow, triFan, fanTris, gridSq, allSquares, pointsLine, circlePeople, matchRow,
   pathGrid, logSVG, pyramid, queueRow, WEEK, weekRow, heightBars, logicTable, addHL, clearHL,
 } from './art.js';
+import { VARIANTS } from './g1x.js';
 
 const nums = (rng, ans, traps, unit, max = 999) => numChoices(rng, ans, traps, { min: 0, max, unit });
 // 先把圖放上舞台，再一步一步講
@@ -825,10 +826,21 @@ const smartWheel = {
   },
 };
 
-export default [
+const ALL = [
   patShape, patGrow, patTwo, patBeads, patPyr, patWeek,
   logQueue, logTall, logWho, logGuess, logScale, logAge,
   geoTri, geoSq, geoSeg, geoMatch, geoCube, geoLog,
   cntHand, cntOutfit, cntCards, cntPages, cntCoins, cntPath,
   smartSum, smartPuzzle, smartBack, smartGap, smartTen, smartWheel,
 ];
+
+// 每一題有三種變化：A（原本的）、B、C，隨機出其中一種
+for (const p of ALL) {
+  const orig = p.gen, vs = VARIANTS[p.id] || [];
+  p.gen = (rng) => {
+    const k = rng.int(0, vs.length);
+    return k === 0 ? orig(rng) : vs[k - 1](rng);
+  };
+}
+
+export default ALL;
