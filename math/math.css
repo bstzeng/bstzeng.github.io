@@ -545,3 +545,8 @@ tr.grow td { background: #f3e5f5; }
 .htab th { background: #eceff1; font-size: .9rem; height: 26px; }
 .htab td.on { background: #ffe082; color: #bf360c; transition: background .3s; }
 .htab.cal td { width: 32px; height: 28px; font-size: .95rem; }
+.htab td.x { border: none; background: none; }
+.htab.sdk td, .htab.sdk3 td { width: 46px; height: 46px; font-size: 1.5rem; }
+.htab.sdk tr:nth-child(2) td { border-bottom-width: 4px; border-bottom-color: #455a64; }
+.htab.sdk td:nth-child(2) { border-right-width: 4px; border-right-color: #455a64; }
+.htab.net td { width: 42px; height: 42px; font-size: 1.15rem; }
