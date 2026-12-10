@@ -1,5 +1,5 @@
 // 資優數學專區・二年級（第 31～50 題）：每題三種變化，出題時隨機挑一種
-import { Q, mkP, htab, lightCells, sum, range, NAMES, animSteps, sfx, sudoku, orderQ, perms } from './gkit.js';
+import { Q, mkP, htab, lightCells, sum, range, NAMES, animSteps, sfx, sudoku, orderQ, perms, netView, clockFace } from './gkit.js';
 import { shp } from './art.js';
 
 const P = mkP(2);
@@ -310,42 +310,6 @@ const logSeat5 = P('log-seat5', '邏輯推理', '五個位置', 3, [
 ]);
 
 // ======================= 圖形與空間 =======================
-// 正方體展開圖：把格子「折起來」，算出每一格會變成正方體的哪一面
-const NETS = [
-  [[0, 1], [1, 0], [1, 1], [1, 2], [1, 3], [2, 1]],
-  [[0, 0], [1, 0], [1, 1], [1, 2], [1, 3], [2, 3]],
-  [[0, 2], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0]],
-  [[0, 1], [1, 0], [1, 1], [1, 2], [1, 3], [2, 2]],
-  [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3]],
-  [[0, 0], [0, 1], [1, 1], [1, 2], [1, 3], [2, 3]],
-  [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2], [2, 3]],
-];
-function foldNet(net) {
-  const neg = (v) => v.map((x) => -x || 0);
-  const key = (r, c) => `${r},${c}`, has = new Set(net.map(([r, c]) => key(r, c)));
-  const face = {}, start = net[0];
-  const st = [[start, { b: [0, 0, -1], n: [0, 1, 0], e: [1, 0, 0] }]];
-  face[key(...start)] = [0, 0, -1];
-  while (st.length) {
-    const [[r, c], o] = st.pop();
-    const moves = [[0, 1, (x) => ({ b: x.e, e: neg(x.b), n: x.n })], [0, -1, (x) => ({ b: neg(x.e), e: x.b, n: x.n })], [-1, 0, (x) => ({ b: x.n, n: neg(x.b), e: x.e })], [1, 0, (x) => ({ b: neg(x.n), n: x.b, e: x.e })]];
-    for (const [dr, dc, f] of moves) {
-      const k = key(r + dr, c + dc);
-      if (has.has(k) && !face[k]) { const no = f(o); face[k] = no.b; st.push([[r + dr, c + dc], no]); }
-    }
-  }
-  const vecs = net.map(([r, c]) => face[key(r, c)].join());
-  const opp = net.map(([r, c]) => net.findIndex(([r2, c2]) => face[key(r2, c2)].join() === neg(face[key(r, c)]).join()));
-  return { ok: new Set(vecs).size === 6, opp };
-}
-function netView(rng) {
-  let net = rng.pick(NETS);
-  if (rng.chance(0.5)) net = net.map(([r, c]) => [c, r]);
-  const R = Math.max(...net.map((x) => x[0])) + 1, C = Math.max(...net.map((x) => x[1])) + 1;
-  const { opp } = foldNet(net);
-  const grid = (labels) => Array.from({ length: R }, (_, r) => Array.from({ length: C }, (_, c) => { const i = net.findIndex(([a, b]) => a === r && b === c); return i < 0 ? null : labels[i]; }));
-  return { net, opp, grid };
-}
 const geoNet = P('geo-net', '圖形與空間', '正方體展開圖', 3, [
   (rng) => {
     const v = netView(rng), labels = rng.shuffle(range(1, 6)), i = rng.int(0, 5), ans = labels[v.opp[i]];
@@ -435,14 +399,6 @@ const geoAxis = P('geo-axis', '圖形與空間', '對稱軸', 2, [
   },
 ]);
 
-function clockFace(h, m) {
-  const ma = (m * 6 * Math.PI) / 180, ha = (((h % 12) + m / 60) * 30 * Math.PI) / 180;
-  let s = '<circle cx="60" cy="60" r="52" fill="#fff" stroke="#37474f" stroke-width="4"/>';
-  for (let i = 1; i <= 12; i++) { const a = (i * 30 * Math.PI) / 180; s += `<text x="${(60 + 41 * Math.sin(a)).toFixed(1)}" y="${(66 - 41 * Math.cos(a)).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" fill="#37474f">${i}</text>`; }
-  s += `<line x1="60" y1="60" x2="${(60 + 26 * Math.sin(ha)).toFixed(1)}" y2="${(60 - 26 * Math.cos(ha)).toFixed(1)}" stroke="#e53935" stroke-width="6" stroke-linecap="round"/>`;
-  s += `<line x1="60" y1="60" x2="${(60 + 38 * Math.sin(ma)).toFixed(1)}" y2="${(60 - 38 * Math.cos(ma)).toFixed(1)}" stroke="#1e88e5" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#263238"/>`;
-  return `<svg class="gsvg" viewBox="0 0 120 120" width="140" aria-hidden="true">${s}</svg>`;
-}
 const tm = (t) => `${Math.floor(t / 60)} 時${t % 60 ? ` ${t % 60} 分` : ''}`;
 const geoClock = P('geo-clock', '圖形與空間', '時鐘的指針', 2, [
   (rng) => {

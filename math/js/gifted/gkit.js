@@ -1,7 +1,8 @@
 // 資優題共用工具：出題格式、表格、數獨、排順序和說真話假話的推理引擎
 import { numChoices, nm, PUPS } from '../core.js';
 import { animSteps } from '../shared2.js';
-import { textChoices } from '../shared5.js';
+import { textChoices, fracChoices, decChoices, fvl, fvh, gcd, lcm, fmt } from '../shared5.js';
+export { fvl, fvh, gcd, lcm, fmt };
 import { sfx } from '../audio.js';
 
 export const sum = (a) => a.reduce((x, y) => x + y, 0);
@@ -18,8 +19,10 @@ export async function showThen(S, html, steps, end) {
 }
 // 一般題目：數字答案（ans 是數字）或文字答案（ans 是字串，配 wrongs）
 export function Q(rng, o) {
-  const base = typeof o.ans === 'number'
-    ? { choices: nums(rng, o.ans, o.traps, o.unit ?? '', o.max ?? 9999), answer: String(o.ans) }
+  const base = o.frac ? fracChoices(rng, o.frac, o.wrongs || [])
+    : o.dec !== undefined ? decChoices(rng, o.dec, o.traps || [], o.unit ?? '')
+    : typeof o.ans === 'number'
+    ? { choices: nums(rng, o.ans, o.traps, o.unit ?? '', o.max ?? 99999), answer: String(o.ans) }
     : textChoices(rng, o.ans, o.wrongs);
   return {
     text: o.text,
@@ -175,4 +178,105 @@ export function uniqueTruth(n, cands, stmts, mode) {
   const ok = (c) => { const t = truth(c).filter(Boolean).length; return mode === 'oneTrue' ? t === 1 : t === n - 1; };
   const good = cands.filter(ok);
   return good.length === 1 ? { c: good[0], truth } : null;
+}
+
+// ---------- 正方體展開圖 ----------
+// 正方體展開圖：把格子「折起來」，算出每一格會變成正方體的哪一面
+export const NETS = [
+  [[0, 1], [1, 0], [1, 1], [1, 2], [1, 3], [2, 1]],
+  [[0, 0], [1, 0], [1, 1], [1, 2], [1, 3], [2, 3]],
+  [[0, 2], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0]],
+  [[0, 1], [1, 0], [1, 1], [1, 2], [1, 3], [2, 2]],
+  [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3]],
+  [[0, 0], [0, 1], [1, 1], [1, 2], [1, 3], [2, 3]],
+  [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2], [2, 3]],
+];
+export function foldNet(net) {
+  const neg = (v) => v.map((x) => -x || 0);
+  const key = (r, c) => `${r},${c}`, has = new Set(net.map(([r, c]) => key(r, c)));
+  const face = {}, start = net[0];
+  const st = [[start, { b: [0, 0, -1], n: [0, 1, 0], e: [1, 0, 0] }]];
+  face[key(...start)] = [0, 0, -1];
+  while (st.length) {
+    const [[r, c], o] = st.pop();
+    const moves = [[0, 1, (x) => ({ b: x.e, e: neg(x.b), n: x.n })], [0, -1, (x) => ({ b: neg(x.e), e: x.b, n: x.n })], [-1, 0, (x) => ({ b: x.n, n: neg(x.b), e: x.e })], [1, 0, (x) => ({ b: neg(x.n), n: x.b, e: x.e })]];
+    for (const [dr, dc, f] of moves) {
+      const k = key(r + dr, c + dc);
+      if (has.has(k) && !face[k]) { const no = f(o); face[k] = no.b; st.push([[r + dr, c + dc], no]); }
+    }
+  }
+  const vecs = net.map(([r, c]) => face[key(r, c)].join());
+  const opp = net.map(([r, c]) => net.findIndex(([r2, c2]) => face[key(r2, c2)].join() === neg(face[key(r, c)]).join()));
+  return { ok: new Set(vecs).size === 6, opp };
+}
+export function netView(rng) {
+  let net = rng.pick(NETS);
+  if (rng.chance(0.5)) net = net.map(([r, c]) => [c, r]);
+  const R = Math.max(...net.map((x) => x[0])) + 1, C = Math.max(...net.map((x) => x[1])) + 1;
+  const { opp } = foldNet(net);
+  const grid = (labels) => Array.from({ length: R }, (_, r) => Array.from({ length: C }, (_, c) => { const i = net.findIndex(([a, b]) => a === r && b === c); return i < 0 ? null : labels[i]; }));
+  return { net, opp, grid };
+}
+
+// ---------- 時鐘 ----------
+export function clockFace(h, m) {
+  const ma = (m * 6 * Math.PI) / 180, ha = (((h % 12) + m / 60) * 30 * Math.PI) / 180;
+  let s = '<circle cx="60" cy="60" r="52" fill="#fff" stroke="#37474f" stroke-width="4"/>';
+  for (let i = 1; i <= 12; i++) { const a = (i * 30 * Math.PI) / 180; s += `<text x="${(60 + 41 * Math.sin(a)).toFixed(1)}" y="${(66 - 41 * Math.cos(a)).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" fill="#37474f">${i}</text>`; }
+  s += `<line x1="60" y1="60" x2="${(60 + 26 * Math.sin(ha)).toFixed(1)}" y2="${(60 - 26 * Math.cos(ha)).toFixed(1)}" stroke="#e53935" stroke-width="6" stroke-linecap="round"/>`;
+  s += `<line x1="60" y1="60" x2="${(60 + 38 * Math.sin(ma)).toFixed(1)}" y2="${(60 - 38 * Math.cos(ma)).toFixed(1)}" stroke="#1e88e5" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#263238"/>`;
+  return `<svg class="gsvg" viewBox="0 0 120 120" width="140" aria-hidden="true">${s}</svg>`;
+}
+
+// 步驟簡寫：ss('說明', '算式', '說明', '算式', …)
+export const ss = (...a) => { const o = []; for (let i = 0; i < a.length; i += 2) o.push({ say: a[i], eq: a[i + 1] }); return o; };
+
+// ---------- 配對推理（邏輯表格） ----------
+// T: { n, people, things, story(people, things), not(p, t), is?(p, t), ask(p) 或 askT(t) }
+export function matchQ(rng, T) {
+  const n = T.n;
+  for (let tries = 0; tries < 80; tries++) {
+    const ps = rng.sample(T.people, n), ts = rng.sample(T.things, n), sol = rng.shuffle(range(0, n - 1));
+    const all = perms(range(0, n - 1));
+    const pool = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      if (sol[i] !== j) pool.push({ s: T.not(ps[i], ts[j]), f: (p) => p[i] !== j, w: rng.int(0, 99) });
+      else if (T.is) pool.push({ s: T.is(ps[i], ts[j]), f: (p) => p[i] === j, w: rng.int(0, 99) + 90 });
+    }
+    pool.sort((a, b) => a.w - b.w);
+    const clues = [];
+    let left = all;
+    for (const c of pool) { const nl = left.filter(c.f); if (nl.length < left.length) { clues.push(c); left = nl; } if (left.length === 1) break; }
+    for (let i = clues.length - 1; i >= 0; i--) { const rest = clues.filter((_, j) => j !== i); if (all.filter((p) => rest.every((c) => c.f(p))).length === 1) clues.splice(i, 1); }
+    if (clues.length > n + 2 || clues.filter((c) => c.w >= 90).length > 1) continue;
+    const k = rng.int(0, n - 1);
+    const byT = T.askT && rng.chance(0.5);
+    const ans = byT ? ps[sol.indexOf(k)] : ts[sol[k]];
+    const cells = [['', ...ts], ...ps.map((p, i) => [p, ...ts.map((_, j) => (sol[i] === j ? '○' : '✗'))])];
+    return Q(rng, {
+      text: `${T.story(ps.join('、'), ts.join('、'))}${clues.map((c) => c.s).join('；')}。${byT ? T.askT(ts[k]) : T.ask(ps[k])}`,
+      ans, wrongs: [...(byT ? ps : ts), ...(n < 4 ? ['猜不出來'] : [])],
+      hints: ['畫一個表格，不可能的打 ✗。', '每一橫排、每一直行只會有一個 ○；某一排只剩一格沒打 ✗，那一格就是 ○。'],
+      explain: `配起來是：${ps.map((p, i) => `${p}—${ts[sol[i]]}`).join('、')}。`,
+      fig: htab(cells, [], 'logic'),
+      steps: [...clues.map((c, i) => ({ say: i ? '' : '把線索放進表格：', eq: c.s })), { say: '只剩一種配法：', eq: ps.map((p, i) => `${p}—${ts[sol[i]]}`).join('，') }],
+      end: `答案是${ans}。`,
+    });
+  }
+  throw new Error('match');
+}
+
+// ---------- 倒水問題：最少幾步 ----------
+export function pourSteps(A, B, goal) {
+  const key = (x, y) => x * 100 + y, seen = new Map([[0, null]]), q = [[0, 0]];
+  while (q.length) {
+    const [x, y] = q.shift();
+    if (x === goal || y === goal) { const path = []; let k = key(x, y); while (k !== null) { path.unshift([Math.floor(k / 100), k % 100]); k = seen.get(k); } return path; }
+    const t = Math.min(x, B - y), u = Math.min(y, A - x);
+    for (const [a, b] of [[A, y], [x, B], [0, y], [x, 0], [x - t, y + t], [x + u, y - u]]) {
+      const k = key(a, b);
+      if (!seen.has(k)) { seen.set(k, key(x, y)); q.push([a, b]); }
+    }
+  }
+  return null;
 }
