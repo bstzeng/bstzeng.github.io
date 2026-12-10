@@ -6,6 +6,15 @@ import { createPlayer, setSlow } from './anim.js';
 import * as store from './store.js';
 import { icon } from './art.js';
 import { GIFTED, THEMES } from './gifted/index.js';
+import { PUZZLE, PZ_THEMES } from './puzzle/index.js';
+import { mountPlay } from './puzzle/play.js';
+
+// 資優專區（年級 1～6）和益智挑戰（p1～p3）共用同一套畫面
+const ZONES = {
+  gifted: { list: GIFTED, themes: THEMES, icon: '🧠', title: '資優數學' },
+  puzzle: { list: PUZZLE, themes: PZ_THEMES, icon: '🧩', title: '益智挑戰' },
+};
+const zoneOf = (gid) => (typeof gid === 'string' ? ZONES.puzzle : ZONES.gifted);
 
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
@@ -123,6 +132,17 @@ function showHome() {
           }).join('')}
         </div>
       </div>
+      <div class="gifted-home puzzle-home">
+        <h3>🧩 益智挑戰</h3>
+        <p>換個角度想一想！每題都可以「動手試試看」，也可以按 🎲 隨機出題。</p>
+        <div class="ggrades pz">
+          ${PUZZLE.map((g) => {
+            if (!g.problems.length) return `<button class="gg" disabled><b>${g.short}</b><small>${g.sub}<br>即將推出</small></button>`;
+            const stars = g.problems.filter((p) => gd[p.id]?.best === 'star').length;
+            return `<button class="gg" data-gg="${g.id}"><b>${g.short}</b><small>${g.sub}<br>${g.problems.length} 題 · ⭐ ${stars}</small></button>`;
+          }).join('')}
+        </div>
+      </div>
       <div class="home-tools">
         <button class="tool" id="goReview" ${wrongN ? '' : 'disabled'}>📒 錯題本練習<small>${wrongN ? `${wrongN} 題待訂正` : '目前沒有錯題'}</small></button>
         <button class="tool" id="goParent">👨‍👩‍👧 家長專區<small>看各題型答對率</small></button>
@@ -130,7 +150,7 @@ function showHome() {
     </section>`;
   app.querySelectorAll('[data-sem]').forEach((b) => b.addEventListener('click', () => startRound(b.dataset.sem)));
   $('#goReview').addEventListener('click', startReview);
-  app.querySelectorAll('[data-gg]').forEach((b) => b.addEventListener('click', () => showGiftedList(+b.dataset.gg)));
+  app.querySelectorAll('[data-gg]').forEach((b) => b.addEventListener('click', () => showGiftedList(/^\d+$/.test(b.dataset.gg) ? +b.dataset.gg : b.dataset.gg)));
   $('#goParent').addEventListener('click', showParent);
   $('#btnBack').hidden = true;
 }
@@ -351,7 +371,9 @@ function showParent(semId) {
       <h3>錯題本（${d.wrong.length} 題）</h3>
       ${d.wrong.length ? `<button class="btn" id="pReview">讓孩子練習錯題（最多 ${ROUND_SIZE} 題）</button><ul class="wrong">${wrong}</ul>` : '<p class="empty">目前沒有錯題，太棒了！</p>'}
       <h3>資優數學專區</h3>
-      ${giftedParent()}
+      ${giftedParent(ZONES.gifted)}
+      <h3>益智挑戰</h3>
+      ${giftedParent(ZONES.puzzle)}
       <div class="fb-btns"><button class="btn ghost" id="pHome">回首頁</button><button class="btn danger" id="pReset">清除所有紀錄</button></div>
     </section>`;
   $('#btnBack').hidden = false;
@@ -389,18 +411,20 @@ function showGiftedList(gid) {
   stopSpeak();
   round = null;
   backFn = showHome;
-  const g = GIFTED.find((x) => x.id === gid);
+  const Zn = zoneOf(gid);
+  const g = Zn.list.find((x) => x.id === gid);
   const gd = store.get().gifted || {};
   const done = g.problems.filter((p) => gd[p.id]).length;
   const stars = g.problems.filter((p) => gd[p.id]?.best === 'star').length;
   app.innerHTML = `
     <section class="glist">
       <div class="ghead">
-        <h2>🧠 資優數學・${g.name}</h2>
+        <h2>${Zn.icon} ${Zn.title}・${g.name}</h2>
         <p>已挑戰 <b>${done}</b> / ${g.problems.length} 題　⭐ <b>${stars}</b></p>
         <p class="note">不用急，慢慢想。想不出來可以打開提示；沒看提示、第一次就答對，就能拿到一顆 ⭐。</p>
+        ${Zn === ZONES.puzzle ? '<button class="btn" id="gRand">🎲 隨機出題</button>' : ''}
       </div>
-      ${THEMES.map((th) => {
+      ${Zn.themes.map((th) => {
         const list = g.problems.map((p, i) => ({ p, i })).filter(({ p }) => p.theme === th);
         if (!list.length) return '';
         return `<h3 class="gtheme">${th}</h3><div class="gcards">${list
@@ -416,6 +440,7 @@ function showGiftedList(gid) {
   $('#btnBack').hidden = false;
   app.querySelectorAll('[data-gi]').forEach((b) => b.addEventListener('click', () => showGifted(gid, +b.dataset.gi)));
   $('#gHome').addEventListener('click', showHome);
+  $('#gRand')?.addEventListener('click', () => showGifted(gid, randIdx(g, -1), true));
   window.scrollTo({ top: 0 });
 }
 
@@ -433,22 +458,26 @@ function buildGifted(p) {
   throw new Error('無法出題：' + p.id);
 }
 
-function showGifted(gid, idx) {
+const randIdx = (g, not) => { let i; do i = Math.floor(Math.random() * g.problems.length); while (i === not && g.problems.length > 1); return i; };
+
+function showGifted(gid, idx, rand = false) {
   player.close();
-  const g = GIFTED.find((x) => x.id === gid);
+  const Zn = zoneOf(gid);
+  const g = Zn.list.find((x) => x.id === gid);
   const p = g.problems[idx];
   const q = buildGifted(p);
   const st = { tries: 0, hints: 0, done: false };
   backFn = () => showGiftedList(gid);
   app.innerHTML = `
     <section class="quiz gifted">
-      <div class="progress"><span class="ptext">🧠 資優・${g.name} · 第 ${idx + 1} / ${g.problems.length} 題</span><span class="glv big">${LV(p.level)}</span></div>
+      <div class="progress"><span class="ptext">${Zn.icon} ${Zn.title.slice(0, 2)}・${g.name} · ${rand ? `🎲 隨機出題（第 ${idx + 1} 題）` : `第 ${idx + 1} / ${g.problems.length} 題`}</span><span class="glv big">${LV(p.level)}</span></div>
       <div class="qcard">
         <div class="qhead"><span class="qtag">${esc(p.theme)} · ${esc(p.name)}</span>
           <button class="speak" id="btnSpeak" aria-label="再唸一次題目">🔊 唸題目</button></div>
         <p class="qtext">${esc(q.text)}</p>
         ${q.visual ? `<div class="visual">${q.visual}</div>` : ''}
       </div>
+      ${q.play ? '<details class="playbox" open><summary>🖐 動手試試看</summary><div id="play"></div></details>' : ''}
       <div class="hints">
         <button class="hbtn" id="h1">💡 提示一</button>
         <button class="hbtn" id="h2" disabled>💡 提示二</button>
@@ -465,6 +494,7 @@ function showGifted(gid, idx) {
       <div class="feedback" id="fb" hidden></div>
     </section>`;
   $('#btnBack').hidden = false;
+  if (q.play) mountPlay($('#play'), q.play);
   const showHint = (k) => {
     if (st.hints >= k) return;
     st.hints = k;
@@ -488,7 +518,7 @@ function showGifted(gid, idx) {
     store.recordGifted(p.id, result);
     const title = { star: '自己想出來了！拿到一顆星 ⭐', hint: '答對了！有用心想很棒 👍', miss: '這題真的很難，我們一起看解法 💪' }[result];
     const ans = q.choices.find((c) => c.value === q.answer);
-    const last = idx === g.problems.length - 1;
+    const last = !rand && idx === g.problems.length - 1;
     const fb = $('#fb');
     fb.hidden = false;
     fb.className = `feedback ${result === 'star' ? 'first' : result === 'hint' ? 'second' : 'miss'}`;
@@ -498,7 +528,7 @@ function showGifted(gid, idx) {
       <p>${esc(q.explain)}</p>
       <div class="fb-btns">
         <button class="btn ghost" id="btnAnim">▶ 觀賞動畫</button>
-        <button class="btn" id="btnNext">${last ? '回題目列表' : '下一題 ➜'}</button>
+        <button class="btn" id="btnNext">${last ? '回題目列表' : rand ? '🎲 下一題' : '下一題 ➜'}</button>
       </div>
       <div class="fb-btns"><button class="btn ghost small" id="btnList">題目列表</button><button class="btn ghost small" id="btnRetry">換數字再挑戰</button></div>`;
     speak(title.replace(/[^\p{L}\p{N}，！。]/gu, '') + (result === 'miss' ? q.explain : ''), { interrupt: true });
@@ -509,10 +539,10 @@ function showGifted(gid, idx) {
     $('#btnNext').addEventListener('click', () => {
       stopSpeak();
       sfx('tap');
-      last ? showGiftedList(gid) : showGifted(gid, idx + 1);
+      rand ? showGifted(gid, randIdx(g, idx), true) : last ? showGiftedList(gid) : showGifted(gid, idx + 1);
     });
     $('#btnList').addEventListener('click', () => showGiftedList(gid));
-    $('#btnRetry').addEventListener('click', () => showGifted(gid, idx));
+    $('#btnRetry').addEventListener('click', () => showGifted(gid, idx, rand));
     fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
   app.querySelectorAll('.choice').forEach((btn) =>
@@ -547,13 +577,13 @@ function showGifted(gid, idx) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function giftedParent() {
+function giftedParent(Zn) {
   const gd = store.get().gifted || {};
-  const rows = GIFTED.filter((g) => g.problems.length)
+  const rows = Zn.list.filter((g) => g.problems.length)
     .map((g) => {
       const cnt = (r) => g.problems.filter((p) => gd[p.id]?.best === r).length;
       const done = g.problems.filter((p) => gd[p.id]).length;
-      const themes = THEMES.map((th) => {
+      const themes = Zn.themes.map((th) => {
         const ps = g.problems.filter((p) => p.theme === th);
         const s = ps.filter((p) => gd[p.id]?.best === 'star').length;
         const d = ps.filter((p) => gd[p.id]).length;
