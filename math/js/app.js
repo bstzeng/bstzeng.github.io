@@ -5,15 +5,31 @@ import { speak, stopSpeak, sfx, setMuted, isMuted } from './audio.js';
 import { createPlayer, setSlow } from './anim.js';
 import * as store from './store.js';
 import { icon } from './art.js';
-import { GIFTED, THEMES } from './gifted/index.js';
-import { PUZZLE, PZ_THEMES } from './puzzle/index.js';
-import { mountPlay } from './puzzle/play.js';
 
-// 資優專區（年級 1～6）和益智挑戰（p1～p3）共用同一套畫面
+// 資優專區（年級 1～6）和益智挑戰（p1～p3）共用同一套畫面。
+// 這兩區的題目檔很大，等首頁先出來再在背景載入，開網頁才不會等很久。
 const ZONES = {
-  gifted: { list: GIFTED, themes: THEMES, icon: '🧠', title: '資優數學' },
-  puzzle: { list: PUZZLE, themes: PZ_THEMES, icon: '🧩', title: '益智挑戰' },
+  gifted: { list: [], themes: [], icon: '🧠', title: '資優數學' },
+  puzzle: { list: [], themes: [], icon: '🧩', title: '益智挑戰' },
 };
+let GIFTED = ZONES.gifted.list, PUZZLE = ZONES.puzzle.list, mountPlay = null, extrasOk = false, extrasP = null;
+function loadExtras() {
+  extrasP ||= Promise.all([import('./gifted/index.js'), import('./puzzle/index.js'), import('./puzzle/play.js')]).then(([G, P, PL]) => {
+    GIFTED = ZONES.gifted.list = G.GIFTED; ZONES.gifted.themes = G.THEMES;
+    PUZZLE = ZONES.puzzle.list = P.PUZZLE; ZONES.puzzle.themes = P.PZ_THEMES;
+    mountPlay = PL.mountPlay;
+    extrasOk = true;
+  }).catch((e) => { extrasP = null; throw e; });
+  return extrasP;
+}
+// 還在載入時，畫面上標 data-wait 的區塊；載完後若畫面還在，就重畫一次
+function whenExtras(redraw) {
+  if (extrasOk) return;
+  loadExtras().then(() => { if (app.querySelector('[data-wait]')) redraw(); }, () => {
+    app.querySelectorAll('[data-wait]').forEach((el) => { el.innerHTML = '<p class="empty">載入失敗，請重新整理網頁。</p>'; });
+  });
+}
+const WAIT = '<button class="gg" disabled data-wait><small>載入中…</small></button>';
 const zoneOf = (gid) => (typeof gid === 'string' ? ZONES.puzzle : ZONES.gifted);
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -125,7 +141,7 @@ function showHome() {
         <h3>🧠 資優數學專區</h3>
         <p>深度思考題：慢慢想、可以打開提示，自己想出來就拿一顆星！</p>
         <div class="ggrades">
-          ${GIFTED.map((g) => {
+          ${extrasOk ? '' : WAIT}${GIFTED.map((g) => {
             if (!g.problems.length) return `<button class="gg" disabled><b>${g.short}</b><small>即將推出</small></button>`;
             const stars = g.problems.filter((p) => gd[p.id]?.best === 'star').length;
             return `<button class="gg" data-gg="${g.id}"><b>${g.short}</b><small>${g.problems.length} 題 · ⭐ ${stars}</small></button>`;
@@ -136,7 +152,7 @@ function showHome() {
         <h3>🧩 益智挑戰</h3>
         <p>換個角度想一想！每題都可以「動手試試看」，也可以按 🎲 隨機出題。</p>
         <div class="ggrades pz">
-          ${PUZZLE.map((g) => {
+          ${extrasOk ? '' : WAIT}${PUZZLE.map((g) => {
             if (!g.problems.length) return `<button class="gg" disabled><b>${g.short}</b><small>${g.sub}<br>即將推出</small></button>`;
             const stars = g.problems.filter((p) => gd[p.id]?.best === 'star').length;
             return `<button class="gg" data-gg="${g.id}"><b>${g.short}</b><small>${g.sub}<br>${g.problems.length} 題 · ⭐ ${stars}</small></button>`;
@@ -153,6 +169,7 @@ function showHome() {
   app.querySelectorAll('[data-gg]').forEach((b) => b.addEventListener('click', () => showGiftedList(/^\d+$/.test(b.dataset.gg) ? +b.dataset.gg : b.dataset.gg)));
   $('#goParent').addEventListener('click', showParent);
   $('#btnBack').hidden = true;
+  whenExtras(showHome);
 }
 
 // ---------- 作答 ----------
@@ -371,12 +388,13 @@ function showParent(semId) {
       <h3>錯題本（${d.wrong.length} 題）</h3>
       ${d.wrong.length ? `<button class="btn" id="pReview">讓孩子練習錯題（最多 ${ROUND_SIZE} 題）</button><ul class="wrong">${wrong}</ul>` : '<p class="empty">目前沒有錯題，太棒了！</p>'}
       <h3>資優數學專區</h3>
-      ${giftedParent(ZONES.gifted)}
+      ${extrasOk ? giftedParent(ZONES.gifted) : '<p class="empty" data-wait>載入中…</p>'}
       <h3>益智挑戰</h3>
-      ${giftedParent(ZONES.puzzle)}
+      ${extrasOk ? giftedParent(ZONES.puzzle) : '<p class="empty" data-wait>載入中…</p>'}
       <div class="fb-btns"><button class="btn ghost" id="pHome">回首頁</button><button class="btn danger" id="pReset">清除所有紀錄</button></div>
     </section>`;
   $('#btnBack').hidden = false;
+  whenExtras(() => showParent(cur.id));
   app.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => showParent(b.dataset.sem)));
   app.querySelectorAll('[data-anim]').forEach((b) =>
     b.addEventListener('click', () => {
