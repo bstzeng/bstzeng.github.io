@@ -11,9 +11,20 @@ import g5a from './topics/g5a.js';
 import g5b from './topics/g5b.js';
 import g6a from './topics/g6a.js';
 import g6b from './topics/g6b.js';
+// 對照 108 課綱補充的題型（每個學期接在原本的題型後面）
+import x1 from './topics/x1.js';
+import x2 from './topics/x2.js';
+import x3 from './topics/x3.js';
+import x4 from './topics/x4.js';
+import x5 from './topics/x5.js';
+import x6 from './topics/x6.js';
 
 const CN = ['', '一', '二', '三', '四', '五', '六'];
-const TOPICS = { '1a': g1a, '1b': g1b, '2a': g2a, '2b': g2b, '3a': g3a, '3b': g3b, '4a': g4a, '4b': g4b, '5a': g5a, '5b': g5b, '6a': g6a, '6b': g6b };
+const TOPICS = {
+  '1a': [...g1a, ...x1.a], '1b': [...g1b, ...x1.b], '2a': [...g2a, ...x2.a], '2b': [...g2b, ...x2.b],
+  '3a': [...g3a, ...x3.a], '3b': [...g3b, ...x3.b], '4a': [...g4a, ...x4.a], '4b': [...g4b, ...x4.b],
+  '5a': [...g5a, ...x5.a], '5b': [...g5b, ...x5.b], '6a': [...g6a, ...x6.a], '6b': [...g6b, ...x6.b],
+};
 
 export const GRADES = [1, 2, 3, 4, 5, 6].map((g) => ({
   id: g,

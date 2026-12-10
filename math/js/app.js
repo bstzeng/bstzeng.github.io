@@ -118,7 +118,7 @@ function showHome() {
       <div class="hero">
         <div class="hero-icons">${icon('bone')}${icon('cone')}${icon('bucket')}${icon('star')}</div>
         <h2>數學救援隊出動！</h2>
-        <p>選一個學期，每一回合 10 題，每種題型都會練到。</p>
+        <p>選一個學期，每一回合 10 題，會輪流練到每一種題型（先出練得比較少的）。</p>
       </div>
       <div class="grades">
         ${GRADES.map(
