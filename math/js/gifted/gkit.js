@@ -248,7 +248,7 @@ export function matchQ(rng, T) {
     let left = all;
     for (const c of pool) { const nl = left.filter(c.f); if (nl.length < left.length) { clues.push(c); left = nl; } if (left.length === 1) break; }
     for (let i = clues.length - 1; i >= 0; i--) { const rest = clues.filter((_, j) => j !== i); if (all.filter((p) => rest.every((c) => c.f(p))).length === 1) clues.splice(i, 1); }
-    if (clues.length > n + 2 || clues.filter((c) => c.w >= 90).length > 1) continue;
+    if (clues.length > (T.maxClues ?? n + 2) || clues.filter((c) => c.w >= 90).length > 1) continue;
     const k = rng.int(0, n - 1);
     const byT = T.askT && rng.chance(0.5);
     const ans = byT ? ps[sol.indexOf(k)] : ts[sol[k]];

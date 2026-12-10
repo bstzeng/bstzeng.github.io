@@ -55,6 +55,112 @@ export function oneMove(eq) {
   });
   return [...out];
 }
+// 拿走一根／加上一根火柴能變成的算式（「=」不動）
+function changeOne(eq, add) {
+  const chars = [...eq], out = new Set();
+  chars.forEach((ci, i) => {
+    if (ci === '=') return;
+    const si = setOf(ci), pool = ci in OPS ? ALL.o : ALL.d;
+    const cands = add ? [...pool].filter((t) => !si.includes(t)).map((t) => si + t) : [...si].map((t) => si.replace(t, ''));
+    for (const set of cands) {
+      const c = set.length ? charOf(set) : null;
+      if (c && (ci in OPS) === (c in OPS)) { const n = [...chars]; n[i] = c; out.add(n.join('')); }
+    }
+  });
+  return [...out];
+}
+export const removeOne = (eq) => changeOne(eq, false);
+export const addOne = (eq) => changeOne(eq, true);
+// mode：'remove' 拿走一根、'add' 加上一根；錯的算式只有一種改法
+export function matchFix(rng, mode, maxA, maxC) {
+  const back = mode === 'remove' ? addOne : removeOne, fwd = mode === 'remove' ? removeOne : addOne;
+  for (let t = 0; t < 600; t++) {
+    const op = rng.pick(['+', '−']);
+    const a = rng.int(1, maxA), b = rng.int(1, maxA), c = op === '+' ? a + b : a - b;
+    if (c < 0 || c > maxC) continue;
+    const good = `${a}${op}${b}=${c}`;
+    const wrongs = rng.shuffle(back(good).filter((w) => /^\d+[+−]\d+=\d+$/.test(w) && !isTrue(w)));
+    for (const w of wrongs) {
+      const fixes = fwd(w).filter(isTrue);
+      if (fixes.length === 1 && fixes[0] === good) return { wrong: w, good };
+    }
+  }
+  return null;
+}
+
+// ---------- 過河：最少趟數（BFS） ----------
+// n 個東西；fits(load) 判斷這些能不能一起坐船；ok(side) 判斷上岸後安不安全
+export function riverSolve(n, fits, ok) {
+  const start = 0, goal = (1 << n) - 1;
+  const key = (m, b) => m * 2 + b;
+  const dist = new Map([[key(start, 0), 0]]), prev = new Map();
+  const q = [[start, 0]];
+  while (q.length) {
+    const [m, b] = q.shift(), d = dist.get(key(m, b));
+    if (m === goal) {
+      const path = [];
+      let k = key(m, b);
+      while (prev.has(k)) { const [pk, load] = prev.get(k); path.unshift(load); k = pk; }
+      return { trips: d, path };
+    }
+    const here = [];
+    for (let i = 0; i < n; i++) if (((m >> i) & 1) === b) here.push(i);
+    for (let mask = 1; mask < 1 << here.length; mask++) {
+      const load = here.filter((_, j) => (mask >> j) & 1);
+      if (!fits(load)) continue;
+      let nm = m;
+      for (const i of load) nm ^= 1 << i;
+      const side = Array.from({ length: n }, (_, i) => (nm >> i) & 1);
+      if (!ok(side, 1 - b)) continue;
+      const k = key(nm, 1 - b);
+      if (!dist.has(k)) { dist.set(k, d + 1); prev.set(k, [key(m, b), load]); q.push([nm, 1 - b]); }
+    }
+  }
+  return null;
+}
+// 過橋（手電筒）：一次最多 2 人，要拿手電筒回來；回傳最短時間
+export function torchMin(ts) {
+  const a = [...ts].sort((x, y) => x - y);
+  let n = a.length, t = 0;
+  while (n > 3) { t += Math.min(a[0] + 2 * a[1] + a[n - 1], 2 * a[0] + a[n - 2] + a[n - 1]); n -= 2; }
+  if (n === 3) t += a[0] + a[1] + a[2];
+  else if (n === 2) t += a[1];
+  else t += a[0];
+  return t;
+}
+// 幾個瓶子倒水（只能互倒，沒有水龍頭）：最少幾步
+export function pourMulti(caps, init, goalFn) {
+  const key = (s) => s.join(',');
+  const seen = new Map([[key(init), null]]), q = [init];
+  while (q.length) {
+    const s = q.shift();
+    if (goalFn(s)) { const path = []; let k = key(s); while (k !== null) { path.unshift(k.split(',').map(Number)); k = seen.get(k); } return path; }
+    for (let i = 0; i < caps.length; i++) for (let j = 0; j < caps.length; j++) {
+      if (i === j || !s[i] || s[j] === caps[j]) continue;
+      const t = Math.min(s[i], caps[j] - s[j]), n = [...s];
+      n[i] -= t; n[j] += t;
+      if (!seen.has(key(n))) { seen.set(key(n), key(s)); q.push(n); }
+    }
+  }
+  return null;
+}
+// 井字遊戲：board 是 9 格的陣列（'X'、'O'、''）；回傳輪到 who 時每一步的結果（1 贏、0 和、-1 輸）
+const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+export const tttWin = (b) => { for (const [x, y, z] of LINES) if (b[x] && b[x] === b[y] && b[y] === b[z]) return b[x]; return ''; };
+export function tttScore(b, who) {
+  const w = tttWin(b);
+  if (w) return w === who ? 1 : -1;
+  if (b.every(Boolean)) return 0;
+  let best = -2;
+  const other = who === 'X' ? 'O' : 'X';
+  for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = who; best = Math.max(best, -tttScore(b, other)); b[i] = ''; if (best === 1) break; }
+  return best;
+}
+export function tttMoves(b, who) {
+  const other = who === 'X' ? 'O' : 'X';
+  return b.map((v, i) => { if (v) return null; const n = [...b]; n[i] = who; return -tttScore(n, other); });
+}
+
 export function isTrue(eq) {
   const m = eq.match(/^(\d+)([+−])(\d+)=(\d+)$/);
   if (!m) return false;

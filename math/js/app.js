@@ -585,6 +585,7 @@ function giftedParent(Zn) {
       const done = g.problems.filter((p) => gd[p.id]).length;
       const themes = Zn.themes.map((th) => {
         const ps = g.problems.filter((p) => p.theme === th);
+        if (!ps.length) return '';
         const s = ps.filter((p) => gd[p.id]?.best === 'star').length;
         const d = ps.filter((p) => gd[p.id]).length;
         return `<tr><td class="small">　${th}</td><td>${d} / ${ps.length}</td><td>${s}</td><td class="small"></td></tr>`;
