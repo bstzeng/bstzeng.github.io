@@ -539,3 +539,9 @@ tr.grow td { background: #f3e5f5; }
 .choice .chtml .shp { vertical-align: middle; margin-right: 6px; }
 .step .c1 { color: #c62828; }
 .step .c2 { color: #1565c0; }
+/* 資優二年級：百數表、月曆 */
+.htab { border-collapse: collapse; margin: 6px auto; font-weight: 900; }
+.htab td, .htab th { border: 2px solid #b0bec5; width: 38px; height: 34px; text-align: center; font-size: 1.05rem; }
+.htab th { background: #eceff1; font-size: .9rem; height: 26px; }
+.htab td.on { background: #ffe082; color: #bf360c; transition: background .3s; }
+.htab.cal td { width: 32px; height: 28px; font-size: .95rem; }
