@@ -156,7 +156,7 @@ export function orderQ(rng, T) {
     if (clues.length > n + 1) continue;
     const k = rng.int(0, n - 1), who = items[pos.indexOf(k)];
     const order = range(0, n - 1).map((x) => items[pos.indexOf(x)]);
-    return Q(rng, {
+    return { meta: { items, n }, ...Q(rng, {
       text: `${T.story(items.join('、'))}${clues.map((c) => c.s).join('；')}。${T.ask(k)}`,
       ans: who, wrongs: [...items.filter((x) => x !== who), ...(n < 4 ? ['猜不出來'] : [])],
       hints: [`把 ${n} 個位置畫出來，一條一條線索試著放進去。`, order[0] === who ? `${T.label(n - 1)}${order[n - 1]}。` : `${T.label(0)}${order[0]}。`],
@@ -166,7 +166,7 @@ export function orderQ(rng, T) {
         { say: '只有這樣排，每一條都對：', eq: order.map((x, i) => `${T.label(i)}${x}`).join('<br>') },
       ],
       end: `答案是${who}。`,
-    });
+    }) };
   }
   throw new Error('order');
 }
@@ -253,7 +253,7 @@ export function matchQ(rng, T) {
     const byT = T.askT && rng.chance(0.5);
     const ans = byT ? ps[sol.indexOf(k)] : ts[sol[k]];
     const cells = [['', ...ts], ...ps.map((p, i) => [p, ...ts.map((_, j) => (sol[i] === j ? '○' : '✗'))])];
-    return Q(rng, {
+    return { meta: { ps, ts }, ...Q(rng, {
       text: `${T.story(ps.join('、'), ts.join('、'))}${clues.map((c) => c.s).join('；')}。${byT ? T.askT(ts[k]) : T.ask(ps[k])}`,
       ans, wrongs: [...(byT ? ps : ts), ...(n < 4 ? ['猜不出來'] : [])],
       hints: ['畫一個表格，不可能的打 ✗。', '每一橫排、每一直行只會有一個 ○；某一排只剩一格沒打 ✗，那一格就是 ○。'],
@@ -261,7 +261,7 @@ export function matchQ(rng, T) {
       fig: htab(cells, [], 'logic'),
       steps: [...clues.map((c, i) => ({ say: i ? '' : '把線索放進表格：', eq: c.s })), { say: '只剩一種配法：', eq: ps.map((p, i) => `${p}—${ts[sol[i]]}`).join('，') }],
       end: `答案是${ans}。`,
-    });
+    }) };
   }
   throw new Error('match');
 }
