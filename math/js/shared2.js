@@ -143,7 +143,7 @@ export async function animSteps(S, steps, end) {
     if (st.eq) {
       const d = S.node('div', 'step pop', st.eq, box);
       sfx('ding');
-      await S.wait(300);
+      await S.wait(700);
       d.classList.add('done');
     }
   }

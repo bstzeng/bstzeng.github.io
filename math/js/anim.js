@@ -1,8 +1,17 @@
 // 解答動畫的小舞台：每一題的 anim(S) 用這些積木把解法一步一步演出來
-import { speak, stopSpeak, sfx } from './audio.js';
+import { speak, stopSpeak, sfx, setSpeechSlow } from './audio.js';
 import { icon } from './art.js';
 
 export class Stopped extends Error {}
+
+// 動畫速度：一般已經放慢；「慢速」再更慢，給剛開始看的小朋友
+let slow = false;
+export const isSlow = () => slow;
+export function setSlow(v) {
+  slow = !!v;
+  setSpeechSlow(slow);
+}
+const pace = () => (slow ? 2 : 1.4);
 
 export class Stage {
   constructor(el, cap) {
@@ -20,11 +29,11 @@ export class Stage {
     if (!this.alive) throw new Stopped();
   }
   async wait(ms) {
-    await new Promise((r) => setTimeout(r, ms));
+    await new Promise((r) => setTimeout(r, ms * pace()));
     this.chk();
   }
   // 字幕＋語音，唸完才往下
-  async say(text, pause = 250) {
+  async say(text, pause = 600) {
     this.chk();
     this.cap.textContent = text;
     this.cap.classList.remove('flash');
@@ -130,7 +139,18 @@ export class Stage {
 }
 
 // 播放器：開關彈窗、重播
-export function createPlayer({ modal, stageEl, capEl, replayBtn, closeBtn }) {
+export function createPlayer({ modal, stageEl, capEl, replayBtn, closeBtn, slowBtn, onSlow }) {
+  const syncSlow = () => {
+    if (!slowBtn) return;
+    slowBtn.textContent = slow ? '🐢 慢速：開' : '🐢 慢速：關';
+    slowBtn.classList.toggle('on', slow);
+  };
+  syncSlow();
+  slowBtn?.addEventListener('click', () => {
+    setSlow(!slow);
+    syncSlow();
+    onSlow?.(slow);
+  });
   let cur = null;
   let lastFn = null;
   async function run(fn) {
@@ -151,6 +171,7 @@ export function createPlayer({ modal, stageEl, capEl, replayBtn, closeBtn }) {
     }
   }
   function open(fn) {
+    syncSlow();
     lastFn = fn;
     modal.classList.remove('hidden');
     capEl.classList.remove('done');

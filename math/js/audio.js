@@ -1,6 +1,8 @@
 // 語音朗讀（瀏覽器內建中文語音）與簡單音效（Web Audio）
 
 let muted = false;
+let slowSpeech = false;
+export const setSpeechSlow = (v) => (slowSpeech = !!v);
 let voice = null;
 const hasTTS = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
@@ -47,7 +49,7 @@ export function stopSpeak() {
 // 回傳 Promise，唸完才 resolve；靜音時依字數等一下，讓小朋友有時間看
 export function speak(text, { interrupt = false } = {}) {
   const plain = speechText(text);
-  const readMs = Math.min(600 + plain.length * 110, 3800);
+  const readMs = Math.min(1000 + plain.length * (slowSpeech ? 240 : 180), slowSpeech ? 8000 : 6000);
   if (muted || !hasTTS) return new Promise((r) => setTimeout(r, readMs));
   if (interrupt) stopSpeak();
   const my = token;
@@ -61,13 +63,13 @@ export function speak(text, { interrupt = false } = {}) {
     const u = new SpeechSynthesisUtterance(plain);
     u.lang = 'zh-TW';
     if (voice) u.voice = voice;
-    u.rate = 0.92;
+    u.rate = slowSpeech ? 0.78 : 0.88;
     u.pitch = 1.08;
     u.onend = finish;
     u.onerror = finish;
     speechSynthesis.speak(u);
     // 保險：有些瀏覽器不會觸發 onend
-    setTimeout(finish, 1500 + plain.length * 380);
+    setTimeout(finish, 1500 + plain.length * (slowSpeech ? 480 : 400));
     // 被打斷時也結束
     const poll = setInterval(() => {
       if (token !== my) {
