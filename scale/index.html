@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="從夸克到宇宙">
+  <title>從夸克到宇宙 // NEON LAB</title>
+  <meta name="description" content="給小朋友的 3D 尺度之旅：從質子裡的夸克開始，一路放大經過原子、DNA、細胞、葉子、大樹、台北、台灣、地球、太陽系、銀河系，直到整個可觀測宇宙。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="從夸克放大到宇宙的 3D 動畫"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="back" href="../#topics" aria-label="回到 NEON LAB">←</a>
+    <div class="scale">
+      <p class="sc-lbl">畫面寬度大約是</p>
+      <p class="sc-now" id="scaleNow">—</p>
+      <p class="sc-exp"><span id="scaleExp"></span></p>
+      <p class="sc-zeros" id="scaleZeros"></p>
+    </div>
+    <div class="tools">
+      <button class="pill" id="bVoice" aria-label="朗讀開關">🔊</button>
+      <button class="pill" id="bFull" aria-label="全螢幕">⛶</button>
+    </div>
+  </header>
+
+  <nav id="ruler" aria-label="選擇尺度"></nav>
+
+  <section class="info" id="info" aria-live="polite">
+    <button class="info-tog" id="bInfo" aria-label="收合說明">▾</button>
+    <h2><span id="infIcon"></span><span id="infTitle"></span></h2>
+    <p class="size" id="infSize"></p>
+    <p class="body" id="infBody"></p>
+    <p class="fact"><b>你知道嗎？</b><span id="infFact"></span></p>
+  </section>
+
+  <div class="ctrl">
+    <div class="meter"><div class="meter-fill" id="meterFill"></div><span class="m-l">夸克</span><span class="m-r">宇宙</span></div>
+    <div class="btns">
+      <button class="cb" id="bHome" aria-label="回到夸克">⏮</button>
+      <button class="cb big" id="bIn" aria-label="放大（變小）">＋</button>
+      <button class="cb tour" id="bTour">▶ 自動旅行</button>
+      <button class="cb big" id="bOut" aria-label="縮小（看更大）">－</button>
+      <button class="cb" id="bEnd" aria-label="跳到宇宙">⏭</button>
+    </div>
+    <p class="hint">滾輪或兩指縮放 · 拖曳轉動 · 按住 ＋/－ 慢慢變化</p>
+  </div>
+
+  <div class="overlay" id="ovStart">
+    <div class="card">
+      <p class="tag">POWERS · OF · TEN</p>
+      <h1>從夸克到宇宙</h1>
+      <p class="lead">一起從比原子還小幾億倍的「夸克」出發，<br>每次放大 10 倍，一路飛到整個宇宙的邊界！</p>
+      <div class="bar"><div class="fill" id="loadFill"></div></div>
+      <p class="loading" id="loadTxt">準備中…</p>
+      <button class="start" id="bStart" hidden>🚀 出發！</button>
+      <p class="note">建議打開聲音，會唸給你聽。</p>
+      <p class="credits">地形高度：<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a>（SRTM、GMTED、ETOPO1 等公開資料）<br>
+        地球、月球、太陽、銀河貼圖：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>（CC BY 4.0）<br>
+        鄰近恆星：<a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG Database</a>（CC BY-SA 4.0）· 其餘畫面皆為程式即時產生</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
