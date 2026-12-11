@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06090f">
+  <title>人體運作圖書館 // NEON LAB</title>
+  <meta name="description" content="3D 動畫解說人體器官與細胞如何運作：心臟、肺、消化、腦與神經、腎臟、眼睛，以及 DNA、紅血球、神經元、肌肉收縮、細胞膜與粒線體。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="人體器官與細胞的 3D 動畫"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="tip" role="tooltip"></div>
+  <div id="fade"></div>
+
+  <header class="top">
+    <a class="round" href="../#topics" aria-label="回到 NEON LAB" title="回到 NEON LAB">←</a>
+    <button class="round" id="bMenu" aria-label="開啟目錄" title="目錄">☰</button>
+    <div class="ttl">
+      <p class="lib">人體運作圖書館</p>
+      <h1 id="chTitle">—</h1>
+    </div>
+    <div class="tools">
+      <button class="pill" id="bLabels" aria-pressed="true" title="顯示／隱藏標籤">標籤</button>
+      <button class="pill" id="bSpeed" title="動畫速度">中速</button>
+      <button class="round" id="bPause" aria-label="暫停" title="暫停／播放">⏸</button>
+      <button class="round" id="bReset" aria-label="重設視角" title="重設視角">⟲</button>
+    </div>
+  </header>
+
+  <nav id="menu" aria-label="章節目錄" hidden>
+    <div class="menu-in">
+      <div class="menu-hd"><b>目錄</b><button class="x" id="bMenuX" aria-label="關閉目錄">✕</button></div>
+      <div id="menuList"></div>
+    </div>
+  </nav>
+
+  <aside id="graph" hidden>
+    <p id="graphTitle"></p>
+    <canvas id="graphCv" width="520" height="170"></canvas>
+    <p id="graphVal" class="gv"></p>
+  </aside>
+
+  <aside id="info" hidden>
+    <button class="x" id="bInfoX" aria-label="關閉說明">✕</button>
+    <h2 id="infoName"></h2>
+    <p id="infoDesc"></p>
+    <button class="go" id="infoGo" hidden></button>
+  </aside>
+
+  <section id="steps" aria-live="polite">
+    <div class="st-hd">
+      <span id="stNo" class="st-no"></span>
+      <h2 id="stTitle"></h2>
+    </div>
+    <p id="stText"></p>
+    <div class="st-ctl">
+      <button id="bPrev" aria-label="上一步">‹ 上一步</button>
+      <div id="stDots"></div>
+      <button id="bAuto" class="auto" aria-pressed="false" title="自動導覽">▶ 自動</button>
+      <button id="bNext" aria-label="下一步" class="nx">下一步 ›</button>
+    </div>
+    <button id="bFold" class="fold" aria-label="收合說明">▾</button>
+  </section>
+
+  <p id="hint">拖曳旋轉 · 滾輪／雙指縮放 · 點擊部位看說明</p>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
