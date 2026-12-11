@@ -229,7 +229,7 @@ async function open(id) {
   parts.forEach((p) => p.el && p.el.remove()); parts = []; hover = selected = null; focus = new Set(); gbuf = [];
   S.meta = meta; S.t = 0; S.stepT = 0; S.step = 0;
   const inst = mod.default.build({ part, camera, renderer, scene, controls, state: S });
-  S.inst = inst; S.root = inst.root; scene.add(inst.root);
+  S.inst = inst; S.root = inst.root; scene.add(inst.root); inst.root.updateMatrixWorld(true);
   document.title = `${meta.title} · 人體運作圖書館 // NEON LAB`;
   $('#chTitle').textContent = `${meta.icon} ${meta.title}`;
   setCam((inst.steps && inst.steps[0] && inst.steps[0].cam) || meta.cam); fly = null;

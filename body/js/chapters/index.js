@@ -3,6 +3,7 @@ export const GROUPS = [
   { id: 'hall', name: '展廳' },
   { id: 'organ', name: '器官與系統' },
   { id: 'cell', name: '細胞與分子' },
+  { id: 'repro', name: '生殖' },
 ];
 
 export const CHAPTERS = [
@@ -19,6 +20,12 @@ export const CHAPTERS = [
   { id: 'neuron', group: 'cell', icon: '⚡', title: '神經元動作電位', blurb: '離子通道、跳躍式傳導與突觸', cam: { pos: [0, 1, 15], target: [0, 0, 0] }, load: () => import('./neuron.js') },
   { id: 'muscle', group: 'cell', icon: '💪', title: '肌肉收縮', blurb: '肌節、鈣離子開關與橫橋循環', cam: { pos: [2, 3, 9], target: [0, 0, 0] }, load: () => import('./muscle.js') },
   { id: 'membrane', group: 'cell', icon: '🔋', title: '細胞膜運輸與粒線體', blurb: '擴散、通道、幫浦與 ATP 合成酶', cam: { pos: [-3.5, 2.5, 9], target: [-3.5, 0, 0] }, load: () => import('./membrane.js') },
+  { id: 'wbc', group: 'cell', icon: '🛡️', title: '白血球與免疫', blurb: '滾動、穿出血管、追蹤與吞噬細菌，以及抗體', cam: { pos: [12.8, 2.2, 9], target: [12.8, 1.1, 0] }, load: () => import('./wbc.js') },
+  { id: 'platelet', group: 'cell', icon: '🩹', title: '血小板與凝血', blurb: '血管收縮、血小板栓、纖維蛋白網與修復', cam: { pos: [-13.4, 0.6, 11], target: [-13.4, 0, 0] }, load: () => import('./platelet.js') },
+  { id: 'beta', group: 'cell', icon: '🍬', title: '胰島 β 細胞與胰島素', blurb: '血糖如何觸發胰島素分泌，以及胰島素的作用', cam: { pos: [-12, 1.6, 12.5], target: [-12, 0, 0] }, load: () => import('./beta.js') },
+  { id: 'repro', group: 'repro', icon: '🚻', title: '生殖器官', blurb: '男性與女性生殖系統的構造、排卵與月經週期', cam: { pos: [0, 0.2, 15], target: [0, 0, 0] }, load: () => import('./repro.js') },
+  { id: 'gamete', group: 'repro', icon: '🥚', title: '細胞分裂與精卵生成', blurb: '有絲分裂、減數分裂、精子與卵子的生成和受精', cam: { pos: [-7, 0.4, 7], target: [-7, 0, 0] }, load: () => import('./gamete.js') },
+  { id: 'ejac', group: 'repro', icon: '🔁', title: '射精的生理過程', blurb: '勃起、泌精、射出與消退：神經、肌肉與腺體如何配合', cam: { pos: [1.0, 0.6, 15.5], target: [1.0, 0.1, 0] }, load: () => import('./ejac.js') },
 ];
 
-export const SOON = ['白血球與免疫', '血小板與凝血', '胰島 β 細胞與胰島素', '肝細胞代謝', '骨骼與造骨細胞', '皮膚與傷口癒合', '幹細胞分裂（有絲分裂）', '精卵與受精', '味覺與嗅覺細胞', '內耳毛細胞'];
+export const SOON = ['懷孕與胎盤', '荷爾蒙與內分泌', '肝細胞代謝', '骨骼與造骨細胞', '皮膚與傷口癒合', 'T 細胞與病毒感染', '味覺與嗅覺細胞', '內耳毛細胞'];
