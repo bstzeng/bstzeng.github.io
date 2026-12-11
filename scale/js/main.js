@@ -69,6 +69,15 @@ const state = {
   az: 0.6, el: 0.82, autoSpin: true, lastTouch: -99,
   tour: null, voice: true, started: false,
 };
+// 動畫速度：慢 / 中 / 快（記在瀏覽器裡）
+const SPEEDS = [
+  { name: '慢', icon: '🐢', fly: 2.4, flyMin: 3, flyMax: 18, hold: 8, zoom: 0.5, ease: 2.2 },
+  { name: '中', icon: '🚶', fly: 1.5, flyMin: 2, flyMax: 12, hold: 6, zoom: 0.8, ease: 3.5 },
+  { name: '快', icon: '🐇', fly: 0.9, flyMin: 1.2, flyMax: 9, hold: 4.5, zoom: 1.1, ease: 5 },
+];
+let speedIdx = 0;
+try { const v = +localStorage.getItem('scaleSpeed'); if (v >= 0 && v < SPEEDS.length) speedIdx = v; } catch (e) {}
+const SP = () => SPEEDS[speedIdx];
 let levels = [];
 const labelLayer = $('labels');
 
@@ -208,7 +217,7 @@ function buildRuler() {
 // ---------- 飛行與自動旅行 ----------
 function flyTo(k, hold) {
   const from = state.s;
-  const dur = clamp(Math.abs(k - from) * 0.9, 1.2, 9);
+  const dur = clamp(Math.abs(k - from) * SP().fly, SP().flyMin, SP().flyMax);
   state.tour = { phase: 'move', from, to: k, t: 0, dur, hold, auto: hold };
   state.sTarget = from;
   setTourBtn();
@@ -233,14 +242,14 @@ function tickTour(dt) {
     state.s = state.sTarget = T.from + (T.to - T.from) * easeIO(Math.min(1, T.t));
     if (T.t >= 1) {
       if (!T.hold) { state.tour = null; setTourBtn(); return; }
-      T.phase = 'hold'; T.t = 0; T.holdMin = 4.5;
+      T.phase = 'hold'; T.t = 0; T.holdMin = SP().hold;
       const i = activeLevels(state.s).reduce((a, b) => (b.w > a.w ? b : a)).i;
       if (state.voice) { clearTimeout(speakTimer); speak(i); }
     }
   } else {
     T.t += dt;
     if (T.t > T.holdMin && !(state.voice && state.speaking) && T.t > 2) nextStop();
-    if (T.t > 40) nextStop();
+    if (T.t > 40 + SP().hold) nextStop();
   }
 }
 
@@ -308,6 +317,20 @@ $('bVoice').onclick = () => {
   $('bVoice').textContent = state.voice ? '🔊' : '🔇';
   if (!state.voice && window.speechSynthesis) speechSynthesis.cancel();
 };
+function setSpeedBtn() {
+  const b = $('bSpeed');
+  b.innerHTML = `<i>${SP().icon}</i>${SP().name}`;
+  b.title = `動畫速度：${SP().name}（點一下切換）`;
+}
+setSpeedBtn();
+$('bSpeed').onclick = () => {
+  speedIdx = (speedIdx + 1) % SPEEDS.length;
+  try { localStorage.setItem('scaleSpeed', speedIdx); } catch (e) {}
+  setSpeedBtn();
+  // 正在飛的話，依新速度重新計算剩下的路程
+  const T = state.tour;
+  if (T && T.phase === 'move') { const hold = T.hold; flyTo(T.to, hold); }
+};
 $('bInfo').onclick = () => $('info').classList.toggle('mini');
 $('bFull').onclick = () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -340,9 +363,9 @@ function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.1);
   time += dt;
-  if (holdDir) state.sTarget = clamp(state.sTarget + holdDir * dt * 1.1, S_MIN, S_MAX);
+  if (holdDir) state.sTarget = clamp(state.sTarget + holdDir * dt * SP().zoom, S_MIN, S_MAX);
   tickTour(dt);
-  if (!state.tour) state.s += (state.sTarget - state.s) * (1 - Math.exp(-dt * 5));
+  if (!state.tour) state.s += (state.sTarget - state.s) * (1 - Math.exp(-dt * SP().ease));
   const now = performance.now() / 1000;
   if (now - state.lastTouch > 5) state.az += dt * 0.045;
 

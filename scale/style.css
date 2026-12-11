@@ -35,6 +35,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sc-zeros { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--dim); max-width: min(60vw, 560px); word-break: break-all; margin-top: 2px !important; }
 .tools { margin-left: auto; display: flex; gap: 8px; }
 .pill { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: var(--glass); backdrop-filter: blur(6px); font-size: 18px; }
+.pill.speed { width: auto; border-radius: 21px; padding: 0 12px; font-size: 15px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 4px; }
+.pill.speed i { font-style: normal; font-size: 18px; }
 
 /* 右側尺規 */
 #ruler { position: fixed; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px;
