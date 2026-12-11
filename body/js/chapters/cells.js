@@ -53,17 +53,23 @@ export default {
     nr.add(new T.Mesh(blob(0.45, 0.4, 0.42, 0.06, 1.5, 3), nm));
     for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; for (const b of branches(V(0, 0, 0), V(Math.cos(a), Math.sin(a), (R() - .5) * 0.5), 0.6, 0.07, 2, R, { spreadA: 0.6 })) nr.add(new T.Mesh(varTube(curve(b.pts), b.r, 6, 5), nm)); }
     nr.add(tubeMesh([[0.4, 0, 0], [1.4, 0.15, 0], [2.4, -0.1, 0]], 0.05, nm, 12, 6));
-    sat(nr, (2 * Math.PI) / 3, '神經元', '能產生並傳遞電訊號的細胞，靠樹突接收、軸突送出。點擊進入「神經元動作電位」。', 'neuron');
+    sat(nr, (3 * Math.PI) / 4, '神經元', '能產生並傳遞電訊號的細胞，靠樹突接收、軸突送出。點擊進入「神經元動作電位」。', 'neuron');
     const mf = new T.Group(); const cv = document.createElement('canvas'); cv.width = 4; cv.height = 64; const g2 = cv.getContext('2d');
     g2.fillStyle = '#e8b0a8'; g2.fillRect(0, 0, 4, 64); g2.fillStyle = '#a84a48'; g2.fillRect(0, 14, 4, 36);
     const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.wrapT = T.RepeatWrapping; tex.repeat.set(1, 14);
     const fiberMat = tissue(0xffffff); fiberMat.map = tex;
     mf.add(new T.Mesh(new T.CylinderGeometry(0.4, 0.4, 3.0, 24).rotateZ(Math.PI / 2), fiberMat));
     for (let i = 0; i < 4; i++) { const n = new T.Mesh(new T.SphereGeometry(0.1, 10, 8), tissue(0x6a3a8a)); n.scale.set(2, 1, 1); n.position.set(-1.1 + i * 0.7, 0.38, 0.1); mf.add(n); }
-    sat(mf, (4 * Math.PI) / 3, '肌肉細胞', '又長又粗、有許多細胞核的肌纖維，裡面滿是會滑動的肌絲。點擊進入「肌肉收縮」。', 'muscle');
-    const wbc = new T.Mesh(blob(0.7, 0.7, 0.7, 0.18, 3, 9), tissue(0xeae6f0, { sheen: 0.6 })); sat(wbc, Math.PI / 3, '白血球（即將加入）', '免疫系統的士兵，會變形穿出血管、吞噬細菌或製造抗體。這一章正在準備中。');
-    const plt = new T.Mesh(blob(0.35, 0.12, 0.3, 0.2, 3, 2), tissue(0xe8c86a)); sat(plt, Math.PI, '血小板（即將加入）', '骨髓巨核細胞剝下的碎片，負責止血與凝血。這一章正在準備中。');
-    const beta = new T.Mesh(blob(0.6, 0.55, 0.6, 0.08, 2, 5), tissue(0x9ad0a0)); sat(beta, (5 * Math.PI) / 3, '胰島 β 細胞（即將加入）', '胰臟裡分泌胰島素、調控血糖的細胞。這一章正在準備中。');
+    sat(mf, Math.PI, '肌肉細胞', '又長又粗、有許多細胞核的肌纖維，裡面滿是會滑動的肌絲。點擊進入「肌肉收縮」。', 'muscle');
+    const wbc = new T.Mesh(blob(0.7, 0.7, 0.7, 0.18, 3, 9), tissue(0xeae6f0, { sheen: 0.6 })); sat(wbc, Math.PI / 4, '白血球', '免疫系統的士兵，會變形穿出血管、吞噬細菌或製造抗體。點擊進入「白血球與免疫」。', 'wbc');
+    const plt = new T.Mesh(blob(0.35, 0.12, 0.3, 0.2, 3, 2), tissue(0xe8c86a)); sat(plt, Math.PI / 2, '血小板', '骨髓巨核細胞剝下的碎片，負責止血與凝血。點擊進入「血小板與凝血」。', 'platelet');
+    const beta = new T.Mesh(blob(0.6, 0.55, 0.6, 0.08, 2, 5), tissue(0x9ad0a0)); sat(beta, (5 * Math.PI) / 4, '胰島 β 細胞', '胰臟裡分泌胰島素、調控血糖的細胞。點擊進入「胰島 β 細胞與胰島素」。', 'beta');
+    const spm = new T.Group(); spm.add(new T.Mesh(new T.SphereGeometry(1, 20, 14).scale(0.28, 0.18, 0.1), tissue(0xe8e0f0)));
+    spm.add(tubeMesh([[-0.25, 0, 0], [-0.8, 0.12, 0], [-1.4, -0.12, 0], [-2.0, 0.1, 0]], 0.03, tissue(0xe8e4f4), 30, 5));
+    sat(spm, (3 * Math.PI) / 2, '精子', '人體最小的細胞之一，只帶 23 條染色體和推進用的鞭毛。點擊進入「細胞分裂與精卵生成」。', 'gamete');
+    const egg = new T.Group(); egg.add(new T.Mesh(new T.SphereGeometry(0.75, 28, 20), tissue(0xfff2e0, { sheen: 0.6 })));
+    egg.add(new T.Mesh(new T.SphereGeometry(0.88, 28, 20), tissue(0xe8e0ff, { opacity: 0.3 })));
+    sat(egg, (7 * Math.PI) / 4, '卵子', '人體最大的細胞，帶著大量細胞質和養分。點擊進入「細胞分裂與精卵生成」。', 'gamete');
 
     const steps = [
       { title: '細胞：生命的基本單位', text: '人體約由 37 兆個細胞組成，分成 200 多種。雖然形狀與功能差很多，大多數細胞都有相同的基本構造：細胞膜、細胞質、細胞核和各種「胞器」。中間是一個剖開一半的典型動物細胞（直徑約 10～30 微米），外圈是幾種特化細胞。',
@@ -74,8 +80,8 @@ export default {
         focus: ['內質網', '高基氏體', '溶體'], cam: { pos: [2.6, 0.4, 6.4], target: [0.8, -0.3, 0] } },
       { title: '能量與邊界', text: '粒線體把葡萄糖和氧氣轉成 ATP，供應細胞所有活動；細胞膜決定什麼可以進出。一個細胞可以有數百到數千個粒線體，心肌細胞的體積約 30% 都是粒線體。點擊它們可進入「細胞膜運輸與粒線體」。',
         focus: ['粒線體', '細胞膜'], cam: { pos: [0.5, 2.8, 8.5], target: [0, 0, 0] } },
-      { title: '特化的細胞', text: '同一套 DNA，開啟不同的基因，就長成形狀功能截然不同的細胞：沒有細胞核、專門運氧的紅血球；能傳遞電訊號的神經元；能收縮的肌肉細胞。點擊外圈的細胞進入各自的章節；標示「即將加入」的細胞會陸續補上，最終目標是收錄人體所有種類的細胞。',
-        focus: ['紅血球', '神經元', '肌肉細胞'], cam: { pos: [0, 7, 19], target: [0, 0, 0] } },
+      { title: '特化的細胞', text: '同一套 DNA，開啟不同的基因，就長成形狀功能截然不同的細胞：運氧的紅血球、防衛的白血球、止血的血小板、傳遞電訊號的神經元、會收縮的肌肉細胞、調控血糖的 β 細胞，以及負責生殖的精子與卵子。點擊外圈的細胞進入各自的章節。目錄最下方的「即將加入」會陸續補上，最終目標是收錄人體所有種類的細胞。',
+        focus: ['紅血球', '白血球', '血小板', '神經元', '肌肉細胞', '胰島 β 細胞', '精子', '卵子'], cam: { pos: [0, 7, 19], target: [0, 0, 0] } },
     ];
 
     return {
