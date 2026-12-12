@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我是訊號 3D // NEON LAB</title>
+  <meta name="description" content="3D 沉浸式飛行：你就是那個訊號。從按下 Enter 開始，穿過 USB 線、主機板、CPU 與電晶體，經網路線或 Wi‑Fi、光纖、海底電纜到資料中心，鑽進 GPU 的 HBM、SM 與 Tensor Core，再帶著第一個字飛回你的螢幕像素。">
+  <meta name="theme-color" content="#05070f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Noto+Sans+TC:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="c" aria-label="3D 訊號飛行場景"></canvas>
+  <div id="flash"></div>
+
+  <header class="hud top">
+    <a class="home" href="../" aria-label="返回首頁">←<span> NEON//LAB</span></a>
+    <div class="where">
+      <p class="place" id="place">書桌 · 鍵盤 → USB 線</p>
+      <p class="who">你現在是：<b id="who">按鍵訊號</b></p>
+    </div>
+    <div class="clock">
+      <p class="scale" id="scale">公分 · 10⁻² m</p>
+      <p class="t"><span>T+</span><b id="sim">0.000</b><span>ms</span></p>
+      <p class="legms" id="legms"></p>
+      <p class="extra" id="extra"></p>
+    </div>
+  </header>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="hud bot">
+    <div class="bar"><div id="segs" role="slider" aria-label="時間軸（可拖曳）"></div><i id="head"></i></div>
+    <div class="ctrls">
+      <div class="grp">
+        <button id="prev" aria-label="上一段">⏮</button>
+        <button id="play" class="big" aria-label="播放">▶</button>
+        <button id="next" aria-label="下一段">⏭</button>
+      </div>
+      <div class="grp spds" role="group" aria-label="速度">
+        <button class="spd" data-s="0.5">0.5×</button>
+        <button class="spd on" data-s="1">1×</button>
+        <button class="spd" data-s="2">2×</button>
+        <button class="spd" data-s="4">4×</button>
+      </div>
+      <div class="grp" role="group" aria-label="連線方式">
+        <button class="mode on" data-m="wired">🔌 有線</button>
+        <button class="mode" data-m="wifi">📶 Wi‑Fi</button>
+      </div>
+      <p class="hint">拖曳環顧 · 滾輪縮放 · 空白鍵暫停</p>
+    </div>
+  </footer>
+
+  <div id="load" class="ov">
+    <div class="box">
+      <p class="kicker mono">TOPIC_23 // SIGNAL RIDE 3D</p>
+      <h1>我是訊號</h1>
+      <p id="loadTxt">載入中…</p>
+      <div class="lbar"><i id="loadBar"></i></div>
+    </div>
+  </div>
+
+  <div id="start" class="ov" hidden>
+    <div class="box">
+      <p class="kicker mono">TOPIC_23 // SIGNAL RIDE 3D</p>
+      <h1>我是訊號</h1>
+      <p class="lead">按下 Enter，你就變成那個訊號。<br>一路鑽進 CPU、電晶體、光纖、海底電纜和 GPU，<br>再帶著 AI 的第一個字飛回螢幕。</p>
+      <div class="prompt"><span>天空為什麼是藍色的？</span><kbd>Enter ⏎</kbd></div>
+      <button id="go" class="go">按 Enter 出發</button>
+      <p class="small">全程約 2.5 分鐘（1×）。時間為示意估算。</p>
+    </div>
+  </div>
+
+  <div id="end" class="ov" hidden>
+    <div class="box wide">
+      <p class="kicker mono">ARRIVED // 抵達螢幕</p>
+      <h2>從按下 Enter 到看見「天空」：<b id="endTotal">298.5</b> ms</h2>
+      <p class="small">這次走 <b id="endMode">有線</b>；<span id="endOther"></span>。大約是眨一次眼的時間。</p>
+      <div id="endRows"></div>
+      <div class="btns">
+        <button id="replay" class="go">再飛一次</button>
+        <button id="switch" class="go alt">改用 Wi‑Fi 再飛一次</button>
+        <a class="go ghost" href="../signal/">看 2D 詳細版</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
