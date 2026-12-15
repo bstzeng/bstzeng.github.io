@@ -205,11 +205,14 @@ function speak(i) {
 }
 function buildRuler() {
   const r = $('ruler');
+  const tip = document.createElement('p');
+  tip.className = 'r-tip'; tip.textContent = '點一下直接跳';
+  r.appendChild(tip);
   levels.forEach((L, i) => {
     const b = document.createElement('button');
     b.innerHTML = `<i>${L.icon}</i><span>${L.short}</span>`;
     b.title = L.name;
-    b.onclick = () => { flyTo(L.k, false); };
+    b.onclick = () => jumpTo(L.k);
     r.appendChild(b);
   });
 }
@@ -219,6 +222,16 @@ function flyTo(k, hold) {
   const from = state.s;
   const dur = clamp(Math.abs(k - from) * SP().fly, SP().flyMin, SP().flyMax);
   state.tour = { phase: 'move', from, to: k, t: 0, dur, hold, auto: hold };
+  state.sTarget = from;
+  setTourBtn();
+}
+// 右側尺規：直接快速跳到那一站（約 1 秒，不受慢／中／快影響）
+function jumpTo(k) {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  const from = state.s;
+  if (Math.abs(k - from) < 0.02) return;
+  const dur = clamp(Math.abs(k - from) * 0.06, 0.45, 1.2);
+  state.tour = { phase: 'move', from, to: k, t: 0, dur, hold: false, auto: false };
   state.sTarget = from;
   setTourBtn();
 }

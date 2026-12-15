@@ -43,6 +43,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   max-height: calc(100vh - 230px); overflow-y: auto; scrollbar-width: none; padding: 6px; border-radius: 18px;
   background: rgba(6, 10, 20, .45); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(6px); }
 #ruler::-webkit-scrollbar { display: none; }
+#ruler .r-tip { margin: 0 0 4px; padding: 0 4px; font-size: 11px; color: #ffd34d; text-align: center; white-space: nowrap; }
 #ruler button { display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 3px 8px 3px 4px; border-radius: 12px;
   color: var(--dim); font-size: 12px; text-align: left; white-space: nowrap; transition: background .2s, color .2s; }
 #ruler button i { font-style: normal; font-size: 16px; width: 22px; text-align: center; }
@@ -102,9 +103,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .info h2 { font-size: 19px; }
   .info .body { font-size: 14px; line-height: 1.5; }
   .info .fact { font-size: 12.5px; }
-  #ruler { top: auto; bottom: auto; top: 128px; transform: none; max-height: calc(100vh - 128px - 340px); padding: 4px; }
-  #ruler button span { display: none; }
-  #ruler button { padding: 3px; }
+  /* 手機直拿：尺規改成上方一條可左右滑的橫條 */
+  #ruler { top: calc(env(safe-area-inset-top) + 124px); left: 8px; right: 8px; transform: none; flex-direction: row; align-items: center;
+    max-height: none; overflow-x: auto; overflow-y: hidden; padding: 4px; gap: 2px; border-radius: 14px; scroll-snap-type: x proximity; }
+  #ruler .r-tip { flex: 0 0 auto; margin: 0 2px 0 4px; font-size: 10px; white-space: normal; width: 34px; line-height: 1.2; }
+  #ruler button { flex: 0 0 auto; flex-direction: column; gap: 1px; padding: 3px 5px; min-width: 44px; scroll-snap-align: center; }
+  #ruler button span { font-size: 10px; }
   .sc-zeros { max-width: 70vw; }
   .lbl span { font-size: 13px; }
   .cb { height: 44px; min-width: 44px; padding: 0 10px; }
@@ -122,5 +126,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .meter { margin-bottom: 8px; }
   .meter span { display: none; }
   .hint { display: none; }
-  #ruler { max-height: calc(100vh - 120px); top: 60px; transform: none; }
+  #ruler { max-height: calc(100vh - 120px); top: 60px; transform: none; left: auto; right: 10px; flex-direction: column; overflow-x: hidden; overflow-y: auto; }
+  #ruler button { flex-direction: row; min-width: 0; }
+  #ruler button span { display: none; }
+  #ruler .r-tip { width: 30px; }
 }
