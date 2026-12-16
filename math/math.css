@@ -712,3 +712,29 @@ tr.grow td { background: #f3e5f5; }
 .lcard .lic { grid-row: span 2; font-size: 1.8rem; line-height: 1; align-self: center; }
 .lcard .lsub { color: var(--muted); font-size: 0.8rem; }
 .lcard.seen { border-color: #66bb6a; background: #f1f8e9; }
+
+/* 小白板：平板橫放（夠寬）時，題目靠左、右邊一塊白板；直放或手機就不顯示 */
+.wb { display: none; }
+@media (orientation: landscape) and (min-width: 820px) {
+  main:has(.qsplit) { max-width: 1500px; }
+  .qsplit { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .wb { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 80px; height: calc(100dvh - 100px); min-height: 360px;
+    background: var(--card); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
+}
+.wb-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wb-title { font-weight: 900; margin-right: auto; }
+.wb-pen { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; background: var(--c); box-shadow: 0 0 0 2px var(--line); }
+.wb-pen.on { box-shadow: 0 0 0 3px var(--ink); }
+.wb-eraser { background: #fff; font-size: 1.2rem; display: grid; place-items: center; padding: 0; }
+.wb-undo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font-size: 1.3rem; font-weight: 900; }
+.wb-clear { border: 1.5px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 0.72rem; margin-left: 10px; }
+.wb-paper { position: relative; flex: 1; min-height: 0; border: 2px dashed var(--line); border-radius: 16px; overflow: hidden;
+  background: #fff linear-gradient(transparent 31px, #f3ebe0 32px) 0 0 / 100% 32px; }
+.wb-paper canvas { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+.wb-ask { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: rgba(255, 255, 255, 0.85); }
+.wb-ask[hidden] { display: none; }
+.wb-ask p { font-weight: 900; font-size: 1.2rem; margin: 0 0 12px; }
+.wb-ask div { display: flex; gap: 12px; justify-content: center; }
+.wb-ask button { border: none; border-radius: 999px; padding: 10px 22px; font-weight: 900; font-size: 1rem; }
+.wb-no { background: var(--main); color: #fff; }
+.wb-yes { background: #eceff1; color: #c62828; }
