@@ -5,6 +5,7 @@ import { speak, stopSpeak, sfx, setMuted, isMuted } from './audio.js';
 import { createPlayer, setSlow } from './anim.js';
 import * as store from './store.js';
 import { icon } from './art.js';
+import { mountBoard } from './whiteboard.js';
 
 // 資優專區（年級 1～6）和益智挑戰（p1～p3）共用同一套畫面。
 // 這兩區的題目檔很大，等首頁先出來再在背景載入，開網頁才不會等很久。
@@ -198,7 +199,7 @@ function showQuestion() {
       return `<span class="pdot ${k === round.i ? 'now' : ''} ${r || ''}"></span>`;
     })
     .join('');
-  app.innerHTML = `
+  app.innerHTML = `<div class="qsplit">
     <section class="quiz">
       <div class="progress"><span class="ptext">${round.sem.short} · 第 ${round.i + 1} / ${round.items.length} 題</span><div class="pdots">${dots}</div></div>
       <div class="qcard">
@@ -216,7 +217,8 @@ function showQuestion() {
           .join('')}
       </div>
       <div class="feedback" id="fb" hidden></div>
-    </section>`;
+    </section><aside class="wb" id="wb"></aside></div>`;
+  mountBoard($('#wb'));
   $('#btnBack').hidden = false;
   $('#btnSpeak').addEventListener('click', () => {
     sfx('tap');
@@ -531,7 +533,7 @@ function showGifted(gid, idx, rand = false) {
   const q = buildGifted(p);
   const st = { tries: 0, hints: 0, done: false };
   backFn = () => showGiftedList(gid);
-  app.innerHTML = `
+  app.innerHTML = `<div class="qsplit">
     <section class="quiz gifted">
       <div class="progress"><span class="ptext">${Zn.icon} ${Zn.title.slice(0, 2)}・${g.name} · ${rand ? `🎲 隨機出題（第 ${idx + 1} 題）` : `第 ${idx + 1} / ${g.problems.length} 題`}</span><span class="glv big">${LV(p.level)}</span></div>
       <div class="qcard">
@@ -555,7 +557,8 @@ function showGifted(gid, idx, rand = false) {
           .join('')}
       </div>
       <div class="feedback" id="fb" hidden></div>
-    </section>`;
+    </section><aside class="wb" id="wb"></aside></div>`;
+  mountBoard($('#wb'));
   $('#btnBack').hidden = false;
   if (q.play) mountPlay($('#play'), q.play);
   const showHint = (k) => {
