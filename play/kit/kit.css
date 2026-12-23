@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:none}
 .k-hud .bump b{animation:kb .25s}
 @keyframes kb{40%{transform:scale(1.25)}}
 .k-hud b{display:inline-block}
-.k-toast{position:absolute;z-index:6;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translate(-50%,-12px);opacity:0;transition:.18s;pointer-events:none;font-weight:900;font-size:20px;padding:8px 18px;border-radius:14px;background:rgba(10,10,20,.72);color:#fff;text-align:center;max-width:88vw}
+.k-toast{position:absolute;width:max-content;z-index:6;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translate(-50%,-12px);opacity:0;transition:.18s;pointer-events:none;font-weight:900;font-size:20px;padding:8px 18px;border-radius:14px;background:rgba(10,10,20,.72);color:#fff;text-align:center;max-width:88vw}
 .k-toast.on{opacity:1;transform:translate(-50%,0)}
 .k-scr{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow-y:auto;touch-action:pan-y;padding:calc(70px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 8%,color-mix(in srgb,var(--bg) 82%,transparent) 48%,color-mix(in srgb,var(--bg) 12%,transparent) 92%);animation:ki .3s}
 @keyframes ki{from{opacity:0}}
