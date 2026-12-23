@@ -231,7 +231,7 @@ export function boot(o) {
     if (slow > 50 && g.maxDpr > 1) { g.maxDpr = Math.max(1, g.maxDpr - .5); slow = 0; fit(); }
     g.tick(dt); g.paint();
   };
-  window.__g = g;
+  window.__g = g; window.__o = o;
   fit(true); o.init?.(g); fit(); g.menu(); requestAnimationFrame((n) => { last = n; frame(n); });
   document.fonts?.ready.then(() => o.fonts?.());
   return g;
