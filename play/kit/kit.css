@@ -68,3 +68,4 @@ a{color:inherit;text-decoration:none}
 }
 @media (min-width:700px) and (min-height:600px){.k-in{max-width:520px}.k-how{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.k-dock .k-b.g{background:rgba(12,14,26,.62);color:#fff}
