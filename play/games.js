@@ -299,4 +299,12 @@ export const GAMES = [
   ["gocapture", "chess", "圍棋吃子", "堵住最後一口氣。"],
   ["banqi", "chess", "暗棋對戰", "翻開才知道是誰。"],
   ["jumprace", "chess", "跳棋賽跑", "搭好橋，一次跳到底。"],
+  ["klondike", "cards", "接龍", "每一局都解得開。"],
+  ["bigtwo", "cards", "大老二", "一張都不留給對手。"],
+  ["oldmaid", "cards", "抽鬼牌", "別讓表情出賣你。"],
+  ["slapjack", "cards", "心臟病", "數到就拍，慢了就輸。"],
+  ["yacht", "dice", "快艇骰子", "再擲一次，就這一次。"],
+  ["dicecastle", "dice", "骰子蓋城堡", "小的疊在大的上面。"],
+  ["snakes", "dice", "蛇梯棋", "兩顆骰子，選一顆走。"],
+  ["bwabwei", "dice", "擲筊問事", "連續三個聖筊才算數。"],
 ];
