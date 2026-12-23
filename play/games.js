@@ -267,4 +267,12 @@ export const GAMES = [
   ["elastic", "hero", "彈力女俠", "拉長，放手，飛出去"],
   ["magnet", "hero", "磁力少年", "吸一下，推一下"],
   ["herodraft", "hero", "英雄選秀", "選三個能力救一座城"],
+  ["werewolf", "monster", "狼人之夜", "一個人玩的狼人殺推理"],
+  ["vampbutler", "monster", "吸血鬼管家", "日出了，快拉窗簾"],
+  ["yokai", "monster", "百鬼夜行", "找出混進隊伍的人類"],
+  ["hauntmaker", "monster", "鬼屋設計師", "尖叫就是最好的評價"],
+  ["whalesong", "sea", "鯨魚之歌", "唱一聲，海就亮一下"],
+  ["octopus", "sea", "章魚逃脫", "變色、擠縫，逃回大海"],
+  ["coral", "sea", "珊瑚復育", "一小截，長成一片海"],
+  ["surf", "sea", "浪尖衝浪", "切浪、騰空、鑽管浪"],
 ];
