@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}
 .k-b:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
 .k-b.g{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);box-shadow:none}
 .k-b:focus-visible,.k-ic:focus-visible,.k-lv button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.k-lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;max-height:38vh;overflow-y:auto;touch-action:pan-y;margin-bottom:12px;padding:2px}
+.k-lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;max-height:min(196px,30vh);overflow-y:auto;touch-action:pan-y;margin-bottom:12px;padding:2px}
 .k-lv button{height:56px;border-radius:14px;background:color-mix(in srgb,var(--ink) 13%,transparent);font-weight:900;font-size:18px;line-height:1.1}
 .k-lv button small{display:block;font-size:11px;letter-spacing:1px;color:var(--a);height:13px}
 .k-lv button.cur{background:var(--a);color:var(--on)}.k-lv button.cur small{color:var(--on)}
