@@ -6,6 +6,9 @@ export const CATS = [
 // [slug, 種類, 名稱, 一句話]
 export const GAMES = [
   ["drift", "race", "霓虹甩尾", "單指甩尾集氣的夜城賽車"],
+  ["jetski", "race", "水上摩托車", "真的會起伏的海浪，跳台翻滾"],
+  ["ski", "race", "滑雪大迴轉", "過旗門，或逃離雪崩"],
+  ["slotcar", "race", "桌上軌道車", "按住加速，雙人同機"],
   ["laser", "puzzle", "光線折射", "轉鏡子，把雷射導到目標"],
   ["pipes", "puzzle", "水管急救", "水流出來前接好管線"],
   ["sort", "puzzle", "倒水分色", "每支試管只留一種顏色"],
@@ -15,6 +18,9 @@ export const GAMES = [
   ["bowling", "sport", "保齡球", "真實球瓶物理，可雙人輪流"],
   ["homerun", "sport", "棒球全壘打王", "看準球路，把球送出牆外"],
   ["blackjack", "casino", "21 點", "虛擬籌碼，附策略提示"],
+  ["mahjong", "casino", "台灣十六張麻將", "一個人對三個電腦，自動算台"],
+  ["poker", "casino", "德州撲克單挑", "四個個性不同的對手"],
+  ["pinball", "casino", "彈珠台大獎", "打進紅洞轉獎，七七七多球"],
   ["breaker", "arcade", "打磚塊進化版", "每關三選一強化，打魔王"],
   ["slice", "arcade", "切水果武士", "一刀連切，小心炸彈"],
   ["shmup", "arcade", "太空彈幕射擊", "單指閃彈幕，打巨大魔王"],
