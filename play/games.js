@@ -251,4 +251,12 @@ export const GAMES = [
   ["sisyphus", "greek", "薛西弗斯", "再推一次，也許會到"],
   ["medusa", "greek", "梅杜莎之眼", "只看盾牌倒影揮劍"],
   ["icarus", "greek", "伊卡洛斯", "別太高，也別太低"],
+  ["duel", "west", "正午決鬥", "手離槍套，等鐘響"],
+  ["heisttrain", "west", "火車大劫案", "從車尾打到車頭"],
+  ["lasso", "west", "套牛高手", "轉圈、放手、拉緊"],
+  ["goldrush", "west", "淘金熱", "搖走沙子，留下金子"],
+  ["qinggong", "wuxia", "輕功水上飄", "腳尖點水不留痕"],
+  ["inn", "wuxia", "客棧大亂鬥", "桌椅板凳都是兵器"],
+  ["acupoint", "wuxia", "點穴功夫", "記住順序，出手要快"],
+  ["hiddenblade", "wuxia", "暗器高手", "一枚銅錢彈過三面牆"],
 ];
