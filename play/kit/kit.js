@@ -140,7 +140,7 @@ export function boot(o) {
   g.hudShow = (k, on) => { hv[k].hidden = !on; };
   g.hudLabel = (k, s) => { hv[k].firstChild.textContent = s; };
   let tt; g.toast = (s, ms = 1100) => { toast.textContent = s; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), ms); };
-  g.dock = (items) => { g._dock?.remove(); if (!items) return null; const d = el("div", "k-dock"); g._dock = d; g.dockBtns = items.map((it) => { const b = el("button", "k-b " + (it.main ? "" : "g"), it.html); b.onclick = () => { if (g.state === "play") it.fn(b); }; d.append(b); return b; }); document.body.append(d); return d; };
+  g.dock = (items) => { g._dock?.remove(); if (!items) return null; const d = el("div", "k-dock" + (o.side ? " side" : "")); g._dock = d; g.dockBtns = items.map((it) => { const b = el("button", "k-b " + (it.main ? "" : "g"), it.html); b.onclick = () => { if (g.state === "play") it.fn(b); }; d.append(b); return b; }); document.body.append(d); return d; };
   snd.onclick = () => { muted = !muted; store.set("muted", muted); audio(); if (master) master.gain.value = muted ? 0 : .5; snd.innerHTML = svg(muted ? "off" : "on"); };
 
   const key = (m) => o.id + ".best" + (m && !o.levels ? "." + m : "");
