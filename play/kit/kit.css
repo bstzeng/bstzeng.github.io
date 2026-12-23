@@ -28,8 +28,8 @@ a{color:inherit;text-decoration:none}
 .k-in .tag{font-size:17px;line-height:1.6;opacity:.86;margin:8px 0 16px}
 .k-how{list-style:none;display:grid;gap:7px;margin:0 0 18px;font-size:15px;line-height:1.5}
 .k-how li{display:grid;grid-template-columns:28px 1fr;align-items:start}
-.k-how b{color:var(--a)}
-.k-best{font-size:15px;margin:0 0 12px;font-weight:700;color:var(--a);min-height:1em}
+.k-how b{color:color-mix(in srgb,var(--a) 62%,var(--ink))}
+.k-best{font-size:15px;margin:0 0 12px;font-weight:700;color:color-mix(in srgb,var(--a) 65%,var(--ink));min-height:1em}
 .k-btns{display:grid;gap:10px}
 .k-btns.two{grid-template-columns:1fr 1fr}
 .k-btns.three{grid-template-columns:repeat(3,1fr)}
@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .k-lv button:disabled{opacity:.35}
 .k-res{text-align:center}
 .k-res h2{font-size:34px;font-weight:900;line-height:1.2;text-wrap:balance}
-.k-res .n{font-size:clamp(56px,18vw,84px);font-weight:900;line-height:1.05;color:var(--a);font-variant-numeric:tabular-nums}
+.k-res .n{font-size:clamp(56px,18vw,84px);font-weight:900;line-height:1.05;color:color-mix(in srgb,var(--a) 75%,var(--ink));font-variant-numeric:tabular-nums}
 .k-res .st{font-size:42px;letter-spacing:6px;line-height:1.2}
 .k-res .st i{font-style:normal;display:inline-block;color:var(--a);animation:kp .4s backwards}
 .k-res .st i.off{color:inherit;opacity:.22}

@@ -211,4 +211,12 @@ export const GAMES = [
   ["hotel", "travel", "旅館櫃台", "十八關房間安排推理"],
   ["guide", "travel", "導遊的一天", "排出最讓人滿意的一日行程"],
   ["camp", "travel", "露營之夜", "搭帳篷、生火、趕浣熊"],
+  ["pocketown", "city", "口袋小鎮", "放建築、算鄰居加分"],
+  ["trafficlight", "city", "紅綠燈指揮", "一個人顧六個路口"],
+  ["metro", "city", "地鐵路線圖", "拉線連站，別讓月台擠爆"],
+  ["blackout", "city", "停電之夜", "三座電廠撐過整晚"],
+  ["stocks", "money", "股市一日", "九十秒看新聞買低賣高"],
+  ["auction", "money", "拍賣會", "舉牌搶拍，湊齊收藏"],
+  ["lemonade", "money", "檸檬水攤", "看天氣調配方、定價錢"],
+  ["tycoon", "money", "交易大富翁", "五分鐘地產棋，一到四人"],
 ];
