@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14121f">
+  <title>掌上遊樂場 // NEON LAB</title>
+  <meta name="description" content="手機、平板直接玩的短篇遊戲合集：競速、益智、運動、博弈、街機、策略、多人同樂。免下載、免登入。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#14121f;--ink:#f6f2ff;--mut:#a9a2c4;--a:#ffcf3f;--card:#211d33}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.5;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+    a{color:inherit;text-decoration:none}
+    header,main{max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+    header{padding-top:calc(16px + env(safe-area-inset-top))}
+    .home{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);font-weight:700}
+    h1{font-size:clamp(38px,10vw,68px);font-weight:900;line-height:1.1;margin:6px 0}
+    header p{color:var(--mut);font-size:17px;max-width:32em}
+    .tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px max(18px,calc((100vw - 1240px)/2 + 18px));margin-top:14px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tabs button{flex:none;font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:14px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+    .tabs button[aria-pressed=true]{background:var(--a);color:#231a05}
+    h2{font-size:22px;font-weight:900;margin:26px 0 12px}
+    .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+    .t{display:block;border-radius:20px;overflow:hidden;background:var(--card);transition:transform .15s}
+    .t:active{transform:scale(.97)}
+    .t img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#2b2542}
+    .t div{padding:10px 13px 14px}
+    .t b{display:block;font-size:18px;font-weight:900;line-height:1.3}
+    .t span{display:block;font-size:14px;color:var(--mut);line-height:1.45;margin-top:2px}
+    .t em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--a);margin-top:4px}
+    :focus-visible{outline:3px solid var(--a);outline-offset:3px}
+    @media(min-width:700px){.g{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}}
+    @media(hover:hover){.t:hover{transform:translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){.t{transition:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="home" href="../">← NEON//LAB</a>
+    <h1>掌上遊樂場</h1>
+    <p id="sub"></p>
+  </header>
+  <nav class="tabs" aria-label="遊戲種類"></nav>
+  <main></main>
+  <script type="module">
+    import { CATS, GAMES } from "./games.js";
+    const $ = (s) => document.querySelector(s), tabs = $(".tabs"), main = $("main");
+    $("#sub").textContent = `${GAMES.length} 款短篇遊戲，手機、平板打開就能玩。成績只記在這台裝置上。`;
+    const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+    const played = (s) => { const st = get(`play.${s}.stars`); if (Array.isArray(st) && st.length) return `已過 ${st.length} 關`; try { return Object.keys(localStorage).some((k) => k.startsWith(`play.${s}.best`)) ? "有紀錄" : ""; } catch { return ""; } };
+    const tile = ([s, , n, d]) => { const p = played(s); return `<a class="t" href="${s}/"><img src="thumbs/${s}.jpg" alt="" width="360" height="360" loading="lazy"><div><b>${n}</b><span>${d}</span>${p ? `<em>${p}</em>` : ""}</div></a>`; };
+    const draw = (cur) => {
+      tabs.innerHTML = [["", "全部", ""], ...CATS].map(([id, n, i]) => `<button aria-pressed="${id === cur}" data-c="${id}">${i} ${n}</button>`).join("");
+      main.innerHTML = CATS.filter((c) => (!cur || c[0] === cur) && GAMES.some((g) => g[1] === c[0])).map(([id, n]) => `<section><h2>${n}</h2><div class="g">${GAMES.filter((g) => g[1] === id).map(tile).join("")}</div></section>`).join("");
+    };
+    tabs.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const x = tabs.scrollLeft; draw(b.dataset.c); tabs.scrollLeft = x; if (scrollY > tabs.offsetTop) scrollTo(0, tabs.offsetTop); };
+    draw(""); addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+  </script>
+</body>
+</html>
