@@ -1,0 +1,20 @@
+// 共用的向量插圖：漸層背景、雲、樹、山、人物
+import { circ, rr, TAU, shade } from "./kit.js";
+export function sky(c, w, h, cols, y0 = -20, y1 = h + 20) { const G = c.createLinearGradient(0, y0, 0, y1); cols.forEach((k, i) => G.addColorStop(i / (cols.length - 1), k)); c.fillStyle = G; c.fillRect(-30, y0, w + 60, y1 - y0); }
+export function cloud(c, x, y, s, col = "rgba(255,255,255,.85)") { c.fillStyle = col; c.beginPath(); for (const [a, b, r] of [[-1, .15, .5], [-.35, -.2, .62], [.4, -.1, .7], [1.05, .18, .45]]) { c.moveTo(x + a * s + r * s, y + b * s); c.arc(x + a * s, y + b * s, r * s, 0, TAU); } c.fill(); c.fillRect(x - s, y + s * .15, s * 2.05, s * .49); }
+export function hills(c, w, h, y, amp, col, off = 0, f = .01, bot = h + 20) { c.beginPath(); c.moveTo(-30, bot); for (let x = -30; x <= w + 40; x += 10) { const X = x + off; c.lineTo(x, y - (Math.sin(X * f) * .55 + Math.sin(X * f * 2.3 + 1.7) * .3 + Math.sin(X * f * .47 + 4) * .4) * amp); } c.lineTo(w + 40, bot); c.closePath(); c.fillStyle = col; c.fill(); }
+export function tree(c, x, y, s, col = "#4a9a4a", trunk = "#8a5a34") { c.fillStyle = trunk; c.fillRect(x - s * .07, y - s * .45, s * .14, s * .45); for (const [a, b, r, k] of [[-.2, -.55, .26, -.12], [.2, -.55, .26, -.12], [0, -.78, .32, 0], [-.08, -.85, .16, .16]]) { circ(c, x + a * s, y + b * s, r * s); c.fillStyle = shade(col, k); c.fill(); } }
+export function pine(c, x, y, s, col = "#3a7a54") { c.fillStyle = "#6a4a30"; c.fillRect(x - s * .05, y - s * .2, s * .1, s * .2); for (let i = 0; i < 3; i++) { const Y = y - s * (.14 + i * .26), W = s * (.36 - i * .08); c.beginPath(); c.moveTo(x - W, Y); c.lineTo(x, Y - s * .42); c.lineTo(x + W, Y); c.closePath(); c.fillStyle = shade(col, i * .1 - .08); c.fill(); } }
+export const shadow = (c, x, y, w, h = w * .3, a = .25) => { c.beginPath(); c.ellipse(x, y, w, h, 0, 0, TAU); c.fillStyle = `rgba(0,0,0,${a})`; c.fill(); };
+/** 腳底在 (x,y)、身高 s 的人。f 面向(1/-1)、walk 步伐相位、la/ra 手臂角度（0 垂下、PI 舉高）、mood -1..1 */
+export function man(c, x, y, s, o = {}) {
+  const { skin = "#ffdcbc", hair = "#4a3024", shirt = "#e8604a", pants = "#3f5a8a", shoe = "#3a3040", f = 1, walk, la = .3, ra = .3, mood = 1, rot = 0, hat, long, sq = 1, back } = o;
+  c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.scale(f * (2 - sq), sq); c.lineCap = "round"; const L = (x0, y0, a, l, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); const X = x0 + Math.sin(a) * l, Y = y0 + Math.cos(a) * l; c.lineTo(X, Y); c.stroke(); return [X, Y]; };
+  const w = walk === undefined ? null : Math.sin(walk) * .6; for (const [e, a] of [[-1, w ?? -.08], [1, w === null ? .08 : -w]]) { const [X, Y] = L(e * s * .07, -s * .28, a, s * .22, s * .1, pants); c.beginPath(); c.ellipse(X + s * .02, Y + s * .035, s * .075, s * .045, 0, 0, TAU); c.fillStyle = shoe; c.fill(); }
+  const arm = (e, a) => { const [X, Y] = L(e * s * .15, -s * .5, e * a, s * .2, s * .085, shade(shirt, -.14)); circ(c, X, Y, s * .05); c.fillStyle = skin; c.fill(); }; arm(-1, la);
+  rr(c, -s * .16, -s * .57, s * .32, s * .34, s * .1); c.fillStyle = shirt; c.fill(); arm(1, ra);
+  if (long) { rr(c, -s * .23, -s * .92, s * .46, s * .5, s * .18); c.fillStyle = hair; c.fill(); }
+  circ(c, 0, -s * .75, s * .21); c.fillStyle = back ? hair : skin; c.fill(); if (!back) { c.beginPath(); c.arc(0, -s * .78, s * .225, Math.PI * .97, TAU + .1); c.quadraticCurveTo(s * .08, -s * .84, -s * .225, -s * .77); c.fillStyle = hair; c.fill(); c.fillStyle = "#33222a"; for (const e of [-.05, .12]) { circ(c, e * s, -s * .72, s * .024); c.fill(); } c.strokeStyle = "#a83a44"; c.lineWidth = s * .02; c.beginPath(); mood > 0 ? c.arc(s * .035, -s * .67, s * .05, .2, Math.PI - .2) : c.arc(s * .035, -s * .61, s * .045, Math.PI + .3, -.3); c.stroke(); }
+  if (hat) { c.fillStyle = hat; c.beginPath(); c.arc(0, -s * .82, s * .23, Math.PI, 0); c.fill(); c.fillRect(-s * .05, -s * .85, s * .37, s * .05); } c.restore();
+}
+export const panel = (c, x, y, w, h, col = "#fffaf0", r = 16) => { rr(c, x, y + 5, w, h, r); c.fillStyle = "rgba(0,0,0,.28)"; c.fill(); rr(c, x, y, w, h, r); c.fillStyle = col; c.fill(); };
