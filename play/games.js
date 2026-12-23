@@ -275,4 +275,12 @@ export const GAMES = [
   ["octopus", "sea", "章魚逃脫", "變色、擠縫，逃回大海"],
   ["coral", "sea", "珊瑚復育", "一小截，長成一片海"],
   ["surf", "sea", "浪尖衝浪", "切浪、騰空、鑽管浪"],
+  ["everest", "polar", "攻頂聖母峰", "登頂只是一半，還要下山"],
+  ["huskies", "polar", "雪橇犬隊", "帶著六隻狗跑贏雪原"],
+  ["icefish", "polar", "冰釣小屋", "看聲納、抖餌、收線"],
+  ["avalanche", "polar", "雪崩搜救", "跟著嗶聲找到埋在雪裡的人"],
+  ["lavaflow", "disaster", "火山疏散", "挖溝築牆，把岩漿引進大海"],
+  ["tornado", "disaster", "龍捲風追逐", "靠近一點，再近一點"],
+  ["quake", "disaster", "地震應變", "趴下，掩護，穩住"],
+  ["reservoir", "disaster", "水庫守門員", "開多少，是一門學問"],
 ];
