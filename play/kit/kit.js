@@ -125,6 +125,7 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 export function boot(o) {
   const root = document.documentElement;
   for (const [k, v] of Object.entries(o.theme || {})) root.style.setProperty("--" + k, v);
+  { const k = (o.theme?.ink || "").match(/^#(..)(..)(..)$/); if (k && k.slice(1).reduce((a, v) => a + parseInt(v, 16), 0) < 360) root.style.setProperty("--hm", "30%"); }
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", o.theme?.bg || "#12131c");
   const cv = document.getElementById("c") || document.body.appendChild(Object.assign(document.createElement("canvas"), { id: "c" }));
   const ctx = o.three ? null : cv.getContext("2d");
