@@ -36,3 +36,7 @@ export class Sparks {
 const rc = new THREE.Raycaster(), v2 = new THREE.Vector2();
 export function ray(cam, x, y) { v2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); rc.setFromCamera(v2, cam); return rc; }
 export function dispose(o) { o.traverse((m) => { m.geometry?.dispose(); }); o.removeFromParent(); }
+/** 疊在 3D 畫面上的 2D 畫布（不吃觸控）。每格呼叫一次，拿到清空過的 ctx */
+export function overlay(g) { const c = document.createElement("canvas"); c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none"; g.cv.after(c); const x = c.getContext("2d"); return () => { const W = Math.round(g.w * g.dpr), H = Math.round(g.h * g.dpr); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x.setTransform(g.dpr, 0, 0, g.dpr, 0, 0); x.clearRect(0, 0, g.w, g.h); return x; }; }
+/** 世界座標 → 螢幕座標 */
+export const toScreen = (cam, g, p) => { const v = p.clone().project(cam); return [(v.x + 1) / 2 * g.w, (1 - v.y) / 2 * g.h, v.z]; };
