@@ -33,17 +33,20 @@ export function audio() {
   return ac;
 }
 addEventListener("pointerdown", audio, { capture: true, passive: true });
-export function tone(f, dur = .12, { type = "sine", vol = .3, to, at = 0, attack = .004 } = {}) {
+/** 接到輸出；pan 為 -1(左)~1(右) */
+const out = (g, pan) => { if (pan === undefined || !ac.createStereoPanner) return g.connect(master); const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(master); };
+export const isMuted = () => muted;
+export function tone(f, dur = .12, { type = "sine", vol = .3, to, at = 0, attack = .004, pan } = {}) {
   if (!ac || muted) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + dur);
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .02);
+  o.connect(g); out(g, pan); o.start(t); o.stop(t + dur + .02);
 }
-export function noise(dur = .15, { vol = .3, f = 1200, to, q = 1, type = "bandpass", at = 0 } = {}) {
+export function noise(dur = .15, { vol = .3, f = 1200, to, q = 1, type = "bandpass", at = 0, pan } = {}) {
   if (!ac || muted) return; const t = ac.currentTime + at, s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain();
   s.buffer = noiseBuf; s.loop = true; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, t); if (to) b.frequency.exponentialRampToValueAtTime(to, t + dur);
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  s.connect(b); b.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + dur + .02);
+  s.connect(b); b.connect(g); out(g, pan); s.start(t, Math.random()); s.stop(t + dur + .02);
 }
 /** 持續音（引擎、風聲）。回傳 set(freq, vol) / stop() */
 export function drone(type = "sawtooth", filter = 700) {
