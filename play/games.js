@@ -323,4 +323,12 @@ export const GAMES = [
   ["pitch", "ear", "絕對音感", "這個音，是哪一個？"],
   ["whatsound", "ear", "這是什麼聲音", "只用耳朵猜。"],
   ["tuner", "ear", "調音師", "轉到剛剛好。"],
+  ["colormix", "color", "混色大師", "一滴一滴，調出那個顏色。"],
+  ["colorsense", "color", "色感測驗", "哪一塊不一樣？"],
+  ["lightman", "color", "燈光師", "紅加綠，等於黃。"],
+  ["neonsign", "color", "霓虹招牌", "點亮這條街。"],
+  ["breathe", "calm", "呼吸燈塔", "吸氣，燈亮；吐氣，燈暗。"],
+  ["rainpane", "calm", "雨窗", "擦開霧氣，看看外面。"],
+  ["cairn", "calm", "疊石頭", "放穩了，再放手。"],
+  ["zodiac", "calm", "星座連線", "把星星連成故事。"],
 ];
