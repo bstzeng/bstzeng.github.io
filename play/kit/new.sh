@@ -1,5 +1,6 @@
 #!/bin/sh
 # 產生一款遊戲的 index.html：new.sh slug 標題 描述 [3d]
+[ -n "$1" ] || { echo "缺少 slug"; exit 1; }
 d="$(dirname "$0")/../$1"; mkdir -p "$d"
 imp=""; [ "$4" = 3d ] && imp='
   <script type="importmap">{ "imports": { "three": "../../lib/three.module.min.js" } }</script>'
