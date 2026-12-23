@@ -107,4 +107,12 @@ export const GAMES = [
   ["circuit", "science", "電路小匠", "拉電線點亮燈泡，別短路"],
   ["slingshot", "science", "重力彈弓", "借行星引力，把探測器甩出去"],
   ["titrate", "science", "化學調色", "酸鹼滴定，一滴就變色"],
+  ["heist", "stealth", "美術館大盜", "避開手電筒和雷射偷走名畫"],
+  ["shade", "stealth", "影子潛行", "太陽在走，只能待在影子裡"],
+  ["spotter", "stealth", "狙擊觀察員", "從人群中照描述找出目標"],
+  ["cipher", "stealth", "密碼破譯", "凱薩轉盤、摩斯電碼、符號文字"],
+  ["illusion", "magic", "視覺錯覺館", "調到你覺得一樣，看看被騙多少"],
+  ["persp", "magic", "透視積木", "轉個角度，斷掉的路就接上了"],
+  ["shadowart", "magic", "影子猜物", "轉動亂積木，投出一隻貓"],
+  ["mindread", "magic", "讀心撲克", "手機猜中你的牌，再教你手法"],
 ];

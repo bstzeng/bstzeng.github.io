@@ -10,10 +10,10 @@ export const shadow = (c, x, y, w, h = w * .3, a = .25) => { c.beginPath(); c.el
 export function man(c, x, y, s, o = {}) {
   const { skin = "#ffdcbc", hair = "#4a3024", shirt = "#e8604a", pants = "#3f5a8a", shoe = "#3a3040", f = 1, walk, la = .3, ra = .3, mood = 1, rot = 0, hat, long, sq = 1, back } = o;
   c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.scale(f * (2 - sq), sq); c.lineCap = "round"; const L = (x0, y0, a, l, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); const X = x0 + Math.sin(a) * l, Y = y0 + Math.cos(a) * l; c.lineTo(X, Y); c.stroke(); return [X, Y]; };
+  if (long) { rr(c, -s * .23, -s * .92, s * .46, s * .5, s * .18); c.fillStyle = hair; c.fill(); }
   const w = walk === undefined ? null : Math.sin(walk) * .6; for (const [e, a] of [[-1, w ?? -.08], [1, w === null ? .08 : -w]]) { const [X, Y] = L(e * s * .07, -s * .28, a, s * .22, s * .1, pants); c.beginPath(); c.ellipse(X + s * .02, Y + s * .035, s * .075, s * .045, 0, 0, TAU); c.fillStyle = shoe; c.fill(); }
   const arm = (e, a) => { const [X, Y] = L(e * s * .15, -s * .5, e * a, s * .2, s * .085, shade(shirt, -.14)); circ(c, X, Y, s * .05); c.fillStyle = skin; c.fill(); }; arm(-1, la);
   rr(c, -s * .16, -s * .57, s * .32, s * .34, s * .1); c.fillStyle = shirt; c.fill(); arm(1, ra);
-  if (long) { rr(c, -s * .23, -s * .92, s * .46, s * .5, s * .18); c.fillStyle = hair; c.fill(); }
   circ(c, 0, -s * .75, s * .21); c.fillStyle = back ? hair : skin; c.fill(); if (!back) { c.beginPath(); c.arc(0, -s * .78, s * .225, Math.PI * .97, TAU + .1); c.quadraticCurveTo(s * .08, -s * .84, -s * .225, -s * .77); c.fillStyle = hair; c.fill(); c.fillStyle = "#33222a"; for (const e of [-.05, .12]) { circ(c, e * s, -s * .72, s * .024); c.fill(); } c.strokeStyle = "#a83a44"; c.lineWidth = s * .02; c.beginPath(); mood > 0 ? c.arc(s * .035, -s * .67, s * .05, .2, Math.PI - .2) : c.arc(s * .035, -s * .61, s * .045, Math.PI + .3, -.3); c.stroke(); }
   if (hat) { c.fillStyle = hat; c.beginPath(); c.arc(0, -s * .82, s * .23, Math.PI, 0); c.fill(); c.fillRect(-s * .05, -s * .85, s * .37, s * .05); } c.restore();
 }
