@@ -99,4 +99,12 @@ export const GAMES = [
   ["catcafe", "animal", "貓咪咖啡廳", "看懂臉色，才摸得到貓"],
   ["penguin", "animal", "企鵝滑冰", "一滑就停不下來，28 關"],
   ["ants", "animal", "螞蟻大軍", "畫出氣味路線，搬走野餐"],
+  ["aquarium", "nature", "一方水族箱", "魚、水草、蝦，讓小生態自己運轉"],
+  ["bonsai", "nature", "盆栽修剪", "樹一直長，剪出理想的樣子"],
+  ["bee", "nature", "蜜蜂採蜜", "體力有限，選哪幾朵花最划算"],
+  ["typhoon", "nature", "颱風路徑", "搬動高低氣壓，繞開城市"],
+  ["sand", "science", "元素沙盒", "十三種材料，十四種反應"],
+  ["circuit", "science", "電路小匠", "拉電線點亮燈泡，別短路"],
+  ["slingshot", "science", "重力彈弓", "借行星引力，把探測器甩出去"],
+  ["titrate", "science", "化學調色", "酸鹼滴定，一滴就變色"],
 ];
