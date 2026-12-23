@@ -259,4 +259,12 @@ export const GAMES = [
   ["inn", "wuxia", "客棧大亂鬥", "桌椅板凳都是兵器"],
   ["acupoint", "wuxia", "點穴功夫", "記住順序，出手要快"],
   ["hiddenblade", "wuxia", "暗器高手", "一枚銅錢彈過三面牆"],
+  ["zmart", "zombie", "殭屍便利店", "歡迎光臨，要加熱嗎？"],
+  ["radio", "zombie", "最後的電台", "在雜訊裡找還活著的人"],
+  ["roofgarden", "zombie", "屋頂菜園", "種菜守住天亮前的家"],
+  ["wasteland", "zombie", "廢土快遞", "貨送到就好，車不用完整"],
+  ["timestop", "hero", "隱形超人", "時間暫停三秒救人"],
+  ["elastic", "hero", "彈力女俠", "拉長，放手，飛出去"],
+  ["magnet", "hero", "磁力少年", "吸一下，推一下"],
+  ["herodraft", "hero", "英雄選秀", "選三個能力救一座城"],
 ];
