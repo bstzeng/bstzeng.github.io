@@ -123,4 +123,12 @@ export const GAMES = [
   ["pyramid", "history", "金字塔工程", "安排人力，期限前完工"],
   ["voyage", "history", "大航海", "看風向調帆，畫出未知海圖"],
   ["years", "history", "年代排排看", "哪件事先發生？排進時間線"],
+  ["kaleido", "create", "萬花筒畫板", "隨手一畫，自動對稱成花紋"],
+  ["pixani", "create", "像素動畫師", "畫幾格小圖，匯出成動圖"],
+  ["origami", "create", "摺紙教室", "跟著箭頭摺出紙鶴和紙飛機"],
+  ["fashion", "create", "服裝設計師", "剪長短、挑花布，上伸展台"],
+  ["tiltmaze", "motion", "平衡迷宮", "傾斜手機，把鋼珠滾到終點"],
+  ["balloon", "motion", "吹氣球", "對麥克風吹氣，差一點就爆"],
+  ["shaker", "motion", "搖搖調酒", "跟著節奏搖手機調飲料"],
+  ["forehead", "motion", "額頭猜詞", "手機貼額頭，朋友比你來猜"],
 ];
