@@ -6,8 +6,14 @@ export const CATS = [
 // [slug, 種類, 名稱, 一句話]
 export const GAMES = [
   ["drift", "race", "霓虹甩尾", "單指甩尾集氣的夜城賽車"],
+  ["laser", "puzzle", "光線折射", "轉鏡子，把雷射導到目標"],
+  ["pipes", "puzzle", "水管急救", "水流出來前接好管線"],
+  ["sort", "puzzle", "倒水分色", "每支試管只留一種顏色"],
+  ["blocks", "puzzle", "積木解鎖", "依箭頭順序拆光立體積木"],
   ["penalty", "sport", "十二碼罰球大戰", "踢香蕉球，再換你守門"],
   ["blackjack", "casino", "21 點", "虛擬籌碼，附策略提示"],
+  ["breaker", "arcade", "打磚塊進化版", "每關三選一強化，打魔王"],
+  ["melon", "physics", "合成大西瓜", "一樣的水果碰一起就變大"],
   ["hockey", "party", "桌上冰球", "兩人面對面，或挑戰電腦"],
   ["market", "sim", "夜市老闆", "煎蚵仔煎、搖珍奶、顧雞排"],
 ];

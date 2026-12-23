@@ -200,7 +200,7 @@ export function boot(o) {
 
   // 畫布大小
   g.maxDpr = o.three ? 2 : 2.5;
-  const fit = () => { const w = innerWidth, h = innerHeight; g.w = w; g.h = h; g.dpr = Math.min(devicePixelRatio || 1, g.maxDpr); g.top = top.offsetHeight + 4; if (ctx) { cv.width = Math.round(w * g.dpr); cv.height = Math.round(h * g.dpr); } o.resize?.(w, h, g); };
+  const fit = (first) => { const w = innerWidth, h = innerHeight; g.w = w; g.h = h; g.dpr = Math.min(devicePixelRatio || 1, g.maxDpr); g.top = top.offsetHeight + 4; if (ctx) { cv.width = Math.round(w * g.dpr); cv.height = Math.round(h * g.dpr); } if (first !== true) o.resize?.(w, h, g); };
   g.fit = fit;
   // 輸入
   const pt = (e) => ({ x: e.clientX, y: e.clientY, id: e.pointerId });
@@ -232,7 +232,7 @@ export function boot(o) {
     g.tick(dt); g.paint();
   };
   window.__g = g;
-  fit(); o.init?.(g); fit(); g.menu(); requestAnimationFrame((n) => { last = n; frame(n); });
+  fit(true); o.init?.(g); fit(); g.menu(); requestAnimationFrame((n) => { last = n; frame(n); });
   document.fonts?.ready.then(() => o.fonts?.());
   return g;
 }
