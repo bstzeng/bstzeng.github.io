@@ -283,4 +283,12 @@ export const GAMES = [
   ["tornado", "disaster", "龍捲風追逐", "靠近一點，再近一點"],
   ["quake", "disaster", "地震應變", "趴下，掩護，穩住"],
   ["reservoir", "disaster", "水庫守門員", "開多少，是一門學問"],
+  ["webspin", "bug", "蜘蛛織網", "織得漂亮，才有晚餐。"],
+  ["beetle", "bug", "甲蟲相撲", "樹幹上，只留一隻。"],
+  ["butterfly", "bug", "蝴蝶一生", "從一顆卵，到一對翅膀。"],
+  ["firefly", "bug", "螢火蟲暗號", "亮、亮、暗、亮。"],
+  ["breakfast", "world", "世界早餐", "今天在哪裡醒來？"],
+  ["timezone", "world", "時區通話", "你那邊幾點？"],
+  ["hello", "world", "世界打招呼", "一句你好，走遍世界。"],
+  ["landmark", "world", "地標建築師", "把地球的風景疊起來。"],
 ];
