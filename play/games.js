@@ -291,4 +291,12 @@ export const GAMES = [
   ["timezone", "world", "時區通話", "你那邊幾點？"],
   ["hello", "world", "世界打招呼", "一句你好，走遍世界。"],
   ["landmark", "world", "地標建築師", "把地球的風景疊起來。"],
+  ["sortbin", "eco", "垃圾分類王", "洗一洗，再放對地方。"],
+  ["beachclean", "eco", "淨灘行動", "趕在浪花帶走之前。"],
+  ["forestguard", "eco", "森林守護", "一片森林，三個巡守員。"],
+  ["windfarm", "eco", "風力發電場", "跟風借一點電。"],
+  ["xiangqi", "chess", "象棋殘局", "三步之內，將死對方。"],
+  ["gocapture", "chess", "圍棋吃子", "堵住最後一口氣。"],
+  ["banqi", "chess", "暗棋對戰", "翻開才知道是誰。"],
+  ["jumprace", "chess", "跳棋賽跑", "搭好橋，一次跳到底。"],
 ];
