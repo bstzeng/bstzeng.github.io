@@ -1,0 +1,39 @@
+// 音樂遊戲共用：公版旋律、自動配器、播放器。時間以遊戲時鐘為準，暫停或掉格都不會跑拍
+import { tone, noise, audio, rng } from "./kit.js";
+const MAJ = [0, 2, 4, 5, 7, 9, 11];
+// 簡譜：數字＝音級，' 高八度，, 低八度，_ 半拍，= 四分之一拍，. 附點，- 多一拍
+export const SONGS = [
+  { id: "ode", name: "歡樂頌", sub: "貝多芬", key: 62, bpm: [118, 126], mel: "3 3 4 5|5 4 3 2|1 1 2 3|3. 2_ 2-|3 3 4 5|5 4 3 2|1 1 2 3|2. 1_ 1-|2 2 3 1|2 3_ 4_ 3 1|2 3_ 4_ 3 2|1 2 5,-|3 3 4 5|5 4 3 2|1 1 2 3|2. 1_ 1-", ch: "1 5 1 5 1 5 1 1 5 1 5 5 1 5 1 1", st: "pop" },
+  { id: "jasmine", name: "茉莉花", sub: "江南民謠", key: 65, bpm: [98, 104], mel: "3 3_ 5_ 6_ 1'_ 1'_ 6_|5 5_ 6_ 5-|3 3_ 5_ 6_ 1'_ 1'_ 6_|5 5_ 6_ 5-|5 5 5 3_ 5_|6 6 5-|3 2_ 3_ 5 3_ 2_|1 1_ 2_ 1-|3_ 2_ 1_ 3_ 2. 3_|5 6_ 1'_ 5-|2 3_ 5_ 2_ 3_ 1_ 6,_|5,- 6, 1|2. 3_ 1_ 2_ 1_ 6,_|5,---", ch: "6 1 6 1 1 4 5 1 5 1 2 5 5 1", st: "soft" },
+  { id: "canon", name: "卡農", sub: "帕海貝爾", key: 62, bpm: [84, 88], mel: "3'- 2'-|1'- 7-|6- 5-|6- 7-|1'_ 5_ 3'_ 1'_ 7_ 5_ 2'_ 7_|6_ 3_ 1'_ 6_ 5_ 3_ 7_ 5_|4_ 1_ 6_ 4_ 3_ 1_ 5_ 3_|4_ 1_ 6_ 4_ 5_ 2_ 7_ 5_|5'_ 3'= 4'= 5'_ 3'= 4'= 5'= 5= 6= 7= 1'= 2'= 3'= 4'=|3'_ 1'= 2'= 3'_ 3= 4= 5= 6= 5= 4= 5= 3= 4= 5=|4_ 6= 5= 4_ 3= 2= 3= 2= 1= 2= 3= 4= 5= 6=|4_ 6= 5= 6_ 7= 1'= 5= 6= 7= 1'= 2'= 3'= 4'= 5'=", ch: "1/5 6/3 4/1 4/5 1/5 6/3 4/1 4/5 1/5 6/3 4/1 4/5", st: "soft" },
+  { id: "peddler", name: "貨郎", sub: "俄羅斯民謠", key: 60, bpm: [134, 142, 150], mel: "3 7,_ 1_ 2 1_ 7,_|6, 6,_ 1_ 3 2_ 1_|7,. 1_ 2 3|1 6, 6,-|2. 4_ 6 5_ 4_|3. 1_ 3 2_ 1_|7, 7,_ 1_ 2 3|1 6, 6,-|3- 1-|2- 7,-|1- 6,-|#5,- 7,-|3- 1-|2- 7,-|1 3 6-|#5---", ch: "3M 6 3M 6 2 1 3M 6 6 3M 6 3M 6 3M 6 3M", st: "drive" },
+  { id: "cancan", name: "康康舞", sub: "奧芬巴哈", key: 60, bpm: [146, 154, 162, 168], mel: "1- 2_ 4_ 3_ 2_|5 5 5_ 6_ 3_ 4_|2 2 2_ 4_ 3_ 2_|1_ 1'_ 7_ 6_ 5_ 4_ 3_ 2_|1- 2_ 4_ 3_ 2_|5 5 5_ 6_ 3_ 4_|2 2 2_ 4_ 3_ 2_|1_ 5_ 2_ 3_ 1-", ch: "1 1 5 1 1 1 5 1", st: "drive" },
+  { id: "hall", name: "山魔王的宮殿", sub: "葛利格", key: 60, bpm: [104, 122, 142, 166], mel: "6,_ 7,_ 1_ 2_ 3_ 1_ 3|#2_ 7,_ #2 2_ b7,_ 2|6,_ 7,_ 1_ 2_ 3_ 1_ 3_ 6_|5_ 3_ 1_ 3_ 5-|3_ #4_ #5_ 6_ 7_ #5_ 7|1'_ #5_ 1' 7_ #5_ 7|3_ #4_ #5_ 6_ 7_ #5_ 7|1'_ #5_ 1' 7-", ch: "6 3M 6 1 3M 3M 3M 3M", st: "dark" },
+];
+const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+export { hz };
+export function build(s) {
+  const mel = []; let b = 0; for (const q of s.mel.split(/[|\s]+/)) { const m = q.match(/^([#b]?)([0-7])([',]*)([_=.\-]*)$/); let d = 1; for (const c of m[4]) d = c === "_" ? d / 2 : c === "=" ? d / 4 : c === "." ? d * 1.5 : d + 1; if (m[2] !== "0") { let n = MAJ[m[2] - 1] + s.key; if (m[1] === "#") n++; if (m[1] === "b") n--; for (const c of m[3]) n += c === "'" ? 12 : -12; mel.push({ b, d, n }); } b += d; } const B = b, CH = s.ch.split(" "), ev = [], notes = []; let T = 0; const add = (t, i, n, d, v = 1) => ev.push({ t, i, n, d, v });
+  s.bpm.forEach((bpm, r) => { const q = 60 / bpm, last = r === s.bpm.length - 1; for (const m of mel) { notes.push({ t: T + m.b * q, d: m.d * q, n: m.n, b: m.b, db: m.d, r, q }); add(T + m.b * q, "lead", m.n, m.d * q * .95); if (r && s.st !== "soft") add(T + m.b * q, "lead2", m.n + 12, m.d * q * .6); }
+    for (let x = 0; x < B; x++) { const bar = Math.floor(x / 4), p = x % 4, c = CH[bar % CH.length].split("/"), cc = c[c.length > 1 && p >= 2 ? 1 : 0], dg = +cc[0] - 1, M = cc[1] === "M", t = T + x * q; const nt = (k) => { const e = dg + k; return s.key - 12 + MAJ[e % 7] + 12 * Math.floor(e / 7) + (M && k === 2 ? 1 : 0); }; const root = nt(0) - 12 - (dg > 3 ? 12 : 0);
+      if (s.st === "soft") { add(t, "bass", root + (p === 2 && c.length < 2 ? 7 : 0), q * .9); for (let k = 0; k < 2; k++) add(t + k * q / 2, "pluck", nt([0, 2, 4, 2, 7, 4, 2, 4][(p * 2 + k) % 8]) + 12, q); if (r) { add(t, p % 2 ? "rim" : "kick", 0, 0, .6); add(t + q / 2, "hat", 0, 0, .5); } } else { for (let k = 0; k < 2; k++) add(t + k * q / 2, "bass", root + (k && s.st === "drive" ? 12 : 0), q * .42); if (s.st === "dark" ? r > 0 : p % 2 || s.st === "pop") [0, 2, 4].forEach((k) => add(t + (s.st === "drive" ? q / 2 : 0), "stab", nt(k) + 12, q * .4)); const L = s.st === "dark" ? r : r + 1; if (L > 0) { add(t, p % 2 ? "snare" : "kick", 0, 0); add(t + q / 2, "hat", 0, 0, .8); if (L > 1) { add(t, "hat", 0, 0, .5); if (p === 3) add(t + q / 2, "kick", 0, 0, .7); } } if (x % 16 === 0 && (r || x)) add(t, "crash", 0, 0); } }
+    T += B * q; if (last) { [0, 4, 7, 12].forEach((k) => add(T, "lead", s.key + k - (s.st === "dark" || s.id === "peddler" ? 3 - (k === 4 ? -1 + 0 : 0) - (k === 4 ? 1 : 0) : 0), 1.6)); add(T, "bass", s.key - 24 + (s.st === "dark" || s.id === "peddler" ? 9 : 0), 1.6); add(T, "crash", 0, 0); add(T, "kick", 0, 0); } });
+  ev.sort((a, b) => a.t - b.t); return { ev, notes, len: T, beats: B, s };
+}
+/** 播放一個樂器音，at 是幾秒後 */
+export function hit(i, n = 60, d = .2, at = 0, v = 1) {
+  const f = hz(n);
+  if (i === "lead") { tone(f, Math.max(.16, d), { type: "triangle", vol: .26 * v, at }); tone(f, Math.max(.12, d * .8), { type: "square", vol: .045 * v, at }); } else if (i === "lead2") tone(f, d, { type: "sine", vol: .09 * v, at }); else if (i === "bass") tone(f, d + .05, { type: "triangle", vol: .34 * v, at }); else if (i === "pluck") tone(f, .45, { type: "sine", vol: .11 * v, at }); else if (i === "stab") tone(f, d, { type: "sawtooth", vol: .035 * v, at }); else if (i === "pad") tone(f, d, { type: "triangle", vol: .1 * v, at, attack: .05 }); else if (i === "kick") { tone(150, .17, { vol: .55 * v, to: 42, at }); noise(.02, { vol: .15 * v, f: 2000, at }); } else if (i === "snare") { noise(.13, { vol: .3 * v, f: 2200, q: .7, at }); tone(210, .08, { type: "triangle", vol: .2 * v, to: 140, at }); } else if (i === "clap") for (let k = 0; k < 3; k++) noise(.07, { vol: .24 * v, f: 1500, q: 1.6, at: at + k * .012 }); else if (i === "hat") noise(.035, { vol: .11 * v, f: 8000, q: .8, type: "highpass", at }); else if (i === "open") noise(.24, { vol: .11 * v, f: 7000, q: .8, type: "highpass", at }); else if (i === "rim") { tone(1700, .03, { type: "square", vol: .06 * v, at }); noise(.02, { vol: .12 * v, f: 2600, at }); } else if (i === "crash") noise(.8, { vol: .12 * v, f: 5200, q: .5, type: "highpass", at }); else if (i === "tomL") tone(130, .22, { vol: .4 * v, to: 70, at }); else if (i === "tomH") tone(230, .18, { vol: .34 * v, to: 130, at }); else if (i === "bell") { tone(800, .18, { type: "square", vol: .07 * v, at }); tone(540, .18, { type: "square", vol: .07 * v, at }); }
+}
+export class Player {
+  constructor(song, lead = 2.2) { this.s = song; this.t = -lead; this.i = 0; this.cnt = 0; }
+  /** 耳朵實際聽到的時間（扣掉藍牙喇叭等輸出延遲） */
+  get heard() { const a = audio(); return this.t - Math.min(.25, a?.outputLatency || 0); }
+  update(dt) { this.t += dt; const E = this.s.ev; while (this.i < E.length && E[this.i].t < this.t + .1) { const e = E[this.i++]; hit(e.i, e.n, e.d, Math.max(0, e.t - this.t), e.v); } }
+  get beat() { const N = this.s.notes; let q = 60 / this.s.s.bpm[0], b0 = 0, t0 = 0; for (const b of this.s.s.bpm) { q = 60 / b; const L = this.s.beats * q; if (this.t < t0 + L) break; t0 += L; b0 += this.s.beats; } return b0 + (this.t - t0) / q; }
+}
+/** 選難度，再開始 */
+export const DIFF = [{ icon: "🌱", name: "簡單", sub: "只打正拍", k: 1 }, { icon: "🔥", name: "普通", sub: "跟著旋律", k: 1.5 }, { icon: "👹", name: "魔王", sub: "加上花式節奏", k: 2 }];
+export function chart(song, lv, seed = 7) {
+  const R = rng(seed + lv), out = []; let last = -9; const gap = [.4, .2, .12][lv]; for (const n of song.notes) { if (lv === 0 && n.b % 1 > .01) continue; if (n.t - last < gap - .001) continue; out.push({ ...n }); last = n.t; } if (lv === 2) { const add = []; for (let i = 0; i + 1 < out.length; i++) { const a = out[i], g = out[i + 1].t - a.t, k = Math.round(g / (a.q / 2)); if (k >= 2 && k <= 4) for (let j = 1; j < k; j++) if (R() < .55) add.push({ ...a, t: a.t + j * a.q / 2, d: a.q / 2, db: .5, b: a.b + j / 2, x: 1 }); if (k >= 2) { a.d = Math.min(a.d, a.q); a.db = Math.min(a.db, 1); } } out.push(...add); out.sort((a, b) => a.t - b.t); } return out;
+}
