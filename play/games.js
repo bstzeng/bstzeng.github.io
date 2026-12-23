@@ -331,4 +331,12 @@ export const GAMES = [
   ["rainpane", "calm", "雨窗", "擦開霧氣，看看外面。"],
   ["cairn", "calm", "疊石頭", "放穩了，再放手。"],
   ["zodiac", "calm", "星座連線", "把星星連成故事。"],
+  ["slacker", "silly", "上班偷懶王", "老闆來了，快裝忙！"],
+  ["awkward", "silly", "尷尬電梯", "撐過這十八層樓。"],
+  ["mosquito", "silly", "蚊子大戰", "半夜，耳邊，嗡——"],
+  ["flyfood", "silly", "早餐飛走了", "我的蛋餅長翅膀了！"],
+  ["animalstack", "kids", "動物疊疊樂", "大象站在小雞頭上？"],
+  ["shapematch", "kids", "影子配對", "這是誰的影子？"],
+  ["bubblecount", "kids", "泡泡數數", "一、二、三，啵！"],
+  ["tidyup", "kids", "小小打掃員", "玩具回家囉。"],
 ];
