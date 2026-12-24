@@ -973,4 +973,12 @@ export const GAMES = [
   ["seaweedfist", "handc", "海帶拳", "海帶呀海帶，別跟他一樣"],
   ["numberfist", "handc", "數字拳", "十五！二十！喊對就贏"],
   ["rpschamp", "handc", "剪刀石頭布冠軍賽", "十六人淘汰賽，看穿習慣"],
+  ["motocross", "racec2", "摩托越野", "跳台、泥坑、引擎過熱，六車搶第一"],
+  ["unicycle", "racec2", "單輪平衡", "小丑騎單輪過鋼索，左右點著保持平衡"],
+  ["antigrav", "racec2", "反重力賽艇", "3D 懸空賽道，加速吃的是你的血"],
+  ["kartitem", "racec2", "卡丁車道具賽", "3D 八車三圈，甩尾衝刺、丟香蕉"],
+  ["biplane", "flyc", "雙翼纏鬥", "用高度換速度，咬住敵機尾巴"],
+  ["carrierland", "flyc", "航母降落", "看光球對準下滑道，勾第三條索"],
+  ["bombrun", "flyc", "轟炸任務", "飛機越飛越低，炸平要塞才能降落"],
+  ["tunnelfly", "flyc", "飛越隧道", "第一人稱穿過旋轉閘門"],
 ];
