@@ -741,4 +741,12 @@ export const GAMES = [
   ["starfight", "pencil3", "星星之戰", "每排每區一顆星，不能相碰"],
   ["akari", "pencil3", "照亮美術館", "放燈照亮每一格，不能互照"],
   ["shikaku", "pencil3", "矩形切分", "一塊包一個數字，面積剛剛好"],
+  ["bigtic", "boardc", "井字棋進化", "九個小井字組成大井字"],
+  ["dropfour", "boardc", "四子棋", "棋子往下掉，先連四個贏"],
+  ["draughts", "boardc", "西洋跳棋", "斜跳吃子，連跳成王"],
+  ["dotbox", "boardc", "點格圍地", "畫線圍格子，圍到再畫一次"],
+  ["mancala", "boardw", "非洲播棋", "一洞一顆撒豆子，進倉再走一次"],
+  ["millnine", "boardw", "九子棋", "三顆連線就拿掉對手一顆"],
+  ["tavla", "boardw", "雙陸棋", "擲骰子跑回家，踩落單的棋"],
+  ["nimstone", "boardw", "拈石子", "拿到最後一顆的人輸"],
 ];
