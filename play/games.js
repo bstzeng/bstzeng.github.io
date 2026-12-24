@@ -435,4 +435,12 @@ export const GAMES = [
   ["chibi", "sanguo", "火燒連環船", "東風起了，點火！"],
   ["emptycity", "sanguo", "空城計", "城門大開，我在彈琴。"],
   ["generals", "sanguo", "單挑", "來將通名！"],
+  ["imperial", "qing", "御膳房", "皇上不吃這個！"],
+  ["memorial", "qing", "奏摺批閱", "朕知道了。"],
+  ["palace", "qing", "後宮走位", "別撞見皇后娘娘。"],
+  ["gonglamp", "qing", "宮燈謎陣", "點亮一盞，熄掉三盞。"],
+  ["moai", "ruins", "巨石像搬運", "左搖、右搖，它會自己走。"],
+  ["mayaball", "ruins", "瑪雅球賽", "只能用屁股頂球。"],
+  ["angkor", "ruins", "吳哥藤蔓", "樹根要斷，石佛要留。"],
+  ["solstice", "ruins", "巨石陣日出", "四千年前就算好的光。"],
 ];
