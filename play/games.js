@@ -853,4 +853,12 @@ export const GAMES = [
   ["streetsoccer", "ballc", "街頭足球", "水泥地、鐵網、三對三"],
   ["hoop1v1", "ballc", "籃球單挑", "一顆球，兩個人，九十秒"],
   ["freekickpro", "ballc", "自由球大師", "劃出弧線，繞過人牆"],
+  ["batduel", "batc", "投打對決", "先打擊，再上投手丘"],
+  ["strikeout", "batc", "王牌投手", "九宮格，一格一格砸穿"],
+  ["wicketgate", "batc", "板球守門柱", "守住三根柱子，把球掃向全場"],
+  ["outfielder", "batc", "守備接殺", "聽到球聲就起跑，接殺再長傳"],
+  ["nineball", "cuec", "九號球", "先碰最小號，最後把九號送進袋"],
+  ["sixred", "cuec", "司諾克", "紅球、彩球輪著打，一桿連下去"],
+  ["threecush", "cuec", "三顆星", "先碰三次邊，再碰到第二顆球"],
+  ["flickchess", "cuec", "彈指棋", "手指一彈，把棋子彈下桌"],
 ];
