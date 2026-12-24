@@ -387,4 +387,12 @@ export const GAMES = [
   ["judge", "court", "小法官", "先聽完兩邊，再敲槌。"],
   ["jury", "court", "陪審團", "十一個人，一個一個說服。"],
   ["shred", "court", "證物拼接", "碎紙機也藏不住。"],
+  ["ninepins", "nmarket", "彈珠檯老店", "九個洞，連成一線。"],
+  ["watergun", "nmarket", "射水球攤", "六十秒，射破整面牆。"],
+  ["stinky", "nmarket", "臭豆腐起鍋", "外酥內嫩，差一秒都不行。"],
+  ["ringboss", "nmarket", "套圈圈老闆", "讓人套不到，又想套。"],
+  ["shakeshop", "boba", "搖搖飲料店", "半糖少冰，加珍珠！"],
+  ["pearlpot", "boba", "煮珍珠", "Q 彈的祕密，在火候。"],
+  ["sealcup", "boba", "封膜機", "咔嚓！剛剛好。"],
+  ["slurp", "boba", "吸珍珠大賽", "別吸到冰塊！"],
 ];
