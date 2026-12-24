@@ -845,4 +845,12 @@ export const GAMES = [
   ["topracer", "racec", "俯視小車賽", "四車貼身肉搏五圈"],
   ["wrongway", "racec", "逆向躲車", "開錯方向了，閃"],
   ["dragstrip", "racec", "直線加速", "綠燈放開，看準換檔"],
+  ["minigolf", "golfc", "迷你高爾夫", "九個洞，風車和水池都在等你"],
+  ["greenputt", "golfc", "果嶺推桿", "看懂草皮的起伏，球會自己轉進去"],
+  ["golfdrive", "golfc", "全揮開球", "三下節奏，把球送到天邊"],
+  ["croquet", "golfc", "槌球過門", "依序穿過六座門，先敲柱就贏"],
+  ["tennisduel", "ballc", "網球對抗", "跑到位，揮出去，把他調來調去"],
+  ["streetsoccer", "ballc", "街頭足球", "水泥地、鐵網、三對三"],
+  ["hoop1v1", "ballc", "籃球單挑", "一顆球，兩個人，九十秒"],
+  ["freekickpro", "ballc", "自由球大師", "劃出弧線，繞過人牆"],
 ];
