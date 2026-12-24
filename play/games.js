@@ -555,4 +555,12 @@ export const GAMES = [
   ["beam", "gym", "平衡木", "十公分寬的舞台。"],
   ["trampoline", "gym", "彈翻床", "越跳越高，越翻越多。"],
   ["ribbon", "gym", "彩帶體操", "手腕轉一圈，彩帶會畫畫。"],
+  ["weightlift", "power", "舉重", "一口氣，撐到燈全亮。"],
+  ["tugwar", "power", "拔河", "一、二，拉！"],
+  ["armwrestle", "power", "腕力王", "撐住，等他鬆懈。"],
+  ["tireflip", "power", "滾輪胎", "蹲下，抬起，推倒。"],
+  ["pingpong", "racket", "桌球快攻", "眼睛跟不上，手先到。"],
+  ["badminton", "racket", "羽球殺球", "跳起來，往下打！"],
+  ["squash", "racket", "壁球角度", "打牆，讓他跑斷腿。"],
+  ["pickleball", "racket", "匹克球", "廚房裡，不能直接打。"],
 ];
