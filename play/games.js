@@ -925,4 +925,12 @@ export const GAMES = [
   ["ducklingmaze", "kidpen", "走迷宮", "接完小鴨，回家找媽媽"],
   ["halfmatch", "kidpen", "影子對對看", "找出能對稱拼回去的那片"],
   ["crayoncolor", "kidpen", "蠟筆著色", "隨意塗，或記住再塗"],
+  ["quizladder", "quizc", "常識快答", "十五題，一階一階爬到頂"],
+  ["flagpaint", "quizc", "國旗拼拼看", "選顏色，親手拼一面旗"],
+  ["capitalpair", "quizc", "首都配對", "國家和首都連起來"],
+  ["truefloor", "quizc", "是非過關", "站錯邊，地板就打開"],
+  ["mathmarch", "arith", "心算急行軍", "走對門，隊伍越走越長"],
+  ["timestable", "arith", "九九乘法", "圈一塊地，長乘寬"],
+  ["fracpizza", "arith", "分數披薩", "切幾塊、給幾片"],
+  ["clockread", "arith", "時鐘認讀", "撥針或看針，幾點幾分"],
 ];
