@@ -757,4 +757,12 @@ export const GAMES = [
   ["knighttour", "chessq", "騎士巡遊", "走日字，踩遍每一格"],
   ["matein1", "chessq", "一步將死", "六十題，一步就要將死"],
   ["lastpiece", "chessq", "吃到剩一子", "每步都要吃，剩最後一顆"],
+  ["spidersol", "soli", "蜘蛛接龍", "同花色 K 到 A，收滿八串"],
+  ["freecellx", "soli", "新接龍", "四個暫放格，全部攤開來解"],
+  ["pyramid13", "soli", "金字塔牌", "兩張湊 13，拆掉金字塔"],
+  ["threepeak", "soli", "三峰牌", "差一點就能收，連擊翻三座山"],
+  ["golfsol", "soli2", "高爾夫接龍", "每排收光，剩幾張算幾桿"],
+  ["clocksol", "soli2", "時鐘牌", "翻到幾點就去幾點"],
+  ["fortythief", "soli2", "四十大盜", "兩副牌的高難度接龍"],
+  ["hilow", "soli2", "猜大小爬梯", "猜下一張大小，見好就收"],
 ];
