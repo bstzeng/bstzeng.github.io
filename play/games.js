@@ -877,4 +877,12 @@ export const GAMES = [
   ["hillcannon", "artil", "坦克砲戰", "翻山越嶺，一砲定江山"],
   ["depthcharge", "artil", "深水炸彈", "水面上丟，水底下炸"],
   ["flakgun", "artil", "高射砲", "守住砲塔，別讓他們疊羅漢"],
+  ["passdefense", "defend", "峽谷塔防", "敵人只走山路，把山路變地獄"],
+  ["gardenline", "defend", "花園防線", "五條菜畦，一隻蟲都別放進屋"],
+  ["wallarcher", "defend", "城牆弓手", "拉弓放箭，守住最後一道牆"],
+  ["lanepush", "defend", "兵線推推", "出兵、升級、把對面推平"],
+  ["hextactics", "tacts", "六角戰棋", "走位、相剋、地形，十二關"],
+  ["armychess", "tacts", "軍棋對決", "看不見的大軍，先摸到軍旗"],
+  ["pageempire", "tacts", "一頁帝國", "三十回合，小城變帝國"],
+  ["dicewar", "tacts", "搶點佔地", "骰子多就是大聲，染滿地圖"],
 ];
