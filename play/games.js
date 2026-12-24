@@ -733,4 +733,12 @@ export const GAMES = [
   ["sliter", "pencil", "數迴圈", "數字說旁邊幾條線，畫出一個圈"],
   ["nurikabe", "pencil", "數牆", "小島各有大小，海水連成一片"],
   ["takuzu", "pencil", "黑白二元", "太陽月亮不連三，每排一半一半"],
+  ["tents", "pencil2", "帳篷與樹", "每棵樹配一頂帳篷，彼此不相鄰"],
+  ["fleetlogic", "pencil2", "戰艦拼圖", "看行列數字，找出藏起來的艦隊"],
+  ["kakuro", "pencil2", "數和填格", "填一到九，加起來剛剛好"],
+  ["futoshiki", "pencil2", "不等式數獨", "數獨加上大於小於"],
+  ["flowlink", "pencil3", "連線不交叉", "同色相連，還要把整盤填滿"],
+  ["starfight", "pencil3", "星星之戰", "每排每區一顆星，不能相碰"],
+  ["akari", "pencil3", "照亮美術館", "放燈照亮每一格，不能互照"],
+  ["shikaku", "pencil3", "矩形切分", "一塊包一個數字，面積剛剛好"],
 ];
