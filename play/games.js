@@ -547,4 +547,12 @@ export const GAMES = [
   ["trapeze", "circus", "空中飛人", "放手的時機，只有一瞬間。"],
   ["tightrope", "circus", "走鋼索", "別往下看。"],
   ["clowncar", "circus", "小丑車塞人", "擠一擠，還有位子！"],
+  ["curling", "winter", "冰壺", "推出去，然後拚命掃。"],
+  ["figskate", "winter", "花式滑冰", "起跳很美，落冰才算。"],
+  ["bobsled", "winter", "雪橇過彎", "走線對了，時間就是你的。"],
+  ["skijump", "winter", "跳台滑雪", "飛得遠，還要站得穩。"],
+  ["highbar", "gym", "單槓大回環", "轉起來，就不要停。"],
+  ["beam", "gym", "平衡木", "十公分寬的舞台。"],
+  ["trampoline", "gym", "彈翻床", "越跳越高，越翻越多。"],
+  ["ribbon", "gym", "彩帶體操", "手腕轉一圈，彩帶會畫畫。"],
 ];
