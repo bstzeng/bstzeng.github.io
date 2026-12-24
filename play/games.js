@@ -941,4 +941,12 @@ export const GAMES = [
   ["drumkit", "bandc", "鼓組節拍", "六段節奏，從入門到獨奏"],
   ["xylotap", "bandc", "木琴敲敲", "小球落下那刻，敲那一片"],
   ["handbells", "bandc", "手鐘合奏", "管好自己的鐘，合成一首歌"],
+  ["pathrecall", "memc", "路徑記憶", "石板亮過一次，全靠你記"],
+  ["digitback", "memc", "數字倒背", "保險箱密碼，倒著按回來"],
+  ["nback", "memc", "上一個一樣嗎", "這盤壽司跟上一盤一樣嗎"],
+  ["missingone", "memc", "少了哪一個", "窗簾一拉，少了一個"],
+  ["schulte", "reflex", "舒爾特方格", "從 1 找到 25，越快越好"],
+  ["aimtrain", "reflex", "準星訓練", "點得準，點得快"],
+  ["bulletdodge", "reflex", "閃避子彈", "小小一個點，躲大片彈幕"],
+  ["lasergrid", "reflex", "雷射陣", "地板先紅，雷射就到"],
 ];
