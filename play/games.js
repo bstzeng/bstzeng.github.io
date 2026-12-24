@@ -981,4 +981,12 @@ export const GAMES = [
   ["carrierland", "flyc", "航母降落", "看光球對準下滑道，勾第三條索"],
   ["bombrun", "flyc", "轟炸任務", "飛機越飛越低，炸平要塞才能降落"],
   ["tunnelfly", "flyc", "飛越隧道", "第一人稱穿過旋轉閘門"],
+  ["subrescue", "naval2", "潛艇救援", "救潛水員、發魚雷，氧氣用完前浮上來"],
+  ["torpedo", "naval2", "魚雷攻擊", "轉動潛望鏡，抓提前量擊沉艦隊"],
+  ["mineboat", "naval2", "掃雷艇", "看數字避開水雷，一格一格開進港口"],
+  ["bigfish", "naval2", "魚吃魚", "吃小的長大，最後連大白鯊都吃"],
+  ["gravcave", "spacec", "重力著陸", "抵抗重力，把貨艙從洞裡拖上來"],
+  ["startrade", "spacec", "星際貿易", "低買高賣三十天，躲海盜還清債"],
+  ["scrapchain", "spacec", "太空拾荒", "廢料拖成長鏈，一次交越多越賺"],
+  ["planetdef", "spacec", "行星防衛", "轉動砲台守星球，每波三選一升級"],
 ];
