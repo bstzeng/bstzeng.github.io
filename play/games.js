@@ -997,4 +997,12 @@ export const GAMES = [
   ["fingerprint", "detect", "指紋比對", "殘缺歪斜的指紋，找出同一枚"],
   ["footprints", "detect", "密室腳印", "黑房間打手電筒，跟著鞋印找門"],
   ["whoate", "detect", "偷吃的是誰", "讀線索刪掉不可能的，越早指認越高分"],
+  ["pipelay", "tilec", "接水管計時", "水管依序來，趕在水流到前接好"],
+  ["raillay", "tilec", "鋪鐵路", "火車不停，手指在前面鋪軌接客"],
+  ["ringroad", "tilec", "旋轉拼路", "轉動圓環，讓路通到中心城堡"],
+  ["netpower", "tilec", "電線接通", "每格轉對方向，全城燈泡都亮"],
+  ["ropecut", "gravity", "割繩子", "剪繩的時機對了，糖果飛進嘴裡"],
+  ["pinpull", "gravity", "拔插銷滾球", "先染色再進桶，炸彈要避開"],
+  ["drawsave", "gravity", "畫線救小雞", "一筆畫出牆，擋住蜜蜂八秒"],
+  ["boxcross", "gravity", "疊箱過河", "把箱子丟進河裡，墊出一條路"],
 ];
