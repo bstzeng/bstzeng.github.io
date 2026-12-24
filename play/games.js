@@ -957,4 +957,12 @@ export const GAMES = [
   ["needlethread", "bomber", "穿針引線", "按住往上，放開往下"],
   ["wireloop", "bomber", "鐵絲過關", "圓環套著鐵絲，跟著它彎"],
   ["metaldetect", "bomber", "金屬探測", "嗶嗶嗶越急，寶物就越近"],
+  ["pachinko", "pinc", "柏青哥", "轉旋鈕，看珠子自己找路"],
+  ["plinkodrop", "pinc", "落珠抽獎", "放手之後，就看它怎麼彈"],
+  ["spacepinball", "pinc", "太空彈珠檯", "兩片擋板，一路升到司令"],
+  ["coinpush", "pinc", "推硬幣", "再一枚就全掉下來了"],
+  ["goldfish", "carnc", "撈金魚", "紙網一下水，就開始變軟"],
+  ["canknock", "carnc", "丟球砸罐", "一顆球，六個罐子，砰！"],
+  ["bottlering", "carnc", "丟圈套瓶", "圈圈轉呀轉，看它停在哪"],
+  ["balloondart", "carnc", "氣球射飛鏢", "啪！啪！啪！整排射破"],
 ];
