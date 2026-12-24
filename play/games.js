@@ -507,4 +507,12 @@ export const GAMES = [
   ["wildebeest", "savanna", "牛羚渡河", "鱷魚在等，牠們也得過。"],
   ["giraffe", "savanna", "長頸鹿搶葉子", "脖子長，就是要用。"],
   ["meerkat", "savanna", "狐獴站崗", "站起來，看清楚是誰。"],
+  ["lilypad", "pond", "青蛙跳荷葉", "咕，下一片往哪跳？"],
+  ["tadpole", "pond", "蝌蚪變態記", "先長腳，再丟掉尾巴。"],
+  ["strider", "pond", "水黽滑行", "踩在水上，靠的是輕。"],
+  ["beaver", "pond", "水獺築壩", "漏水了，快塞木頭。"],
+  ["rosegraft", "garden", "嫁接玫瑰", "紅加白，等於粉紅。"],
+  ["hedge", "garden", "迷宮樹籬修剪", "修出一條路，再畫個圖。"],
+  ["succulent", "garden", "多肉拼盤", "擠一擠，剛剛好。"],
+  ["hummer", "garden", "蜂鳥授粉", "停在半空，喝一口花蜜。"],
 ];
