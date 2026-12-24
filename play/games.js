@@ -595,4 +595,12 @@ export const GAMES = [
   ["redhood", "tale", "小紅帽反跟蹤", "大野狼，我看到你了。"],
   ["cindy", "tale", "灰姑娘倒數", "十二點前，全部做完。"],
   ["rapunzel", "tale", "長髮公主放髮", "先看清楚，是不是巫婆。"],
+  ["dragonegg", "drake", "龍蛋孵化", "三顆蛋，三種脾氣。"],
+  ["firebreath", "drake", "教龍噴火", "那是羊，不是火把。"],
+  ["dragonpost", "drake", "龍背快遞", "三天到貨？三十秒。"],
+  ["hoard", "drake", "寶藏分龍", "分不均，會燒房子。"],
+  ["tigeraunt", "twtale", "虎姑婆敲門", "外婆，你的手怎麼毛毛的？"],
+  ["mosina", "twtale", "魔神仔山路", "這個彎，剛剛走過了。"],
+  ["lintou", "twtale", "林投姐", "收錢的時候，照一下燈。"],
+  ["chairgu", "twtale", "椅仔姑問答", "是，就敲一下。"],
 ];
