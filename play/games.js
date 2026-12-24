@@ -837,4 +837,12 @@ export const GAMES = [
   ["downstairs", "plat", "小朋友下樓梯", "一直往下跳別被夾"],
   ["icetower", "plat", "冰塔狂跳", "跑越快跳越高"],
   ["twinswitch", "plat", "雙子機關", "一個怕水一個怕火"],
+  ["molewhack", "gunc", "打地鼠", "眼到手到，敲敲敲"],
+  ["duckhunt", "gunc", "打野鴨", "三發子彈別讓牠飛走"],
+  ["skeetclay", "gunc", "飛靶射擊", "提前一點點開槍"],
+  ["westrange", "gunc", "西部靶場", "看清楚再拔槍"],
+  ["coastrun", "racec", "海岸公路", "趕在時間前到下一站"],
+  ["topracer", "racec", "俯視小車賽", "四車貼身肉搏五圈"],
+  ["wrongway", "racec", "逆向躲車", "開錯方向了，閃"],
+  ["dragstrip", "racec", "直線加速", "綠燈放開，看準換檔"],
 ];
