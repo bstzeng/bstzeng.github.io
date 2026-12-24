@@ -885,4 +885,12 @@ export const GAMES = [
   ["armychess", "tacts", "軍棋對決", "看不見的大軍，先摸到軍旗"],
   ["pageempire", "tacts", "一頁帝國", "三十回合，小城變帝國"],
   ["dicewar", "tacts", "搶點佔地", "骰子多就是大聲，染滿地圖"],
+  ["asciirogue", "rpgc", "字元地城", "一個 @，八層樓，沒有重來"],
+  ["cardspire", "rpgc", "卡牌爬塔", "每打一場，牌組多一張可能"],
+  ["turnhero", "rpgc", "回合勇者", "三個夥伴，打到魔王城"],
+  ["beastduel", "rpgc", "訓獸師對戰", "三隻夥伴，五種屬性"],
+  ["cookietap", "idlec", "狂點餅乾", "三分鐘，你能烤出幾塊"],
+  ["minetycoon", "idlec", "礦工升級", "礦坑、電梯、推車，抓出瓶頸"],
+  ["pixelpet", "idlec", "電子寵物", "孵一顆蛋，陪它長大"],
+  ["fishpond", "idlec", "魚塘養成", "餵飽、長大、賣出，趕鯊魚"],
 ];
