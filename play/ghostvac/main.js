@@ -1,6 +1,6 @@
 import { boot, clamp, rnd, irnd, pick, sfx, buzz, circ, rr, text, TAU, noise, tone, lerp, damp, rng, shuffle, emoji, shade } from "../kit/kit.js";
 import { sky, cloud, hills, tree, pine, shadow, man } from "../kit/art.js";
-import * as ui from "../kit/ui.js"; import { pad, fit, hit, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
+import * as ui from "../kit/ui.js"; import { pad, fit, hit as cellAt, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
 /** 鬼屋吸塵器：俯視房間＋手電筒錐形光；照到現形、按住吸、反方向拉扣更快；家具裡藏鬼；每間房清空才開門；王 */
 let g, U, P, E, fu, st, t, rm, sc, hp, PD, loot, sk, bt; const FN = ["🛏️", "🛋️", "🪴", "🗄️", "🕰️", "🪑", "🎹", "🏺"]; const GC = [["#c0e8ff", 60, 1, "膽小鬼"], ["#ffc0d8", 95, 1.6, "搗蛋鬼"], ["#d0ffb0", 70, 2.6, "胖胖鬼"], ["#e0b0ff", 125, 5, "鬼老大"]];
 window.__d = () => ({ P: () => P, E: () => E, PD, suck: (v) => { sk = v; }, get rm() { return rm; }, get st() { return st; }, U: () => U });

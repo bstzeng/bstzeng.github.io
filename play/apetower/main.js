@@ -1,6 +1,6 @@
 import { boot, clamp, rnd, irnd, pick, sfx, buzz, circ, rr, text, TAU, noise, tone, lerp, damp, rng, shuffle, emoji, shade } from "../kit/kit.js";
 import { sky, cloud, hills, tree, pine, shadow, man } from "../kit/art.js";
-import * as ui from "../kit/ui.js"; import { pad, fit, hit, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
+import * as ui from "../kit/ui.js"; import { pad, fit, hit as cellAt, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
 /** 滾桶猩猩塔：六層斜樑、梯子、滾桶會隨機下梯；跳過得分、槌子砸桶；到頂過關越來越快 */
 const W = 14, HH = 18.6; let g, U, F, LD, P, Bs, hm, st, t, lv, sc, hp, PD, bt, thr, bon, ar;
 const fy = (i, x) => { const b = 17.6 - i * 2.75; if (i === 0) return x < 7 ? b : b - (x - 7) * .07; if (i === 5) return b; return b + (i % 2 ? (x - 7) * .075 : -(x - 7) * .075); }; const fr = (i) => i === 0 || i === 5 ? [0, W] : i % 2 ? [0, 12.6] : [1.4, W];

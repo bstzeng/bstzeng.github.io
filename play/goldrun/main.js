@@ -1,6 +1,6 @@
 import { boot, clamp, rnd, irnd, pick, sfx, buzz, circ, rr, text, TAU, noise, tone, lerp, damp, rng, shuffle, emoji, shade } from "../kit/kit.js";
 import { sky, cloud, hills, tree, pine, shadow, man } from "../kit/art.js";
-import * as ui from "../kit/ui.js"; import { pad, fit, hit, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
+import * as ui from "../kit/ui.js"; import { pad, fit, hit as cellAt, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
 /** 淘金挖洞：平台、梯子、繩索；左右挖洞困住守衛；金子拿光頂樓梯子出現；關卡用種子產生並驗證可達 */
 const C = 16, R = 13; let g, U, M, G, P, E, H, st, t, lv, sc, hp, PD, ex, tot; const at = (x, y) => (y < 0 ? " " : y >= R || x < 0 || x >= C ? "#" : M[y][x]); const hole = (x, y) => H.some((h) => h.x === x && h.y === y); const sol = (x, y) => (at(x, y) === "#" || at(x, y) === "=") && !hole(x, y); const lad = (x, y) => at(x, y) === "H" || (ex && x === ex.x && y <= ex.y);
 const sup = (x, y) => sol(x, y + 1) || lad(x, y) || lad(x, y + 1) || at(x, y) === "-" || E.some((e) => e.tr > 0 && e.x === x && e.y === y + 1);

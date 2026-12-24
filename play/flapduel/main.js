@@ -1,6 +1,6 @@
 import { boot, clamp, rnd, irnd, pick, sfx, buzz, circ, rr, text, TAU, noise, tone, lerp, damp, rng, shuffle, emoji, shade } from "../kit/kit.js";
 import { sky, cloud, hills, tree, pine, shadow, man } from "../kit/art.js";
-import * as ui from "../kit/ui.js"; import { pad, fit, hit, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
+import * as ui from "../kit/ui.js"; import { pad, fit, hit as cellAt, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
 /** 騎鳥鬥士：點左半=向左拍翅、點右半=向右拍翅；相撞時高的贏；落下的蛋要撿；翼龍；岩漿；左右相通 */
 let g, U, P, E, eg, st, t, wv, sc, hp, PF, pt, W, H; const AC = ["#e8584a", "#8a94b0", "#4a6af0"];
 window.__d = () => ({ P: () => P, E: () => E, eg: () => eg, flap: (d) => window.__o.flap(d), get wv() { return wv; }, get W() { return W; }, get H() { return H; }, pt: () => pt });

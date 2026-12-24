@@ -1,6 +1,6 @@
 import { boot, clamp, rnd, irnd, pick, sfx, buzz, circ, rr, text, TAU, noise, tone, lerp, damp, rng, shuffle, emoji, shade } from "../kit/kit.js";
 import { sky, cloud, hills, tree, pine, shadow, man } from "../kit/art.js";
-import * as ui from "../kit/ui.js"; import { pad, fit, hit, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
+import * as ui from "../kit/ui.js"; import { pad, fit, hit as cellAt, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
 /** 坦克守家：13×13（半格磚）；磚牆可打碎、鋼板、草叢、水；二十輛敵車分四種；星星升級；守護基地 */
 const N = 26; let g, U, M, P, E, sh, st, t, lv, sc, hp, PD, q, sp, pu, base, fz, sv; const EK = [["#b8c0d0", 2.4, 1, 100], ["#5ac0f0", 4.4, 1, 200], ["#f0b04a", 2.6, 1, 300], ["#e8506a", 2, 4, 400]];
 window.__d = () => ({ P: () => P, E: () => E, sh: () => sh, M: () => M, PD, fire: (v) => { window.__o.hf = v; }, can: (...a) => window.__o.can(...a), get lv() { return lv; }, get q() { return q; }, get base() { return base; } });

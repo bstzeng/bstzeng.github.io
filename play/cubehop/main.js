@@ -1,6 +1,6 @@
 import { boot, clamp, rnd, irnd, pick, sfx, buzz, circ, rr, text, TAU, noise, tone, lerp, damp, rng, shuffle, emoji, shade } from "../kit/kit.js";
 import { sky, cloud, hills, tree, pine, shadow, man } from "../kit/art.js";
-import * as ui from "../kit/ui.js"; import { pad, fit, hit, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
+import * as ui from "../kit/ui.js"; import { pad, fit, hit as cellAt, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
 /** 方塊跳金字塔：七層等角方塊；點角色的哪個斜向就往哪跳；球、蛇、變色搗蛋鬼、飛盤 */
 const N = 7; let g, U, T, P, E, st, t, lv, sc, hp, sp, dk, cols; const id = (r, k) => r * (r + 1) / 2 + k; const MV = [[-1, 0], [1, 1], [1, 0], [-1, -1]]; const PAL = [["#4a6af0", "#ffd04a", "#ff6a8a"], ["#5a3a9a", "#5ae0c0", "#ffa04a"], ["#2c7a5a", "#ff8ac0", "#ffe88a"], ["#7a3a4a", "#8ad8ff", "#c0f06a"]];
 window.__d = () => ({ P: () => P, E: () => E, T: () => T, hop: (d) => window.__o.hop(d), id, need: () => window.__o.need(), get lv() { return lv; }, get st() { return st; }, dk: () => dk });
