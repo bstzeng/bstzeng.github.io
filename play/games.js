@@ -821,4 +821,12 @@ export const GAMES = [
   ["quadpong", "paddle", "四方守門", "四人各守一面牆"],
   ["seesawpop", "paddle", "跳板戳氣球", "蹺蹺板彈小丑戳氣球"],
   ["brickorig", "paddle", "原味打磚塊", "八排彩磚三顆球"],
+  ["lineland", "terr", "畫線圈地", "拉一條線把地圈回來"],
+  ["lightduel", "terr", "光輪對決", "跑過的路都是牆"],
+  ["paperland", "terr", "紙上領土", "繞一圈就是你的"],
+  ["bigball", "terr", "大球吃小球", "吃小的，躲大的"],
+  ["flapchick", "tapc", "拍翅過水管", "點一下拍一下"],
+  ["doodleup", "tapc", "塗鴉往上跳", "踩著格子紙跳上太空"],
+  ["stackslab", "tapc", "方塊疊塔", "對準了再放"],
+  ["jumphop", "tapc", "跳一跳", "按越久跳越遠"],
 ];
