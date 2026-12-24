@@ -515,4 +515,12 @@ export const GAMES = [
   ["hedge", "garden", "迷宮樹籬修剪", "修出一條路，再畫個圖。"],
   ["succulent", "garden", "多肉拼盤", "擠一擠，剛剛好。"],
   ["hummer", "garden", "蜂鳥授粉", "停在半空，喝一口花蜜。"],
+  ["patchart", "paint", "名畫找碴修補", "少的那一塊，在這裡面。"],
+  ["pointil", "paint", "點描畫", "退後一步，點就變成畫。"],
+  ["aquarelle", "paint", "水彩暈染", "讓兩滴顏色，自己去認識。"],
+  ["croquis", "paint", "速寫模特兒", "三、二、一，換姿勢！"],
+  ["glassblow", "glass", "吹玻璃", "先烤軟，再吹氣。"],
+  ["rosewindow", "glass", "彩繪玻璃窗", "相鄰的兩片，不能同色。"],
+  ["lampwork", "glass", "玻璃珠拉絲", "珠子在轉，你的手別抖。"],
+  ["scopelab", "glass", "萬花筒設計", "三顆寶石，開出一整朵花。"],
 ];
