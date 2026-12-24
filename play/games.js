@@ -523,4 +523,12 @@ export const GAMES = [
   ["rosewindow", "glass", "彩繪玻璃窗", "相鄰的兩片，不能同色。"],
   ["lampwork", "glass", "玻璃珠拉絲", "珠子在轉，你的手別抖。"],
   ["scopelab", "glass", "萬花筒設計", "三顆寶石，開出一整朵花。"],
+  ["blacksmith", "smith", "打鐵鋪", "趁紅，打！"],
+  ["quench", "smith", "淬火時機", "顏色對了，就是現在。"],
+  ["whetstone", "smith", "磨劍角度", "差一度，就不利。"],
+  ["armorer", "smith", "訂製盔甲", "太緊會喘，太鬆會掉。"],
+  ["mortise", "wood", "榫卯拼接", "不用一根釘子。"],
+  ["lathe", "wood", "車床木碗", "削掉的，就回不來了。"],
+  ["bearcarve", "wood", "木雕熊", "熊一直都在木頭裡。"],
+  ["shavings", "wood", "刨花", "一口氣，推到底。"],
 ];
