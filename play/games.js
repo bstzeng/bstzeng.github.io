@@ -829,4 +829,12 @@ export const GAMES = [
   ["doodleup", "tapc", "塗鴉往上跳", "踩著格子紙跳上太空"],
   ["stackslab", "tapc", "方塊疊塔", "對準了再放"],
   ["jumphop", "tapc", "跳一跳", "按越久跳越遠"],
+  ["knifelog", "tapd", "飛刀插木頭", "射中木頭別射中刀"],
+  ["pincircle", "tapd", "插針圓盤", "一根一根插，別碰到"],
+  ["colorpass", "tapd", "變色過關", "同色才穿得過"],
+  ["helixdrop", "tapd", "旋轉塔落球", "轉動塔身一路掉"],
+  ["hoprun", "plat", "橫向跑跳冒險", "一路往右跑到旗子"],
+  ["downstairs", "plat", "小朋友下樓梯", "一直往下跳別被夾"],
+  ["icetower", "plat", "冰塔狂跳", "跑越快跳越高"],
+  ["twinswitch", "plat", "雙子機關", "一個怕水一個怕火"],
 ];
