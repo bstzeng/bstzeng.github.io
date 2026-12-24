@@ -989,4 +989,12 @@ export const GAMES = [
   ["startrade", "spacec", "星際貿易", "低買高賣三十天，躲海盜還清債"],
   ["scrapchain", "spacec", "太空拾荒", "廢料拖成長鏈，一次交越多越賺"],
   ["planetdef", "spacec", "行星防衛", "轉動砲台守星球，每波三選一升級"],
+  ["junkfind", "hidden", "雜物找東西", "上百樣雜物亂堆，照清單找出來"],
+  ["twinface", "hidden", "雙胞胎找碴", "一群臉裡，只有兩個一模一樣"],
+  ["hidnum", "hidden", "隱藏數字", "彩點盤和動態迷彩，看出藏著的數字"],
+  ["oddchar", "hidden", "字在哪裡", "滿滿的己裡，找出那個已"],
+  ["cluehouse", "detect", "兇手房間凶器", "詢問、刪除、指控，比對手先破案"],
+  ["fingerprint", "detect", "指紋比對", "殘缺歪斜的指紋，找出同一枚"],
+  ["footprints", "detect", "密室腳印", "黑房間打手電筒，跟著鞋印找門"],
+  ["whoate", "detect", "偷吃的是誰", "讀線索刪掉不可能的，越早指認越高分"],
 ];
