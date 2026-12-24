@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>羅馬競技場 3D 導覽｜今天的遺跡與兩千年前的盛況</title>
+<meta name="description" content="羅馬競技場 3D 導覽：走進八十道拱門、環形走廊、看台與地下層，一鍵從今天的遺跡切換到西元 90 年代，看升降機、遮陽棚與滿場觀眾。附樓層地圖、逐處解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#33241a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #33241a; --red: #a8432a; --paper: #faf4e8; --mute: #786656; --btn: #ecdfca; --lite: #ffffff; --hi: #e0b060; --bg: #33241a; --on: #fff8ec; --txt: #f3e8d8; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="羅馬競技場 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">羅馬 · 3D 實境導覽</p>
+    <h1>羅馬競技場</h1>
+    <p class="ld">穿過編號拱門，走上看台，再下到地底看升降機。按一下，就能從今天的遺跡回到西元九十年代的滿場人潮。</p>
+    <div id="load"><i></i></div><p id="loadT">正在搬運石灰華…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>八十跨拱廊、四層走廊、樓梯和看台依公開的平面圖與剖面圖建成，風化的石材、磚牆與扶壁參考現場照片。走廊、樓梯、看台和地下層都走得進去。</p><p>古代版本設在西元九十年代：西元八十年落成時還沒有地下層和頂層木看台，是多米提安隨後加蓋的。雕像、包廂、遮陽棚的收放方式和周圍街屋沒有完整紀錄，屬於推想。浮雕和壁畫是示意圖樣。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
