@@ -395,4 +395,12 @@ export const GAMES = [
   ["pearlpot", "boba", "煮珍珠", "Q 彈的祕密，在火候。"],
   ["sealcup", "boba", "封膜機", "咔嚓！剛剛好。"],
   ["slurp", "boba", "吸珍珠大賽", "別吸到冰塊！"],
+  ["bento", "tra", "鐵路便當", "停車三分鐘，月台上叫賣。"],
+  ["crossing", "tra", "平交道看守", "噹噹噹——火車要來了！"],
+  ["railpass", "tra", "環島換車", "查好時刻表，一圈蓋滿章。"],
+  ["steamer", "tra", "蒸汽火車司爐", "一鏟煤，一聲笛。"],
+  ["hookturn", "scooter", "待轉區", "左轉？先去框框裡等。"],
+  ["squeeze", "scooter", "停車格挪車", "明明就還塞得下一台。"],
+  ["rainride", "scooter", "雨衣騎士", "下雨天，最怕旁邊那台公車。"],
+  ["stackrun", "scooter", "外送疊單", "先拿哪家，先送哪戶？"],
 ];
