@@ -917,4 +917,12 @@ export const GAMES = [
   ["bamboocopter", "toyc", "竹蜻蜓", "搓一搓放手，飛上雲端"],
   ["stoneskip", "toyc", "打水漂", "低低地丟，看它點過湖面"],
   ["waterrings", "toyc", "水中套圈機", "按水柱，彩圈飄到針尖上"],
+  ["papersoccer", "deskc", "紙上足球", "碰到線就再踢一次"],
+  ["eraserwar", "deskc", "橡皮擦大戰", "一根手指，把對手彈下桌"],
+  ["pencilrace", "deskc", "鉛筆賽車", "九個亮點，算準速度過彎"],
+  ["paperfrog", "deskc", "紙青蛙", "壓住屁股，放手跳"],
+  ["dotconnect", "kidpen", "連點成圖", "照號碼連起來，自己上色"],
+  ["ducklingmaze", "kidpen", "走迷宮", "接完小鴨，回家找媽媽"],
+  ["halfmatch", "kidpen", "影子對對看", "找出能對稱拼回去的那片"],
+  ["crayoncolor", "kidpen", "蠟筆著色", "隨意塗，或記住再塗"],
 ];
