@@ -1037,4 +1037,12 @@ export const GAMES = [
   ["milkcow", "farmc", "擠牛奶", "左右輪流抓穩節奏，看到尾巴要停手"],
   ["sheepshear", "farmc", "剪羊毛", "電剪推光光，太快會夾到"],
   ["eggcatch", "farmc", "雞蛋接接樂", "四條滑道一個籃子，破三顆就結束"],
+  ["snowfight", "winterc", "打雪仗", "拉弓丟雪球，丟完趕快蹲下"],
+  ["sleddodge", "winterc", "雪橇躲樹", "整座山都是樹，後面還有雪怪"],
+  ["iceduel", "winterc", "冰上曲棍", "滑過去搶球，抽一桿進門"],
+  ["snowroll", "winterc", "滾雪球", "壓過小東西越滾越大"],
+  ["beachvolley", "beachc", "沙灘排球", "一對一，三下以內打過網"],
+  ["sandcastle", "beachc", "堆沙堡", "照藍圖蓋城堡，挖溝擋住浪"],
+  ["waveflip", "beachc", "衝浪特技", "壓浪加速，飛起來後空翻"],
+  ["shellrun", "beachc", "撿貝殼", "浪退了去撿，浪來前跑回來"],
 ];
