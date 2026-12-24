@@ -861,4 +861,12 @@ export const GAMES = [
   ["sixred", "cuec", "司諾克", "紅球、彩球輪著打，一桿連下去"],
   ["threecush", "cuec", "三顆星", "先碰三次邊，再碰到第二顆球"],
   ["flickchess", "cuec", "彈指棋", "手指一彈，把棋子彈下桌"],
+  ["sprint100", "trackc", "百米衝刺", "槍響，左右左右，誰先壓線"],
+  ["longjump", "trackc", "跳遠", "踩上白板，飛進沙坑"],
+  ["javelin", "trackc", "標槍", "跑起來，把槍送進風裡"],
+  ["hurdles110", "trackc", "跨欄", "十座欄架，節奏不能斷"],
+  ["polevault", "trackd", "撐竿跳", "插竿、彎竿、翻過去"],
+  ["highjump", "trackd", "跳高", "弧線助跑，背弓過竿"],
+  ["hammerthrow", "trackd", "鏈球", "轉啊轉，看準缺口放手"],
+  ["shotput", "trackd", "鉛球", "蹲低、轉身、推出去"],
 ];
