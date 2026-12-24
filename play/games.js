@@ -869,4 +869,12 @@ export const GAMES = [
   ["highjump", "trackd", "跳高", "弧線助跑，背弓過竿"],
   ["hammerthrow", "trackd", "鏈球", "轉啊轉，看準缺口放手"],
   ["shotput", "trackd", "鉛球", "蹲低、轉身、推出去"],
+  ["streetduel", "brawl", "街頭對決", "一拳一腳，三回合見真章"],
+  ["brawler", "brawl", "清關打手", "一條街走到底，擋路的全打飛"],
+  ["suplex", "brawl", "摔角擂台", "看穿他的招，一口氣摔翻"],
+  ["stickfists", "brawl", "火柴人武鬥", "左邊來打左邊，右邊來打右邊"],
+  ["roofbanana", "artil", "大樓丟香蕉", "站上樓頂，比誰的香蕉準"],
+  ["hillcannon", "artil", "坦克砲戰", "翻山越嶺，一砲定江山"],
+  ["depthcharge", "artil", "深水炸彈", "水面上丟，水底下炸"],
+  ["flakgun", "artil", "高射砲", "守住砲塔，別讓他們疊羅漢"],
 ];
