@@ -1013,4 +1013,12 @@ export const GAMES = [
   ["slither", "snakec", "大蛇吃小蛇", "十六條蛇搶光點，加速切到前面"],
   ["climbsnake", "snakec", "爬牆小蛇", "會往下掉的蛇，用身體當樓梯"],
   ["numsnake", "snakec", "數字蛇", "吃球變長，挑小的數字磚撞過去"],
+  ["woodfill", "blockc", "木塊填滿盤", "拖木塊填滿橫排直排，也能挖寶石"],
+  ["blockduel", "blockc", "雙人方塊對戰", "消排送垃圾，對電腦或同機對打"],
+  ["swaprise", "blockc", "倒著長的方塊", "左右交換湊三個，別被頂到天花板"],
+  ["tricolumn", "blockc", "三色直條", "三顆寶石一條，直橫斜都能消"],
+  ["bubblebob", "bubble", "吹泡泡困怪", "把怪物包進泡泡，撞破變水果"],
+  ["bubblechain", "bubble", "泡泡爆連鎖", "只能點一下，看能炸幾個"],
+  ["bubbleup", "bubble", "泡泡往上飄", "用風推泡泡，躲開刺和齒輪"],
+  ["bubblespin", "bubble", "泡泡大轉盤", "整團會轉的泡泡射擊"],
 ];
