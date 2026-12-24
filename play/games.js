@@ -773,4 +773,12 @@ export const GAMES = [
   ["crazy8", "cardp", "瘋狂八點", "8 能變花色，三局定勝負"],
   ["bluffcards", "cardp", "吹牛牌", "蓋著出牌，抓包或相信"],
   ["fishcards", "cardp", "釣魚牌", "問牌、釣魚，湊滿四張一組"],
+  ["landlord", "cardt", "鬥地主", "一打二，順子飛機炸彈"],
+  ["thirteen", "cardt", "十三支", "三墩排好，跟三家比大小"],
+  ["redpoint", "cardt", "撿紅點", "湊十撿牌，紅的才算分"],
+  ["ninetynine", "cardt", "九九", "總和別超過九十九"],
+  ["ginrummy", "rummy", "金蘭姆", "湊組合，廢牌少就敲桌"],
+  ["rummytile", "rummy", "數字磚拉密", "拆開桌面重新排列"],
+  ["sevensx", "rummy", "排七", "從 7 往兩邊接龍"],
+  ["escoba15", "rummy", "湊十五", "加起來剛好十五就收走"],
 ];
