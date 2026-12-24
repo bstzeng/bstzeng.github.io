@@ -813,4 +813,12 @@ export const GAMES = [
   ["magicsq", "cubec", "魔方陣", "橫直斜加起來都一樣"],
   ["pento", "cubec", "五格骨牌", "十二種形狀拼滿盒子"],
   ["numtour", "cubec", "數字巡迴", "一格接一格，走遍全部"],
+  ["dominoes", "domino", "西洋骨牌", "點數接點數，先出完就贏"],
+  ["triomino", "domino", "三角骨牌", "三個角都對上，湊滿六角加五十"],
+  ["jigsaw", "domino", "經典拼圖", "六幅畫，從 12 片到 63 片"],
+  ["edgematch", "domino", "彩邊磁磚", "相鄰的邊要同色"],
+  ["pongone", "paddle", "乒乓元祖", "兩塊板子，單人或兩人同機"],
+  ["quadpong", "paddle", "四方守門", "四人各守一面牆"],
+  ["seesawpop", "paddle", "跳板戳氣球", "蹺蹺板彈小丑戳氣球"],
+  ["brickorig", "paddle", "原味打磚塊", "八排彩磚三顆球"],
 ];
