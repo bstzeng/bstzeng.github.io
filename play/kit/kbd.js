@@ -1,0 +1,7 @@
+/** 畫面鍵盤（QWERTY）：lay(U,{en,bk}) 排版、drawK(c,K,col,press)、hitK(K,p)→字母|"ENTER"|"BACK" */
+import { rr, text } from "./kit.js";
+const R = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+export function lay(x, y, w, h, { en = 1, bk = 1 } = {}) { const K = [], gp = Math.min(5, w * .012), kw = (w - gp * 9) / 10, kh = (h - gp * 2) / 3; R.forEach((r, j) => { const n = r.length; let X = x + (w - n * kw - (n - 1) * gp) / 2; const Y = y + j * (kh + gp); if (j === 2) { const sw = X - x - gp; if (en) K.push({ k: "ENTER", x, y: Y, w: sw, h: kh, t: "送出" }); if (bk) K.push({ k: "BACK", x: x + w - sw, y: Y, w: sw, h: kh, t: "⌫" }); } for (const ch of r) { K.push({ k: ch, x: X, y: Y, w: kw, h: kh, t: ch.toUpperCase() }); X += kw + gp; } }); return K; }
+export function drawK(c, K, col = () => null, pr) { for (const k of K) { const [bg, fg] = col(k.k) || ["#f2efe8", "#2a2c38"]; const d = pr === k.k ? 2 : 0; rr(c, k.x, k.y + 3, k.w, k.h - 2, 7); c.fillStyle = "rgba(0,0,0,.35)"; c.fill(); rr(c, k.x, k.y + d, k.w, k.h - 2, 7); c.fillStyle = bg; c.fill(); text(c, k.t, k.x + k.w / 2, k.y + k.h / 2 + d, k.t.length > 1 ? Math.min(16, k.w * .36) : Math.min(k.h * .48, k.w * .66), fg, { weight: 800 }); } }
+export const hitK = (K, p) => K.find((k) => p.x > k.x - 3 && p.x < k.x + k.w + 3 && p.y > k.y - 3 && p.y < k.y + k.h + 3)?.k;
+export const code = (e) => /^Key[A-Z]$/.test(e) ? e[3].toLowerCase() : e === "Enter" ? "ENTER" : e === "Backspace" ? "BACK" : null;

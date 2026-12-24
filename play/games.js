@@ -789,4 +789,12 @@ export const GAMES = [
   ["vidpoker", "vegas2", "電子撲克", "留好牌，換壞牌"],
   ["bingonight", "vegas2", "賓果之夜", "蓋章連線，跟對手搶快"],
   ["kenox", "vegas2", "基諾選號", "八十選八，開二十顆"],
+  ["mjsolitaire", "mjc", "麻將對對碰", "左右有空就能拿，五種疊法"],
+  ["sichuan", "mjc", "四川連連看", "兩個彎以內連起來消掉"],
+  ["tenpai", "mjc", "聽牌高手", "清一色，看出全部聽的牌"],
+  ["tuitong", "mjc", "推筒子", "兩張比點數，二八槓很大"],
+  ["fiveword", "wordc", "五格猜字", "六次機會猜五個字母"],
+  ["hangmanx", "wordc", "吊小人", "猜錯就破一顆氣球"],
+  ["wordhunt", "wordc", "字母尋寶", "橫直斜圈出藏起來的單字"],
+  ["crossword", "wordc", "填字遊戲", "看中文，填英文"],
 ];
