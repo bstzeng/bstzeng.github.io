@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>國際太空站 3D 導覽｜飄進每一個艙</title>
+<meta name="description" content="國際太空站 3D 導覽：以無重力方式飄進每一個艙段，在穹頂艙看地球，也能走出艙門繞太空站一圈。附平面圖、逐處解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#0b131c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #16222e; --red: #1b4f86; --paper: #f4f7f9; --mute: #586673; --btn: #dbe3ea; --lite: #fff; --hi: #8fd0ff; --bg: #0b131c; --on: #f2f8fd; --txt: #e4ecf3; }
+#lift { position: fixed; right: calc(20px + var(--sr)); bottom: calc(26px + var(--sb)); display: grid; gap: 10px; } #lift[hidden] { display: none; }
+#lift button { width: 56px; height: 54px; border-radius: 12px; border: 2px solid #f7f0e199; background: #f7f0e13d; color: #fff; padding: 0; display: grid; place-items: center; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } #lift button.on { background: #f7f0e1b0; color: #16222e; } #lift svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+body.guiding #lift { display: none; } #orb { position: fixed; left: 50%; top: calc(78px + var(--st)); transform: translateX(-50%); max-width: 60vw; padding: 5px 12px; border-radius: 99px; background: #0b131cb8; color: #e4ecf3; font-size: calc(13.5px * var(--fs)); line-height: 1.5; text-align: center; pointer-events: none; } #orb[hidden] { display: none; } #start:not([hidden]) ~ #orb { visibility: hidden; }
+@media (max-width: 759px) { #orb { left: calc(12px + var(--sl)); transform: none; top: calc(74px + var(--st)); max-width: 56vw; border-radius: 10px; text-align: left; } }
+@media (min-width: 760px) and (pointer: coarse) { #card { right: calc(96px + var(--sr)); } }
+@media (max-height: 480px) and (pointer: coarse) { #card { right: calc(96px + var(--sr)); } #lift { grid-auto-flow: row; } }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="國際太空站 3D 場景。拖曳可環顧四周，點一下可以飄過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">離地 420 公里 · 3D 實境導覽</p>
+    <h1>國際太空站</h1>
+    <p class="ld">像太空人一樣，用飄的穿過每一個艙。到穹頂艙看地球，再打開艙門，到外面繞一圈。</p>
+    <div id="load"><i></i></div><p id="loadT">正在倒數…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>前進</b>左下搖桿，會朝你看的方向飄；也可以直接點想去的地方</li><li><b>上下</b>右下的箭頭</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 前後左右，空白鍵上升、C 下降，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>各艙的大小與相接位置依公開資料排列，牆面顏色、設備與陳設參考太空人在站上拍的照片。設備架、纜線和貨袋每天都在變動，這裡的擺法是示意，並不是某一天的實況。太空船內部也經過簡化。為了方便參觀，平常關著的艙門（例如畢格羅艙和出艙門）在這裡是打開的。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
