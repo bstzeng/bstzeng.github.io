@@ -531,4 +531,12 @@ export const GAMES = [
   ["lathe", "wood", "車床木碗", "削掉的，就回不來了。"],
   ["bearcarve", "wood", "木雕熊", "熊一直都在木頭裡。"],
   ["shavings", "wood", "刨花", "一口氣，推到底。"],
+  ["basket", "weave", "竹籃編法", "上、下、上、下，就是一個籃子。"],
+  ["chineseknot", "weave", "中國結", "看一遍，照著繞。"],
+  ["dreamcatcher", "weave", "捕夢網", "惡夢留下，好夢放行。"],
+  ["strawshoe", "weave", "草鞋師傅", "左、右、拉緊！"],
+  ["brushstroke", "ink", "一筆揮毫", "慢一點，墨就濃一點。"],
+  ["sealcarve", "ink", "篆刻印章", "刻的時候，左右要相反。"],
+  ["chunlian", "ink", "春聯攤", "上聯貼哪一邊？"],
+  ["goldleaf", "ink", "描金箔", "屏住呼吸，描完這一圈。"],
 ];
