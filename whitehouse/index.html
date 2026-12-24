@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>白宮 3D 導覽｜1962 與 2026，兩個年代走一遍</title>
+<meta name="description" content="白宮 3D 導覽：走進國事樓層、二樓歷史房間、西翼與橢圓辦公室，一鍵切換 1962 年甘迺迪時期與 2026 年川普時期，附樓層地圖、逐室解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#16233a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #1c2536; --red: #9a2b30; --paper: #f7f5ee; --mute: #5f6779; --btn: #e2e5ea; --lite: #ffffff; --hi: #dcb65c; --bg: #16233a; --on: #fffaf0; --txt: #e6eaf2; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="白宮 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">華盛頓特區 · 3D 實境導覽</p>
+    <h1>白宮</h1>
+    <p class="ld">走進橢圓辦公室、東廳與林肯臥室。按一下，就能從甘迺迪的 1962 年換到川普的 2026 年，看同一個房間變了什麼。</p>
+    <div id="load"><i></i></div><p id="loadT">正在擦亮銀器…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>主樓地面層、國事樓層、二樓與西翼一樓的隔間依公開平面圖描繪，主要廳室的顏色與陳設參考照片重建。三樓、東翼內部和多數幕僚辦公室沒有完整的公開平面圖，配置是推想的，走進去時會標示。</p><p>2026 年第一家庭的私人房間沒有公開內部照片，只放示意家具並標明「內部未公開」。戰情室、地下設施等安全區域沒有重建。牆上的肖像與照片是示意圖樣，不是原作。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
