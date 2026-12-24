@@ -611,4 +611,12 @@ export const GAMES = [
   ["roster", "hades", "判官點名", "王大明，還是王太明？"],
   ["naihe", "hades", "奈何橋排隊", "不要推，都會輪到。"],
   ["rebirth", "hades", "投胎輪盤", "這輩子，當一隻貓好嗎？"],
+  ["opposite", "contra", "照反的做", "叫你往左，你偏要往右。"],
+  ["stroop", "contra", "顏色字陷阱", "寫著『紅』，可是它是綠的。"],
+  ["twohands", "contra", "左右手各做各的", "左手打拍子，右手走鋼索。"],
+  ["noblink", "contra", "不准眨眼", "剛剛那個杯子，有那麼大嗎？"],
+  ["fridgeroom", "locked", "冰箱密室", "門關上的那一刻，燈就熄了。"],
+  ["phonebooth", "locked", "電話亭", "投一塊錢，救自己一命。"],
+  ["subcabin", "locked", "潛水艇艙", "水已經到膝蓋了。"],
+  ["museumnight", "locked", "博物館夜困", "保全下班了，恐龍沒有。"],
 ];
