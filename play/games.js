@@ -419,4 +419,12 @@ export const GAMES = [
   ["breadrush", "school", "福利社搶麵包", "下課鐘響，衝啊！"],
   ["relay", "school", "大隊接力", "最後一棒，看你的！"],
   ["cleanup", "school", "掃地時間", "打鐘前，全部掃完。"],
+  ["rosetta", "egypt", "象形文字解碼", "三塊石碑，讀懂一種語言。"],
+  ["nilebarge", "egypt", "尼羅河運石", "金字塔，還差六塊石頭。"],
+  ["senet", "egypt", "塞尼特棋", "三千年前的桌遊。"],
+  ["tombgoods", "egypt", "法老陪葬品", "清單上沒有的，挑出來。"],
+  ["chariot", "rome", "鬥獸場戰車賽", "三圈，沒有規則。"],
+  ["aqueduct", "rome", "高架水道", "一點點往下，水就會來。"],
+  ["testudo", "rome", "羅馬軍陣", "舉盾！"],
+  ["mosaic", "rome", "馬賽克拼圖", "一塊一塊，拼回古羅馬。"],
 ];
