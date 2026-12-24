@@ -1,6 +1,6 @@
 import { boot, clamp, rnd, irnd, pick, sfx, buzz, circ, rr, text, TAU, noise, tone, lerp, damp, rng, shuffle, emoji, shade } from "../kit/kit.js";
 import { sky, cloud, hills, tree, pine, shadow, man } from "../kit/art.js";
-import * as ui from "../kit/ui.js"; import { pad, fit, hit, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
+import * as ui from "../kit/ui.js"; import { pad, fit, hit as cellAt, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
 /** 炸彈小子：11×13（橫式 17×9）；軟磚、火力/炸彈/速度道具、四種怪、連鎖引爆、門藏在磚下；六關 */
 let g, U, C, R, M, P, E, Bm, F, it, st, t, lv, sc, hp, PD, tl, door; const NM = [["🎈", 2, 0], ["👾", 2.6, .3], ["👻", 2.2, .5], ["🤖", 3.3, .7]];
 window.__d = () => ({ P: () => P, E: () => E, M: () => M, B: () => Bm, F: () => F, PD, bomb: () => window.__o.bomb(), free: (x, y) => window.__o.free(x, y), get C() { return C; }, get R() { return R; }, door: () => door, get lv() { return lv; }, blast: (b) => window.__o.blast(b) });

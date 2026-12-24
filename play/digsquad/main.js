@@ -1,6 +1,6 @@
 import { boot, clamp, rnd, irnd, pick, sfx, buzz, circ, rr, text, TAU, noise, tone, lerp, damp, rng, shuffle, emoji, shade } from "../kit/kit.js";
 import { sky, cloud, hills, tree, pine, shadow, man } from "../kit/art.js";
-import * as ui from "../kit/ui.js"; import { pad, fit, hit, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
+import * as ui from "../kit/ui.js"; import { pad, fit, hit as cellAt, swiper, brick, ab, KD, DX, DY } from "../kit/cls.js"; import { stick } from "../kit/stick.js";
 /** 挖地小隊：13×15 土層；四方向挖；打氣槍灌爆怪物；落石砸扁；鬼魂穿土；越深分數越高 */
 const C = 13, R = 15; let g, U, D, P, E, K, st, t, lv, sc, hp, PD, pu, fru, dn; const key = (x, y) => y * C + x; const dug = (x, y) => y === 0 || D.has(key(x, y));
 window.__d = () => ({ P: () => P, E: () => E, K: () => K, PD, dug, get lv() { return lv; }, fire: (d) => window.__o.fire(d), C, R });
