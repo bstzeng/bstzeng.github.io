@@ -797,4 +797,12 @@ export const GAMES = [
   ["hangmanx", "wordc", "吊小人", "猜錯就破一顆氣球"],
   ["wordhunt", "wordc", "字母尋寶", "橫直斜圈出藏起來的單字"],
   ["crossword", "wordc", "填字遊戲", "看中文，填英文"],
+  ["boggle", "wordd", "字母方陣", "滑過相鄰字母拼單字"],
+  ["anagramx", "wordd", "字母重組", "一組字母變出好多字"],
+  ["typerain", "wordd", "打字雨", "打完單字，別讓它砸到屋頂"],
+  ["wordladder", "wordd", "單字階梯", "一次換一個字母走到目標"],
+  ["idiomguess", "cnword", "四格猜成語", "看顏色，六次猜中"],
+  ["poemnext", "cnword", "詩詞接句", "唐詩宋詩接下一句"],
+  ["typohunt", "cnword", "錯字偵探", "找出錯字，選對的字"],
+  ["idiomchain", "cnword", "成語接龍闖關", "尾字接頭字一路接"],
 ];
