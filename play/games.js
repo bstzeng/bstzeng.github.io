@@ -909,4 +909,12 @@ export const GAMES = [
   ["langton", "lifec", "蘭頓螞蟻", "白右黑左，帶牠走到蛋糕"],
   ["infect", "lifec", "病毒擴散", "分裂跳躍，搶下整個培養皿"],
   ["alchemy", "lifec", "元素煉成", "兩兩調配，煉出一百多種"],
+  ["shuttlekick", "yard", "踢毽子", "腳尖、膝頂、拐踢，別落地"],
+  ["ropeskip", "yard", "跳大繩", "繩子落地的那一刻，跳"],
+  ["beanbag", "yard", "躲沙包", "低的跳、高的蹲，金的接"],
+  ["jackstones", "yard", "抓石子", "拋一顆，抓一把，再接回來"],
+  ["yoyo", "toyc", "溜溜球", "遛狗、搖籃、環遊世界"],
+  ["bamboocopter", "toyc", "竹蜻蜓", "搓一搓放手，飛上雲端"],
+  ["stoneskip", "toyc", "打水漂", "低低地丟，看它點過湖面"],
+  ["waterrings", "toyc", "水中套圈機", "按水柱，彩圈飄到針尖上"],
 ];
