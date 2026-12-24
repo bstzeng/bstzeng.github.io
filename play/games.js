@@ -563,4 +563,12 @@ export const GAMES = [
   ["badminton", "racket", "羽球殺球", "跳起來，往下打！"],
   ["squash", "racket", "壁球角度", "打牆，讓他跑斷腿。"],
   ["pickleball", "racket", "匹克球", "廚房裡，不能直接打。"],
+  ["volleyset", "team", "排球舉球", "騙過攔網，舉給對的人。"],
+  ["rugby", "team", "橄欖球達陣", "閃過去，傳出去，撲下去！"],
+  ["dodgeball", "team", "躲避球", "不能只會躲。"],
+  ["waterpolo", "team", "水球守門", "踩著水，撲出去。"],
+  ["fencing", "martial", "西洋擊劍", "距離，就是一切。"],
+  ["wingchun", "martial", "詠春木人樁", "日字衝拳，快而不亂。"],
+  ["judo", "martial", "柔道借力", "他推，你就拉。"],
+  ["pushhands", "martial", "太極推手", "不丟不頂，順著走。"],
 ];
