@@ -411,4 +411,12 @@ export const GAMES = [
   ["bajia", "temple", "八家將步法", "左腳、右腳，踏準七星。"],
   ["qianggu", "temple", "搶孤", "抹了牛油的柱子，爬！"],
   ["handan", "temple", "炸寒單", "鞭炮如雨，屹立不搖。"],
+  ["duckfeed", "rural", "趕鴨子", "撒一把米，呱呱呱跟著走。"],
+  ["graindry", "rural", "曬穀場", "西北雨，要來了！"],
+  ["oxcart", "rural", "牛車過橋", "橋在晃，牛要穩。"],
+  ["hongyao", "rural", "焢窯", "土塊堆好，地瓜進去。"],
+  ["passnote", "school", "傳紙條", "老師轉過去了，快！"],
+  ["breadrush", "school", "福利社搶麵包", "下課鐘響，衝啊！"],
+  ["relay", "school", "大隊接力", "最後一棒，看你的！"],
+  ["cleanup", "school", "掃地時間", "打鐘前，全部掃完。"],
 ];
