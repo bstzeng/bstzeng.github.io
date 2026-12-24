@@ -571,4 +571,12 @@ export const GAMES = [
   ["wingchun", "martial", "詠春木人樁", "日字衝拳，快而不亂。"],
   ["judo", "martial", "柔道借力", "他推，你就拉。"],
   ["pushhands", "martial", "太極推手", "不丟不頂，順著走。"],
+  ["plunge", "aqua", "跳水動作", "翻幾圈都行，入水要直。"],
+  ["synchro", "aqua", "水上芭蕾", "腿要直，隊形要齊。"],
+  ["sailing", "aqua", "風帆借風", "風往哪吹，帆就往哪轉。"],
+  ["rapids", "aqua", "激流獨木舟", "左一槳，右一槳。"],
+  ["downhill", "rush", "下坡單車", "煞車是用來看的。"],
+  ["bungee", "rush", "高空彈跳", "繩子差一公尺，差很多。"],
+  ["wingsuit", "rush", "翼裝飛行", "貼著山壁，分數加倍。"],
+  ["peloton", "rush", "公路車破風", "躲在後面，等最後一刻。"],
 ];
