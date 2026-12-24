@@ -965,4 +965,12 @@ export const GAMES = [
   ["canknock", "carnc", "丟球砸罐", "一顆球，六個罐子，砰！"],
   ["bottlering", "carnc", "丟圈套瓶", "圈圈轉呀轉，看它停在哪"],
   ["balloondart", "carnc", "氣球射飛鏢", "啪！啪！啪！整排射破"],
+  ["dareswheel", "partyc", "大冒險轉盤", "轉到誰，誰就抽一張"],
+  ["undercover", "partyc", "誰是臥底", "大家的詞一樣，只有一個不同"],
+  ["bombnumber", "partyc", "終極密碼", "範圍越縮越小，誰會踩到炸彈"],
+  ["countthree", "partyc", "數三的倍數", "遇到三，不能說，要拍手"],
+  ["blackwhite", "handc", "黑白切", "猜輸的，別跟著看"],
+  ["seaweedfist", "handc", "海帶拳", "海帶呀海帶，別跟他一樣"],
+  ["numberfist", "handc", "數字拳", "十五！二十！喊對就贏"],
+  ["rpschamp", "handc", "剪刀石頭布冠軍賽", "十六人淘汰賽，看穿習慣"],
 ];
