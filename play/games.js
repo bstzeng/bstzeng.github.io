@@ -1021,4 +1021,12 @@ export const GAMES = [
   ["bubblechain", "bubble", "泡泡爆連鎖", "只能點一下，看能炸幾個"],
   ["bubbleup", "bubble", "泡泡往上飄", "用風推泡泡，躲開刺和齒輪"],
   ["bubblespin", "bubble", "泡泡大轉盤", "整團會轉的泡泡射擊"],
+  ["magictower", "dungeonq", "魔塔算血", "打怪前就算得出扣幾滴血，八座塔"],
+  ["mergehero", "dungeonq", "滑動合體勇者", "一滑全場動，劍加劍、怪加怪"],
+  ["flipfight", "dungeonq", "翻牌打怪", "翻石板找鑰匙，八層樓打魔王"],
+  ["onecell", "dungeonq", "一格地城", "站著不動，往四面砍衝過來的怪"],
+  ["wallninja", "ninjac", "攀牆忍者", "點一下跳對面牆，空中一刀兩斷"],
+  ["starbounce", "ninjac", "飛鏢彈牆", "飛鏢彈六次牆，打倒所有守衛"],
+  ["stickyninja", "ninjac", "彈射忍者", "拉開放手，黏在牆上天花板上"],
+  ["shadowclone", "ninjac", "影分身過關", "上一次的你，幫這一次踩機關"],
 ];
