@@ -901,4 +901,12 @@ export const GAMES = [
   ["sukiyaki", "cookc", "壽喜燒桌", "火候剛剛好，才是壽喜燒"],
   ["conetower", "cookc", "冰淇淋塔", "一球一球往上疊，別倒"],
   ["pizzaphone", "cookc", "披薩外送", "塗醬、撒料、看爐火"],
+  ["goldhook", "miner", "黃金礦工", "鉤子晃呀晃，看準了就放"],
+  ["drilldown", "miner", "往下鑽", "同色連著碎，小心頭上掉下來"],
+  ["salvage", "miner", "抓寶吊鉤", "往下閃開，往上全撈"],
+  ["sanddig", "miner", "流沙挖路", "一指挖開，沙子自己找路"],
+  ["lifeseed", "lifec", "生命遊戲", "種下幾顆細胞，採到星星"],
+  ["langton", "lifec", "蘭頓螞蟻", "白右黑左，帶牠走到蛋糕"],
+  ["infect", "lifec", "病毒擴散", "分裂跳躍，搶下整個培養皿"],
+  ["alchemy", "lifec", "元素煉成", "兩兩調配，煉出一百多種"],
 ];
