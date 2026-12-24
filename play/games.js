@@ -499,4 +499,12 @@ export const GAMES = [
   ["batecho", "night", "蝙蝠回聲", "叫一聲，才看得見。"],
   ["foxroad", "night", "狐狸過馬路", "看到車燈，先等一下。"],
   ["hogroll", "night", "刺蝟滾果子", "滾一滾，全都黏上來。"],
+  ["polarbear", "arctic", "北極熊跳浮冰", "踩上去，它就開始沉。"],
+  ["huddle", "arctic", "帝企鵝孵蛋", "外面冷，換你進來。"],
+  ["icebase", "arctic", "科考站補給", "暴風雪前，把東西搬回家。"],
+  ["aurora", "arctic", "極光相機", "抬頭，按快門。"],
+  ["cheetah", "savanna", "獵豹衝刺", "全速只有幾秒，挑對時機。"],
+  ["wildebeest", "savanna", "牛羚渡河", "鱷魚在等，牠們也得過。"],
+  ["giraffe", "savanna", "長頸鹿搶葉子", "脖子長，就是要用。"],
+  ["meerkat", "savanna", "狐獴站崗", "站起來，看清楚是誰。"],
 ];
