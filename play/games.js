@@ -475,4 +475,12 @@ export const GAMES = [
   ["mirrorme", "multi", "鏡中自己", "你往左，他往右。"],
   ["cause", "multi", "因果倒置", "先看結局，再倒帶找原因。"],
   ["portalhoop", "multi", "傳送門投籃", "從這裡進去，從那裡灌籃。"],
+  ["atom", "micro", "原子組裝", "多一顆質子，就變成別人。"],
+  ["redcell", "micro", "紅血球快遞", "氧氣要準時送到。"],
+  ["whitecell", "micro", "白血球巡邏", "壞的吃掉，好的別碰。"],
+  ["electron", "micro", "電子跳軌", "往外跳，往內跳，別停。"],
+  ["meteor", "observ", "隕石預警", "看它怎麼來，猜它落哪裡。"],
+  ["transit", "observ", "行星凌日", "星星暗了一下，那裡有東西。"],
+  ["eclipse", "observ", "日食對位", "把月亮，放到剛剛好的地方。"],
+  ["comet", "observ", "彗星彈弓", "借行星的力，甩出去。"],
 ];
