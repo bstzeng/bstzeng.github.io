@@ -579,4 +579,12 @@ export const GAMES = [
   ["bungee", "rush", "高空彈跳", "繩子差一公尺，差很多。"],
   ["wingsuit", "rush", "翼裝飛行", "貼著山壁，分數加倍。"],
   ["peloton", "rush", "公路車破風", "躲在後面，等最後一刻。"],
+  ["spell", "wizard", "畫符施法", "畫歪了，火球會變青蛙。"],
+  ["broomtest", "wizard", "掃帚考照", "請打方向燈，再起飛。"],
+  ["transfig", "wizard", "變形課", "變到一半，尾巴還在。"],
+  ["wandpick", "wizard", "魔杖選主人", "不是你挑魔杖，是魔杖挑你。"],
+  ["shearwolf", "monlife", "狼人剪毛", "約會前，月亮別出來。"],
+  ["zombiejob", "monlife", "殭屍上班族", "手掉了，快裝回去。"],
+  ["franken", "monlife", "科學怪人組裝", "照著圖紙，別裝反了。"],
+  ["mummywrap", "monlife", "木乃伊捲紙", "一圈一圈，不能漏。"],
 ];
