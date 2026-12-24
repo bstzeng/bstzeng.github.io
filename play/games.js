@@ -781,4 +781,12 @@ export const GAMES = [
   ["rummytile", "rummy", "數字磚拉密", "拆開桌面重新排列"],
   ["sevensx", "rummy", "排七", "從 7 往兩邊接龍"],
   ["escoba15", "rummy", "湊十五", "加起來剛好十五就收走"],
+  ["roulettex", "vegas", "輪盤", "小白球落在哪一格"],
+  ["crapsx", "vegas", "花旗骰", "過關線與點數"],
+  ["baccaratx", "vegas", "百家樂", "閒莊和，自動補牌"],
+  ["sicbox", "vegas", "骰寶", "買大小、猜總和、押圍骰"],
+  ["slotreel", "vegas2", "拉霸機", "五輪九線，鈴鐺免費轉"],
+  ["vidpoker", "vegas2", "電子撲克", "留好牌，換壞牌"],
+  ["bingonight", "vegas2", "賓果之夜", "蓋章連線，跟對手搶快"],
+  ["kenox", "vegas2", "基諾選號", "八十選八，開二十顆"],
 ];
