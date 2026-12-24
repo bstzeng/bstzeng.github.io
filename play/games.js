@@ -749,4 +749,12 @@ export const GAMES = [
   ["millnine", "boardw", "九子棋", "三顆連線就拿掉對手一顆"],
   ["tavla", "boardw", "雙陸棋", "擲骰子跑回家，踩落單的棋"],
   ["nimstone", "boardw", "拈石子", "拿到最後一顆的人輸"],
+  ["junglec", "boardt", "鬥獸棋", "大吃小，老鼠能吃大象"],
+  ["hexlink", "boardt", "六角連線棋", "把自己的兩條邊連起來"],
+  ["wallrun", "boardt", "圍牆競走", "走一步，或蓋一道牆擋人"],
+  ["foxgoose", "boardt", "狐狸與鵝", "選一邊：狐狸吃鵝，鵝圍狐狸"],
+  ["queens8", "chessq", "八皇后", "放滿皇后，誰也看不見誰"],
+  ["knighttour", "chessq", "騎士巡遊", "走日字，踩遍每一格"],
+  ["matein1", "chessq", "一步將死", "六十題，一步就要將死"],
+  ["lastpiece", "chessq", "吃到剩一子", "每步都要吃，剩最後一顆"],
 ];
