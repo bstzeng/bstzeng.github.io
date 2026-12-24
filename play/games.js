@@ -805,4 +805,12 @@ export const GAMES = [
   ["poemnext", "cnword", "詩詞接句", "唐詩宋詩接下一句"],
   ["typohunt", "cnword", "錯字偵探", "找出錯字，選對的字"],
   ["idiomchain", "cnword", "成語接龍闖關", "尾字接頭字一路接"],
+  ["bullscows", "codec", "幾A幾B", "四個數字，靠 A 和 B 推理"],
+  ["mastercode", "codec", "彩色密碼", "黑釘白釘，猜出彩珠順序"],
+  ["pegjump", "codec", "獨子跳棋", "一路跳到只剩一顆"],
+  ["waterjug", "codec", "水壺量水", "兩三個壺，量出剛好的水"],
+  ["magiccube", "cubec", "魔術方塊", "從三步還原到完全打亂"],
+  ["magicsq", "cubec", "魔方陣", "橫直斜加起來都一樣"],
+  ["pento", "cubec", "五格骨牌", "十二種形狀拼滿盒子"],
+  ["numtour", "cubec", "數字巡迴", "一格接一格，走遍全部"],
 ];
