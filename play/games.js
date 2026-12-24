@@ -539,4 +539,12 @@ export const GAMES = [
   ["sealcarve", "ink", "篆刻印章", "刻的時候，左右要相反。"],
   ["chunlian", "ink", "春聯攤", "上聯貼哪一邊？"],
   ["goldleaf", "ink", "描金箔", "屏住呼吸，描完這一圈。"],
+  ["flipbook", "anim", "翻頁動畫", "少一頁，就跳掉了。"],
+  ["claymation", "anim", "定格黏土", "動一點點，拍一張。"],
+  ["shadowplay", "anim", "皮影戲班", "燈一亮，牛皮也會打架。"],
+  ["lipsync", "anim", "對嘴配音", "嘴型對了，貓也會播新聞。"],
+  ["juggle", "circus", "拋接雜耍", "三顆不難，難的是第四顆。"],
+  ["trapeze", "circus", "空中飛人", "放手的時機，只有一瞬間。"],
+  ["tightrope", "circus", "走鋼索", "別往下看。"],
+  ["clowncar", "circus", "小丑車塞人", "擠一擠，還有位子！"],
 ];
