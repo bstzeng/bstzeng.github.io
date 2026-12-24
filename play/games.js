@@ -1029,4 +1029,12 @@ export const GAMES = [
   ["starbounce", "ninjac", "飛鏢彈牆", "飛鏢彈六次牆，打倒所有守衛"],
   ["stickyninja", "ninjac", "彈射忍者", "拉開放手，黏在牆上天花板上"],
   ["shadowclone", "ninjac", "影分身過關", "上一次的你，幫這一次踩機關"],
+  ["cityfare", "jobsc", "計程車接客", "滑好方向等路口，載客送客賺小費"],
+  ["pizzascoot", "jobsc", "送披薩機車", "邊騎邊丟，把披薩丟到亮燈的門口"],
+  ["windowwash", "jobsc", "擦玻璃工人", "抹泡沫、刮乾淨，一層一層往上"],
+  ["forklift", "jobsc", "倉庫堆高機", "進貨上架，照單子裝上卡車"],
+  ["farmrush", "farmc", "種菜收成", "澆水抓蟲收成，湊齊訂單賣好價"],
+  ["milkcow", "farmc", "擠牛奶", "左右輪流抓穩節奏，看到尾巴要停手"],
+  ["sheepshear", "farmc", "剪羊毛", "電剪推光光，太快會夾到"],
+  ["eggcatch", "farmc", "雞蛋接接樂", "四條滑道一個籃子，破三顆就結束"],
 ];
