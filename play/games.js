@@ -765,4 +765,12 @@ export const GAMES = [
   ["clocksol", "soli2", "時鐘牌", "翻到幾點就去幾點"],
   ["fortythief", "soli2", "四十大盜", "兩副牌的高難度接龍"],
   ["hilow", "soli2", "猜大小爬梯", "猜下一張大小，見好就收"],
+  ["heartsx", "trick", "紅心大戰", "躲開紅心和黑桃皇后"],
+  ["spadesx", "trick", "黑桃王", "兩人一隊，叫幾墩吃幾墩"],
+  ["ohtrick", "trick", "預言吃墩", "剛剛好命中才得分"],
+  ["minibridge", "trick", "迷你橋牌", "選合約，兩手牌一起打"],
+  ["colorcards", "cardp", "彩色出牌", "同色同數字，搶先出光"],
+  ["crazy8", "cardp", "瘋狂八點", "8 能變花色，三局定勝負"],
+  ["bluffcards", "cardp", "吹牛牌", "蓋著出牌，抓包或相信"],
+  ["fishcards", "cardp", "釣魚牌", "問牌、釣魚，湊滿四張一組"],
 ];
