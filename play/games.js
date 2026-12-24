@@ -1005,4 +1005,12 @@ export const GAMES = [
   ["pinpull", "gravity", "拔插銷滾球", "先染色再進桶，炸彈要避開"],
   ["drawsave", "gravity", "畫線救小雞", "一筆畫出牆，擋住蜜蜂八秒"],
   ["boxcross", "gravity", "疊箱過河", "把箱子丟進河裡，墊出一條路"],
+  ["beaddragon", "ballm", "彩珠長龍", "射珠子湊三顆，別讓珠龍滾進洞"],
+  ["spinmaze", "ballm", "轉盤迷宮", "轉動整個圓迷宮，讓鋼珠滾出來"],
+  ["springball", "ballm", "鋼珠跳台", "按住蓄力，一台一台跳過去"],
+  ["rollball", "ballm", "平衡球", "3D 窄橋、蹺蹺板、擺錘，滾到終點"],
+  ["snakeduel", "snakec", "雙人貪食蛇", "兩條蛇搶果子圍堵，可面對面玩"],
+  ["slither", "snakec", "大蛇吃小蛇", "十六條蛇搶光點，加速切到前面"],
+  ["climbsnake", "snakec", "爬牆小蛇", "會往下掉的蛇，用身體當樓梯"],
+  ["numsnake", "snakec", "數字蛇", "吃球變長，挑小的數字磚撞過去"],
 ];
