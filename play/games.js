@@ -403,4 +403,12 @@ export const GAMES = [
   ["squeeze", "scooter", "停車格挪車", "明明就還塞得下一台。"],
   ["rainride", "scooter", "雨衣騎士", "下雨天，最怕旁邊那台公車。"],
   ["stackrun", "scooter", "外送疊單", "先拿哪家，先送哪戶？"],
+  ["nightcash", "cvs", "大夜班收銀", "凌晨三點，什麼客人都有。"],
+  ["restock", "cvs", "補貨先進先出", "快過期的，放前面。"],
+  ["parcel", "cvs", "包裹取貨", "手機末三碼？"],
+  ["coffee3", "cvs", "咖啡集點", "一個人，三台機器。"],
+  ["techno", "temple", "電音三太子", "看一遍，跳一遍。"],
+  ["bajia", "temple", "八家將步法", "左腳、右腳，踏準七星。"],
+  ["qianggu", "temple", "搶孤", "抹了牛油的柱子，爬！"],
+  ["handan", "temple", "炸寒單", "鞭炮如雨，屹立不搖。"],
 ];
