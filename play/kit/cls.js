@@ -1,5 +1,5 @@
 // 經典遊戲共用：fit 棋盤版面、swiper 滑動方向（0右1下2左3上）、brick 立體方塊、ab 對弈搜尋
-import { rr, shade } from "./kit.js";
+import { rr, shade, hexN } from "./kit.js";
 export const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], KD = { ArrowRight: 0, ArrowDown: 1, ArrowLeft: 2, ArrowUp: 3, KeyD: 0, KeyS: 1, KeyA: 2, KeyW: 3 };
 /** 把 C×R 格放進畫面；b=直式底部保留 px，bl=橫式底部，lt/rt=橫式左右保留比例，t=上方留白 */
 export const fit = (g, C, R, { b = 0, bl = 0, rt = 0, lt = 0, pad = 10, t = 6 } = {}) => { const l = g.w > g.h, H = g.h - g.top - t - pad - (l ? bl : b), W = g.w * (l ? 1 - rt - lt : 1) - pad * 2, z = Math.min(W / C, H / R); return { l, z, C, R, x: (l ? g.w * lt : 0) + pad + (W - z * C) / 2, y: g.top + t + (H - z * R) / 2, w: z * C, h: z * R }; };
@@ -15,6 +15,6 @@ export function pad(g, L, fn, o = {}) {
   return { h: 118, on: B, down(p) { for (let i = 0; i < L.length; i++) { const [x, y, r] = at(i); if (Math.hypot(p.x - x, p.y - y) < r + 12) { B[i] = p; buzz(8); fn(i, 1); return; } } if (o.right && p.x > g.w * .55) { B[0] = p; fn(0, 1); return; } J.down(p); }, up(p) { const i = B.indexOf(p); if (i >= 0) { B[i] = null; fn(i, 0); } else J.up(p); }, clear() { J.clear(); B.fill(null); }, key(k, d) { const i = K.indexOf(k); if (i >= 0 && i < L.length) { B[i] = d ? {} : null; fn(i, d ? 1 : 0); } else J.key(k, d); }, get v() { return this.f || J.v; }, /** 四方向：-1 無 */ get d4() { const [x, y] = this.v; if (Math.hypot(x, y) < .3) return -1; return Math.abs(x) > Math.abs(y) ? (x > 0 ? 0 : 2) : (y > 0 ? 1 : 3); },
     draw(c, col = "255,255,255") { J.draw(c, col); L.forEach((s, i) => { const [x, y, r] = at(i); circ(c, x, y, r); c.fillStyle = `rgba(${col},${B[i] ? .5 : .2})`; c.fill(); c.strokeStyle = `rgba(${col},.55)`; c.lineWidth = 2.5; c.stroke(); text(c, s, x, y + 1, s.length > 1 ? 17 : 24, `rgba(${col},.95)`); }); if (!g._pd && g.time < 4) { const x = 74, y = g.h - (g.w > g.h ? 62 : 72); circ(c, x, y, 40); c.strokeStyle = `rgba(${col},.35)`; c.lineWidth = 2.5; c.stroke(); circ(c, x + Math.sin(g.t * 3) * 14, y, 17); c.fillStyle = `rgba(${col},.35)`; c.fill(); } } };
 }
-export const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join()})`; };
+export const mix = (a, b, t) => { const p = (h) => { const n = hexN(h); return [n >> 16, (n >> 8) & 255, n & 255]; }; const x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join()})`; };
 export function glow(c, x, y, r, col) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, col.replace(/[\d.]+\)$/, "0)")); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
 export function sun(c, x, y, r, col = "#ffe08a") { c.globalAlpha *= .25; c.fillStyle = col; c.beginPath(); c.arc(x, y, r * 1.5, 0, 7); c.fill(); c.globalAlpha *= 4; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
