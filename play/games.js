@@ -443,4 +443,12 @@ export const GAMES = [
   ["mayaball", "ruins", "瑪雅球賽", "只能用屁股頂球。"],
   ["angkor", "ruins", "吳哥藤蔓", "樹根要斷，石佛要留。"],
   ["solstice", "ruins", "巨石陣日出", "四千年前就算好的光。"],
+  ["longship", "viking", "長船划槳", "咚！咚！左右一起划。"],
+  ["shieldwall", "viking", "盾牆", "舉盾！別讓牆破了。"],
+  ["runecast", "viking", "盧恩石占卜", "三顆一樣，命運開口。"],
+  ["axethrow", "viking", "斧頭飛擲", "轉幾圈，才會剛好釘住？"],
+  ["camel", "silk", "駱駝商隊", "水比黃金貴。"],
+  ["spice", "silk", "香料市集", "先轉身走，他就降價了。"],
+  ["oasis", "silk", "沙漠尋井", "沙子會告訴你還有幾步。"],
+  ["silk", "silk", "絲綢鑑定", "用手指摸出真假。"],
 ];
