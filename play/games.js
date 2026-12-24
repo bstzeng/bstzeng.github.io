@@ -587,4 +587,12 @@ export const GAMES = [
   ["zombiejob", "monlife", "殭屍上班族", "手掉了，快裝回去。"],
   ["franken", "monlife", "科學怪人組裝", "照著圖紙，別裝反了。"],
   ["mummywrap", "monlife", "木乃伊捲紙", "一圈一圈，不能漏。"],
+  ["hauntcam", "ghost", "鬧鬼監視器", "那張椅子，剛剛在那嗎？"],
+  ["ghosttaxi", "ghost", "陰陽眼計程車", "先看看他有沒有腳。"],
+  ["exorcise", "ghost", "驅魔符陣", "這張貼下去，退三尺。"],
+  ["dollmove", "ghost", "娃娃移動了", "不看它，它就過來。"],
+  ["pighouse", "tale", "三隻小豬建商", "這次別再用稻草了。"],
+  ["redhood", "tale", "小紅帽反跟蹤", "大野狼，我看到你了。"],
+  ["cindy", "tale", "灰姑娘倒數", "十二點前，全部做完。"],
+  ["rapunzel", "tale", "長髮公主放髮", "先看清楚，是不是巫婆。"],
 ];
