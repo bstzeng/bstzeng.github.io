@@ -949,4 +949,12 @@ export const GAMES = [
   ["aimtrain", "reflex", "準星訓練", "點得準，點得快"],
   ["bulletdodge", "reflex", "閃避子彈", "小小一個點，躲大片彈幕"],
   ["lasergrid", "reflex", "雷射陣", "地板先紅，雷射就到"],
+  ["icericochet", "icec", "冰面滑行", "一推就滑到底，借同伴當煞車"],
+  ["keydoor", "icec", "鑰匙與門", "一把鑰匙開一扇門，開錯就沒了"],
+  ["portalgrid", "icec", "傳送方格", "每塊地板只能踩一次"],
+  ["pressplate", "icec", "壓力板", "箱子壓住機關，門才會開"],
+  ["buzzwire", "bomber", "電流急急棒", "手不能抖，碰到邊就電"],
+  ["needlethread", "bomber", "穿針引線", "按住往上，放開往下"],
+  ["wireloop", "bomber", "鐵絲過關", "圓環套著鐵絲，跟著它彎"],
+  ["metaldetect", "bomber", "金屬探測", "嗶嗶嗶越急，寶物就越近"],
 ];
