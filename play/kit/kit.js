@@ -88,7 +88,9 @@ export function text(c, s, x, y, size, color = "#fff", { align = "center", base 
   c.fillStyle = color; c.fillText(s, x, y);
 }
 export function emoji(c, s, x, y, size, rot = 0) { c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#000"; c.fillText(s, 0, size * .06); c.restore(); }
-export function shade(hex, k) { const n = parseInt(hex.slice(1), 16); const f = (v) => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+/** 色碼轉數字：#rgb、#rrggbb、rgb() 都吃 */
+export function hexN(h) { if (h[0] !== "#") { const m = h.match(/\d+/g); return m ? (+m[0] << 16) | (+m[1] << 8) | +m[2] : 0; } return parseInt(h.length === 4 ? h[1] + h[1] + h[2] + h[2] + h[3] + h[3] : h.slice(1, 7), 16); }
+export function shade(hex, k) { const n = hexN(hex); const f = (v) => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
 export class FX {
   constructor() { this.p = []; this.t = []; this.shake = 0; }
   burst(x, y, color, n = 14, { sp = 240, life = .6, size = 5, g = 500, shape = "c", up = 0 } = {}) { for (let i = 0; i < n && this.p.length < 420; i++) { const a = rnd(TAU), s = rnd(.25, 1) * sp; this.p.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - up, l: life * rnd(.6, 1), m: life, s: size * rnd(.5, 1.2), c: Array.isArray(color) ? pick(color) : color, g, shape, r: rnd(TAU), vr: rnd(-9, 9) }); } }

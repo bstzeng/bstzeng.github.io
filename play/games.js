@@ -893,4 +893,12 @@ export const GAMES = [
   ["minetycoon", "idlec", "礦工升級", "礦坑、電梯、推車，抓出瓶頸"],
   ["pixelpet", "idlec", "電子寵物", "孵一顆蛋，陪它長大"],
   ["fishpond", "idlec", "魚塘養成", "餵飽、長大、賣出，趕鯊魚"],
+  ["horsetrack", "racing2", "賽馬場", "留一口氣，最後兩百公尺見真章"],
+  ["dogtrack", "racing2", "賽狗跑道", "看狀況押一注，機械兔開跑"],
+  ["turtlestack", "racing2", "烏龜賽跑", "疊在龜背上，躺著也會贏"],
+  ["marblerace", "racing2", "彈珠賽跑", "八顆彈珠，一路滾到底"],
+  ["burgerline", "cookc", "漢堡排隊", "煎肉、疊料、出餐"],
+  ["sukiyaki", "cookc", "壽喜燒桌", "火候剛剛好，才是壽喜燒"],
+  ["conetower", "cookc", "冰淇淋塔", "一球一球往上疊，別倒"],
+  ["pizzaphone", "cookc", "披薩外送", "塗醬、撒料、看爐火"],
 ];
