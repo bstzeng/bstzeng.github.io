@@ -933,4 +933,12 @@ export const GAMES = [
   ["timestable", "arith", "九九乘法", "圈一塊地，長乘寬"],
   ["fracpizza", "arith", "分數披薩", "切幾塊、給幾片"],
   ["clockread", "arith", "時鐘認讀", "撥針或看針，幾點幾分"],
+  ["notiles", "pianoc", "別踩白塊", "只踩黑的，踩出一首名曲"],
+  ["dancepad", "pianoc", "跳舞機", "箭頭到線上，腳就踩下去"],
+  ["strumalong", "pianoc", "吉他和弦", "按和弦、刷琴弦，幫歌伴奏"],
+  ["rhythmcafe", "pianoc", "節奏小館", "客人敲什麼，你就切什麼"],
+  ["pianofollow", "bandc", "鋼琴跟彈", "它會等你，慢慢彈完一首"],
+  ["drumkit", "bandc", "鼓組節拍", "六段節奏，從入門到獨奏"],
+  ["xylotap", "bandc", "木琴敲敲", "小球落下那刻，敲那一片"],
+  ["handbells", "bandc", "手鐘合奏", "管好自己的鐘，合成一首歌"],
 ];
