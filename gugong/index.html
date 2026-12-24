@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>故宮 3D 導覽｜走進紫禁城每一間房</title>
+<meta name="description" content="以實測輪廓重建的北京故宮 3D 導覽：一千多座殿宇房舍都能走進去，附小地圖、逐殿解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#2a1512">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="故宮 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<div id="fade"></div>
+
+<header id="top" hidden>
+  <a class="ib" href="../" aria-label="回首頁"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div id="loc" role="status" aria-live="polite"><b id="locB"></b><span id="locS"></span></div>
+</header>
+<button id="mini" hidden aria-label="開啟地圖"><canvas id="miniC" width="260" height="260"></canvas><i>北</i></button>
+<nav id="tools" hidden>
+  <button id="bGuide"><svg viewBox="0 0 24 24"><path d="M6 21V3l12 4-12 5"/></svg><span>導覽</span></button>
+  <button id="bList"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>名錄</span></button>
+  <button id="bSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>設定</span></button>
+</nav>
+<button id="ahead" hidden></button>
+<div id="stick" hidden aria-hidden="true"><i></i></div>
+
+<section id="card" hidden aria-live="polite">
+  <button class="x" id="cardX" aria-label="關閉解說">×</button>
+  <h2 id="cardT"></h2><p class="tag" id="cardG"></p>
+  <div id="cardP"></div>
+  <button class="more" id="cardM">閱讀全文</button>
+</section>
+
+<section id="guide" hidden>
+  <div class="gh"><span id="gN"></span><b id="gT"></b><button class="x" id="gX" aria-label="結束導覽">×</button></div>
+  <p id="gP"></p>
+  <div class="gb"><i id="gBar"></i></div>
+  <div class="gc">
+    <button id="gPrev" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg></button>
+    <button id="gPlay" class="pri" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <button id="gNext" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button>
+    <button id="gSkip" hidden>直接到</button><button id="gRate">1×</button>
+  </div>
+</section>
+
+<section id="sheet" class="full" hidden role="dialog" aria-label="地圖與名錄">
+  <div class="sh"><div class="tabs"><button data-t="map">地圖</button><button data-t="list">名錄</button><button data-t="guide">導覽路線</button><button data-t="set">設定</button></div><button class="x" id="sheetX" aria-label="關閉">×</button></div>
+  <div class="pane" id="pMap"><canvas id="mapC"></canvas><div class="mz"><button id="mIn" aria-label="放大">＋</button><button id="mOut" aria-label="縮小">－</button><button id="mMe">我的位置</button></div><div id="mSel" hidden></div></div>
+  <div class="pane" id="pList"><input id="q" type="search" placeholder="搜尋殿名，例如：三希堂、儲秀宮" aria-label="搜尋"><div id="list"></div></div>
+  <div class="pane" id="pGuide"></div>
+  <div class="pane" id="pSet"></div>
+</section>
+
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">紫禁城 · 3D 實境導覽</p>
+    <h1>故宮</h1>
+    <p class="ld">從午門走到神武門，一千一百多座殿宇、房舍、宮門，每一間都能推門進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在搬運磚瓦…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>建築的位置、長寬取自開放地圖的實際輪廓；屋頂、開間、瓦色、匾額逐一對照故宮博物院官方網站的建築說明，太和殿、乾清宮等主要殿宇再對照官方照片調整。許多院落至今未對外開放，沒有公開照片可以核對，這些房間的室內是依同類建築推想的，畫面上會標示「推想陳設」。宮門與器物細節為簡化的示意。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"../../lib/three.module.min.js","three/addons/":"../../lib/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three'; import { loadTextures, U } from '../js/mat.js'; import * as W from '../js/world.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .95; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; document.body.append(r.domElement);
+const cam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .2, 2600); const T = {}; const tk = (k, t) => T[k] = Math.round(performance.now() - t);
+let t = performance.now(); await loadTextures(false, () => { }); tk('tex', t); t = performance.now(); W.initNav(); tk('nav', t); t = performance.now(); W.initWorld(); W.initLight(r, 2048); W.buildGround(); W.buildBackdrop(); tk('init', t); t = performance.now(); await W.buildFar(() => { }); tk('far', t);
+let tris = 0; for (const c of W.chunks) tris += c.far.geometry.index.count / 3; T.farTris = tris; T.chunks = W.chunks.length;
+window.shot = (x, y, z, tx, ty, tz, e = .95, fov = 60) => { cam.fov = fov; cam.updateProjectionMatrix(); cam.position.set(x, y, z); cam.lookAt(tx, ty, tz); let n = 0, t = performance.now(); while (W.stream(x, z, 50) && n++ < 400); W.sun.position.set(x, 0, z).addScaledVector(W.sunDir, 150); W.sun.target.position.set(x, 0, z); W.sun.target.updateMatrixWorld(); r.toneMappingExposure = e; r.render(W.scene, cam); return { ms: Math.round(performance.now() - t), calls: r.info.render.calls, tris: r.info.render.triangles }; };
+window.W = W; window.T = T; window.ready = 1;
+</script>
+<script type=module>
+import * as W from '../js/world.js'; import { Geo } from '../js/geo.js'; import { furnish } from '../js/interior.js'; import { dims } from '../js/hall.js';
+window.rm = (n) => { const b = typeof n == 'number' ? W.B[n] : W.byName[n]; for (const o of [...W.rooms.values()]) W.dropRoom(o); W.loadRoom(b); W.streamSigns(b.x, b.z); return b; };
+import { U } from '../js/mat.js';
+window.inside = (n, u, v, tu, tv, h = 1.65, th = 1.7, fov = 75, e = 1.5) => { const b = rm(n), d = dims(b), c = Math.cos(d.yaw), s = Math.sin(d.yaw), P = (x, z) => [b.x + c * x + s * z, b.z - s * x + c * z]; const p = P(u * d.hw, v * d.hd), q = P(tu * d.hw, tv * d.hd), y = b.by + d.hb; U.uLamp.value.set((p[0] + q[0]) / 2, y + d.hc * .75, (p[1] + q[1]) / 2); U.uLampI.value = 1.6; const r = shot(p[0], y + h, p[1], q[0], y + th, q[1], e, fov); U.uLampI.value = 0; return { ...r, hw: d.hw, hd: d.hd }; };
+window.allRooms = () => { const g = new Geo(1 << 15), er = [], big = []; let t = performance.now(), T = 0; for (const b of W.B) { g.n = g.i = 0; g.st.length = 0; g.reset(); try { const K = furnish(g, b); if (g.st.length) er.push(b.n + ' 未收合'); let nan = 0; for (let i = 0; i < g.n * 3; i++) if (!(Math.abs(g.P[i]) < 5000)) nan++; if (nan) er.push(b.n + ' ' + b.kind + ' NaN' + nan); T += g.i / 3; big.push([g.i / 3, b.n]); } catch (e) { er.push(b.n + ' ' + b.kind + ' ' + e.message + e.stack.split('\n')[1]); g.st.length = 0; } } big.sort((a, b) => b[0] - a[0]); return { ms: performance.now() - t, er: er.slice(0, 20), ne: er.length, T, big: big.slice(0, 8) }; };
+</script>
