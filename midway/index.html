@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>中途島號航空母艦 3D 導覽｜走進一千六百多個艙室</title>
+<meta name="description" content="中途島號航空母艦 3D 導覽：依 1987 年美國海軍總布置圖重建，飛行甲板、艦橋、機庫、待命室、餐廳、住艙、鍋爐與主機艙，一千六百多個艙室都走得進去，還能看飛機彈射起飛與降落。附各層甲板地圖、逐艙解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#16232e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #16232e; --red: #1f5f8a; --paper: #f4f7f9; --mute: #5a6b78; --btn: #dbe5ec; --lite: #ffffff; --hi: #f0c454; --bg: #16232e; --on: #f4f8fb; --txt: #d8e4ec; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="中途島號 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">航行中的 1987 年 · 3D 實境導覽</p>
+    <h1>中途島號航空母艦</h1>
+    <p class="ld">站上飛行甲板看戰機彈射升空，爬上艦橋，再一路走到水線下的鍋爐艙。十層甲板加五層艦島，一千六百多個艙室都走得進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在升火待發…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>平面依美國海軍一九八七年的《USS Midway（CV-41）總布置圖冊》逐艙輸入：艙室位置、大小、名稱和門牌都從圖上來，連飛行甲板、彈射器、攔阻索、三座升降機的位置也是。</p><p>飛機、待命室座椅、三層床、藍白格地板、艦橋的顏色與設備，是對照現在博物館的照片做的。</p><p>圖上看不清楚的地方是推定：部分艙門和梯子的位置、每間房裡的擺設。水線以下的艙實際上多半要從上面的艙口下去，這裡為了好走，在隔壁之間開了門。彈藥只有外形示意。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
