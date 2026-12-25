@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>羅浮宮 3D 導覽｜從玻璃金字塔走進四百間展廳</title>
+<meta name="description" content="羅浮宮 3D 導覽：從玻璃金字塔走進德農、敘利、黎塞留三館，五個樓層、四百多間展廳都走得進去。附樓層地圖、逐室解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#232a38">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #1f2430; --red: #8c2f2b; --paper: #f8f5ee; --mute: #69645a; --btn: #e8e2d5; --lite: #ffffff; --hi: #e6c27a; --bg: #1f2430; --on: #fdfbf5; --txt: #ece8de; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="羅浮宮 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">法國巴黎 · 3D 實境導覽</p>
+    <h1>羅浮宮</h1>
+    <p class="ld">從玻璃金字塔下樓，走進德農、敘利、黎塞留三館。中世紀護城河、勝利女神階梯、蒙娜麗莎展廳、大長廊到拿破崙三世套房，都能親自走一遍。</p>
+    <div id="load"><i></i></div><p id="loadT">正在搬石頭、裝玻璃…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>展區外形、樓層與每一間的門牌、名稱，依羅浮宮官方樓層圖和官方房間名稱。官方圖沒有畫出室內隔牆，所以區內每一間的牆和門，是依門牌順序推定的，尺寸和實際會有出入。</p><p>有名的空間對照照片重建：玻璃金字塔、拿破崙大廳、勝利女神階梯、蒙娜麗莎廳、大長廊、阿波羅長廊、拿破崙三世套房、雕塑中庭、中世紀城壕等。</p><p>牆上標示為公版照片的畫是真實作品，位置以門牌為準，部分不出名的畫尺寸是概略值。其餘牆面掛的是示意畫，雕像與展櫃裡的展品也都是示意造型。館藏常會換展，請以現場為準。辦公區和裝飾藝術博物館沒有做進來。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
