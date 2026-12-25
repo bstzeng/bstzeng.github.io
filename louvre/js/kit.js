@@ -16,7 +16,7 @@ const wrap = (m, k, u) => { const f = m.onBeforeCompile; m.onBeforeCompile = s =
 const macro = { water: [T.water], macro: [T.grass, T.asph, T.pave, T.cast, T.limeF], macroBy: T.plast };
 export const mat = wrap(makeMaterial({ ...macro, frag }), 'a'), matF = wrap(makeMaterial({ ...macro, frag }, { depthTest: false, depthWrite: false }), 'f');
 export const matD = wrap(makeMaterial({ frag: `if((gLay==${T.leaf}.||gLay==${T.rail}.||gLay==${T.balu}.||gLay==${T.giltO}.)&&dot(tc.rgb,vec3(1.))<.2) discard; if(gLay==${T.win}.&&tc.b>.9) discard;` + frag }, { side: THREE.DoubleSide }), 'd');
-export const matG = wrap(makeMaterial({ frag: 'gEm=vec3(1.,.78,.45)*uNt*.55*(1.-gInd);' }, { side: THREE.DoubleSide, transparent: true, opacity: .16, depthWrite: false, envMapIntensity: 1.5, roughness: .1 }), 'g');
+export const matG = wrap(makeMaterial({ frag: 'gEm=vec3(1.,.78,.45)*uNt*2.4*(1.-gInd);' }, { side: THREE.DoubleSide, transparent: true, opacity: .16, depthWrite: false, envMapIntensity: 1.5, roughness: .1 }), 'g');
 // 畫作：每張圖集一個材質，光照與室內材質相同
 export const matArt = tex => wrap(makeMaterial({ frag: 'tx=texture2D(uArt,vU).rgb; tx=tx*tx*(tx*.305+.695); nm=vec3(.5,.5,0.);' }), 'p', { uArt: { value: tex } });
 export const to = (g, fn) => { const o = K.g; if (!g) return; for (const k of ['ox', 'oy', 'oz', 'c', 's', 'sc', 'ind']) g[k] = o[k]; K.g = g; fn(g); K.g = o; };
