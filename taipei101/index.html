@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>台北 101 3D 導覽｜從地下五樓走到塔冠</title>
+<meta name="description" content="台北 101 3D 導覽：走進大廳與購物中心，搭 37 秒的高速電梯上觀景台，看 660 公噸的風阻尼球在颱風天擺動，再登上 460 公尺的塔冠步道。101 個樓層都走得進去，附樓層地圖、逐處解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#12302f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #12302f; --red: #b8651a; --paper: #f5f7f3; --mute: #5a6b68; --btn: #dfe8e3; --lite: #ffffff; --hi: #ffd27a; --bg: #12302f; --on: #fbfdf9; --txt: #e2eeea; }
+#ev button { font: inherit; cursor: pointer; } #evB { position: fixed; right: calc(14px + env(safe-area-inset-right)); bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 6; min-width: 92px; height: 56px; border: 0; border-radius: 28px; background: var(--red); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 18px; box-shadow: 0 4px 16px rgba(0,0,0,.35); } body.ride #stick, body.ride #evB { display: none; } #evB[hidden], #evP[hidden], #evR[hidden] { display: none; } #evB svg { width: 24px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#evP { position: fixed; z-index: 40; inset: auto 0 0 0; max-height: 78vh; max-height: 78dvh; background: var(--paper); color: var(--ink); border-radius: 18px 18px 0 0; padding: 14px 16px calc(12px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; box-shadow: 0 -8px 40px rgba(0,0,0,.45); } #evP header { display: flex; justify-content: space-between; align-items: center; font-size: 20px; } #evX { width: 44px; height: 44px; border: 0; background: none; font-size: 28px; color: inherit; } #evL { overflow-y: auto; -webkit-overflow-scrolling: touch; } #evL h3 { font-size: 15px; margin: 12px 0 6px; color: var(--mute); } #evL div { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; } #evL button { min-height: 52px; border: 1px solid #b9c8c2; border-radius: 10px; background: #fff; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px; line-height: 1.15; } #evL b { font-size: 18px; } #evL small { font-size: 12px; color: var(--mute); } #evL .on { background: var(--ink); color: #fff; } #evL .on small { color: #cfe0da; } #evP p { font-size: 13px; color: var(--mute); margin: 10px 0 0; }
+#evR { position: fixed; z-index: 7; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(340px, calc(100vw - 32px)); background: rgba(10,26,26,.88); color: #fff; border-radius: 16px; padding: 14px 18px; text-align: center; box-sizing: border-box; } #evR b { display: block; font-size: 34px; font-variant-numeric: tabular-nums; } #evR span { font-size: 15px; font-variant-numeric: tabular-nums; } #evR i { display: block; height: 5px; background: rgba(255,255,255,.2); border-radius: 3px; margin: 10px 0; overflow: hidden; } #evR u { display: block; height: 100%; width: 0; background: var(--hi); } #evR button { min-height: 44px; padding: 0 22px; border: 1px solid rgba(255,255,255,.5); border-radius: 22px; background: none; color: #fff; }
+@media (min-width: 760px) { #evP { inset: auto 24px 24px auto; width: 430px; border-radius: 18px; } }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="台北 101 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">台北信義 · 3D 實境導覽</p>
+    <h1>台北 101</h1>
+    <p class="ld">從地下五樓走到 460 公尺高的塔冠步道。搭 37 秒的高速電梯，看 660 公噸的阻尼球在颱風天擺起來。</p>
+    <div id="load"><i></i></div><p id="loadT">正在裝玻璃帷幕…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>上下樓</b>走進電梯廳，按右下角「電梯」選樓層</li></ul>
+    <details><summary>關於這個重建</summary><p>大樓外形、樓層高度、阻尼球、觀景台和廣場，依立面圖、公開數據與現場照片整理。地下五層到 101 樓都走得進去。</p><p>辦公樓層和購物中心沒有公開的完整平面圖，隔間、店家與家具都是示意，解說裡會註明。周邊街區依照片與概略位置重建。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
