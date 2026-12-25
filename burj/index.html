@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>哈里發塔 3D 導覽｜828 公尺，從噴泉走到雲上</title>
+<meta name="description" content="哈里發塔 3D 導覽：從杜拜噴泉走進世界最高樓，搭電梯或爬樓梯到 163 層樓的任何一層，站上 124、148 樓的戶外露台，還能空拍繞塔飛行。附樓層地圖、逐室解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#141c24">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #1c2630; --red: #a0542c; --paper: #f8f4ec; --mute: #5e6872; --btn: #e6dfd0; --lite: #fffdf8; --line: #d4cab4; --gold: #d0a060; --hi: #ffdca0; --bg: #141c24; --on: #fffaf0; --txt: #e8e4da; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="哈里發塔 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">阿聯杜拜 · 3D 實境導覽</p>
+    <h1>哈里發塔</h1>
+    <p class="ld">從湖邊的噴泉走進大廳，搭電梯到 163 層樓的任何一層，推開玻璃門站上 452 公尺和 555 公尺高的戶外露台。也可以空拍，繞著 828 公尺的塔往上飛。</p>
+    <div id="load"><i></i></div><p id="loadT">正在灌混凝土、裝玻璃帷幕…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>樓層</b>在電梯旁按「電梯」，選要去的樓層</li><li><b>空拍</b>按「空拍」升空，搖桿前後飛、左右轉</li></ul>
+    <details><summary>關於這個重建</summary><p>總高、觀景台高度、各樓層的用途、Y 字形平面、從核心到翼尖的長度，都依公開資料重建。24 次退縮的樓層位置和每翼寬度沒有公布完整的圖，是對照照片推定的。</p><p>124、125、148 樓的觀景台和露台，對照維基共享資源的照片做：紅銅色鱗片天花板、木地板露台、弧形白沙發和深色花地毯。</p><p>飯店、住宅、辦公和設備樓層沒有公開的平面圖，隔間和家具是示意。154 樓以上只有工作人員能去，內部也是示意。</p><p>窗外的杜拜依地圖放上湖、購物中心、謝赫札伊德路和幾棟知名高樓，其他房子是示意。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

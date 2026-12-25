@@ -1,0 +1,7 @@
+import { layers } from '../../lib/tour/kx.js';
+// 貼圖層：名稱、每重複一次的公尺數、粗糙度、來源
+const TAB = `plain 1 .75 whitehouse:plain|plast 3 .85 whitehouse:plast|bkG 1 .28 new|bkM 1 .45 new|hexC 2.6 .4 new|persi 2.6 .95 new|arab 1.5 .5 new|armW 2.4 .4 new|deckW 1.1 .7 new|sandD 60 .97 new|dubL 200 .95 new|dubB 26 .85 new|dubW 27 .8 new|dubG 26 .3 new|dubV 16 .9 new|pavB 3.2 .7 new|poolT 1.6 .12 new
+scrT 1 .35 new|expB 1 .6 new|sgK 1 .6 new|city 14 .85 taipei101:cityA|cityB 14 .4 taipei101:cityB|roofB 6 .9 taipei101:roofB|conc 4 .9 taipei101:conc|gran 2.4 .5 whitehouse:conc|marb 2.4 .22 whitehouse:marb|marbF 2.4 .2 taipei101:marbF|tile 1.2 .3 whitehouse:tile|wood 1.2 .4 louvre:wood|mahog 1.2 .35 taipei101:woodP|panel 1.1 .45 whitehouse:panel|parq 2 .38 louvre:parqS|carp 2.4 .95 taipei101:carp
+fab 1 .95 taipei101:fab|leath .8 .5 whitehouse:leather|files 1 .5 president:files|book 1.1 .8 taipei101:book|scr 1 .35 taipei101:scr|steel 1 .4 taipei101:steel|louv 1 .6 taipei101:louv|perf 2.4 .6 taipei101:perf|ceil 2.4 .85 taipei101:ceil|asph 5 .92 president:asph|leaf 1 .9 louvre:leaf|palmL 1 .8 president:palmL|bark 1.2 .95 whitehouse:bark|flower 1 .9 whitehouse:flower|water 60 .06 louvre:water
+grass 5 .95 louvre:grass|gilt 1 .34 louvre:gilt|lamp 1 .4 louvre:lamp|mirr 1 .08 louvre:mirr|bron 1.4 .35 louvre:bron|rail 1.2 .5 louvre:rail|rugB 1 .95 whitehouse:rugB|swb 1 .5 midway:swb|kitch 1.6 .35 whitehouse:kitch|doorM 1 .4 whitehouse:doorM|crate 1 .8 whitehouse:wood`;
+export const { NAMES, ROUGH } = layers(TAB);
