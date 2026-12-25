@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>帝國大廈 3D 導覽｜102 層樓，一樓一樓走進去</title>
+<meta name="description" content="帝國大廈 3D 導覽：從第五大道走進裝飾藝術大廳，搭電梯或爬樓梯到 102 層樓的任何一層，在 86 樓露台看曼哈頓，還能空拍飛行、切換現在與 1931 年。附樓層地圖、逐室解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#1c1a18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #26201a; --red: #8a5a1c; --paper: #f8f4ea; --mute: #6e6250; --btn: #e8dfca; --lite: #fffdf8; --line: #d8ccb0; --gold: #c89a48; --hi: #ffd890; --bg: #1c1a18; --on: #fffaf0; --txt: #efe6d2; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="帝國大廈 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">美國紐約 · 3D 實境導覽</p>
+    <h1>帝國大廈</h1>
+    <p class="ld">從第五大道走進三層樓高的裝飾藝術大廳，搭電梯到 102 層樓的任何一層，推開 86 樓的門站上露台。也可以空拍繞著大樓飛，或切回 1931 年剛落成的樣子。</p>
+    <div id="load"><i></i></div><p id="loadT">正在架鋼骨、砌石灰岩…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>樓層</b>在電梯旁按「電梯」，選要去的樓層</li><li><b>空拍</b>按「空拍」升空，搖桿前後飛、左右轉</li></ul>
+    <details><summary>關於這個重建</summary><p>大樓的退縮位置、每一面有幾排窗、一樓大廳和走廊的配置，都依紐約市地標保存委員會 1981 年的兩份指定報告重建。報告寫的是柱距數量，換算成公尺是推定的。</p><p>大廳浮雕、金箔天花板、電梯門、徽章、鋁橋對照報告和維基共享資源的照片。八大奇蹟玻璃畫的圖樣是自己重畫的。</p><p>辦公樓層沒有公開的平面圖。每一層的電梯、樓梯位置和外形照資料做，辦公室的隔間、家具和商店是示意。二樓展館和 80 樓展場依公開報導重建，隔間是示意。</p><p>窗外的曼哈頓以真實的大道和街道排列，知名高樓放在實際的街口，其他房子是示意。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
