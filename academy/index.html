@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>星燭魔法學院 3D 導覽｜走進城堡，騎掃帚飛越整座學院</title>
+<meta name="description" content="原創的魔法學院 3D 導覽：走進百燈廳、煉藥教室、三十公尺高的書塔和三座學舍，逛霧鈴鎮的十家店，還能從任何空地騎上掃帚，飛過湖面、浮空島與睡著的龍。附全區地圖、逐室解說與自動導遊路線，順便認識傅科擺、菲涅耳透鏡等真實科學。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#141a30">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #231f38; --red: #6a3a8a; --paper: #f8f3e6; --mute: #625e74; --btn: #e8dfc8; --lite: #fffcf2; --line: #d8caa6; --gold: #c89a40; --hi: #ffe0a0; --bg: #141a30; --on: #fffaf0; --txt: #e6e4ee; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="星燭魔法學院 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">原創魔法學院 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">星燭<wbr>魔法學院</h1>
+    <p class="ld">走過石橋，進到一座蓋在斷崖上的魔法學校。看百燈廳裡的燈樹、地窖的煉藥教室、三十公尺高的書塔，再到山腳的霧鈴鎮逛街。想看全景，就騎上掃帚飛過湖面和浮空島，想在哪裡降落都可以。</p>
+    <div id="load"><i></i></div><p id="loadT">正在點亮燈樹上的每一盞燈…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>掃帚</b>按「掃帚」起飛，搖桿前後飛、左右轉，再按一次降落</li><li><b>地圖</b>點小地圖看整座學院，也能直接前往</li></ul>
+    <details><summary>關於這座學院</summary><p>星燭魔法學院是為這個導覽原創的地方。校名、三個學舍、霧鈴鎮、店家和故事都是新編的，和任何小說、電影或樂園沒有關係。</p><p>建築參考真實的哥德式城堡、修道院的迴廊、歐洲老鎮的半木構造房子。解說裡提到的歷史和科學，例如傅科擺、菲涅耳透鏡、抄寫室，都是真的。</p><p>裡面的每一間房間都能走進去。燈塔島和浮空島沒有橋，要騎掃帚才到得了。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
