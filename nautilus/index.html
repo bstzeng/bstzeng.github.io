@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>鸚鵡螺號核能潛艇 3D 導覽｜從水面潛到深海</title>
+<meta name="description" content="世界第一艘核能潛艇鸚鵡螺號 3D 導覽：依美國海軍剖面圖與博物館照片重建，魚雷室、控制室、餐廳、反應爐艙都走得進去，還能從水面潛到深海、穿過北極冰下，用潛望鏡看海面。附各層甲板地圖、逐艙解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#0f2a33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #0f2a33; --red: #17697a; --paper: #f4f7f9; --mute: #5a6b78; --btn: #dbe5ec; --lite: #ffffff; --hi: #f0c454; --bg: #0f2a33; --on: #f4f8fb; --txt: #d8e4ec; }
+#dPill { position: fixed; left: calc(12px + var(--sl)); top: calc(122px + var(--st)); background: #0f2a33e6; color: #e6f6f8; border-radius: 6px; padding: 6px 12px 7px; text-align: left; line-height: 1.25; box-shadow: 0 2px 10px #0005; border-left: 4px solid #49c4d4; z-index: 2; min-width: 104px; }
+#dPill small, #dPill i { display: block; font-size: 12px; font-style: normal; opacity: .85; } #dPill b { font: 700 19px/1.3 "Noto Serif TC", serif; font-variant-numeric: tabular-nums; }
+#dMenu { position: fixed; left: calc(12px + var(--sl)); top: calc(198px + var(--st)); display: grid; gap: 4px; background: var(--paper); border-radius: 6px; padding: 6px; box-shadow: 0 6px 24px #0006; z-index: 4; }
+#dMenu button { min-height: 44px; padding: 0 16px; border-radius: 4px; background: var(--btn); text-align: left; } #dMenu button.on { background: var(--red); color: #fff; }
+#dSay { position: fixed; left: 50%; top: 38%; transform: translateX(-50%); margin: 0; background: #0f2a33ee; color: #e6f6f8; padding: 10px 16px; border-radius: 6px; width: max-content; max-width: calc(100vw - 48px); z-index: 6; }
+#scopeB { position: fixed; right: calc(16px + var(--sr)); bottom: calc(60px + var(--sb)); min-height: 48px; padding: 0 22px; background: #49c4d4; color: #06262e; font-weight: 700; border-radius: 24px; box-shadow: 0 3px 14px #0006; z-index: 3; white-space: nowrap; }
+#scopeO { display: none; } body.pscope #scopeO { display: block; position: fixed; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at 50% 46%, #0000 min(44vw, 38vh), #000 calc(min(44vw, 38vh) + 2px)); }
+#scopeO svg { position: absolute; left: 50%; top: 46%; width: min(88vw, 76vh); height: min(88vw, 76vh); transform: translate(-50%, -50%); stroke: #0a1a1ecc; stroke-width: .5; } #scopeA { position: absolute; left: 0; right: 0; bottom: calc(96px + var(--sb)); margin: 0; text-align: center; color: #cfe9ee; font-variant-numeric: tabular-nums; }
+#scopeX { pointer-events: auto; position: absolute; left: 50%; bottom: calc(34px + var(--sb)); transform: translateX(-50%); min-height: 48px; padding: 0 24px; border-radius: 24px; background: #49c4d4; color: #06262e; font-weight: 700; white-space: nowrap; }
+body.guiding #scopeB { display: none; }
+@media (min-width: 700px) { #scopeB { right: auto; left: calc(170px + var(--sl, 0px)); } }
+body.pscope #top, body.pscope #mini, body.pscope #tools, body.pscope #guide, body.pscope #card, body.pscope #ahead, body.pscope #stick, body.pscope #dPill { visibility: hidden; }
+#start:not([hidden]) ~ #dive, #start:not([hidden]) ~ #scopeB { visibility: hidden; }
+</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="鸚鵡螺號 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">世界第一艘核能潛艇 · 3D 實境導覽</p>
+    <h1>鸚鵡螺號<br>核能潛艇</h1>
+    <p class="ld">爬下甲板艙口，走過狹窄的艙房、魚雷室和反應爐艙，再從水面一路潛到深海，看看北極冰層的底下。每個艙室都走得進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在解纜出航…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>鸚鵡螺號（USS Nautilus，SSN-571）一九五四年下水，現在停在美國康乃狄克州，是一座博物館。艙室的前後順序、三層甲板的高度和艇身比例，量自一九五五年、一九六七年美國海軍公布的剖面圖。</p><p>魚雷發射管的銅門、木紋牆板、餐廳、控制室的顏色與設備，是對照博物館照片做的。</p><p>反應爐艙和後面的輪機艙至今沒有開放，裡面的設備是示意。艇艉小房間的位置是推定。魚雷只做外形。真正的深海幾乎全黑，這裡調亮了，讓你看得見。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
