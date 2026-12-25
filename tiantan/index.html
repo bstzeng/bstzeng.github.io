@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>天壇 3D 導覽｜走進祈年殿、回音壁、圜丘與齋宮</title>
+<meta name="description" content="照真實地圖座標重建的北京天壇 3D 導覽：走進祈年殿看二十八根大柱，站上圜丘的天心石，到回音壁、皇穹宇、齋宮無梁殿與神樂署。附小地圖、逐站解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#16264a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #1f2a40; --red: #a03a2a; --paper: #f7f2e4; --mute: #5e6474; --btn: #e4dfc8; --lite: #fffcf2; --line: #d4caa8; --gold: #c89a40; --hi: #ffe0a0; --bg: #16264a; --on: #fffaf0; --txt: #e4e8f0; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="天壇 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">北京 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">天壇</h1>
+    <p class="ld">明清兩代皇帝祭天的地方。走進祈年殿，抬頭看二十八根大柱和龍鳳藻井；站上圜丘的天心石；在回音壁繞一圈；再到皇帝守齋的齋宮和祭天樂隊的神樂署。每一座殿都可以進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在鋪上藍色琉璃瓦…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>地圖</b>點小地圖看整座天壇，也能直接前往</li><li><b>導遊</b>四條路線，邊走邊解說</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>殿堂、圍牆、道路、石壇的位置與大小，取自開放地圖資料。祈年殿柱子的數量與高度、圜丘三層的直徑、高度與石板數、丹陛橋的長寬高，依公開紀錄製作。</p><p>祈年殿、皇穹宇的內景依現場照片重建。神廚、宰牲亭、齋宮側房等沒有公開內景的房間，擺設是推定。神樂署的院落位置、展廳內容、古柏的種植位置是示意。解說裡會標明。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

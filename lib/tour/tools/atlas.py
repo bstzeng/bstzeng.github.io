@@ -2,8 +2,10 @@ import json,re,sys,os
 from PIL import Image
 j=json.load(open(sys.argv[1])); R,t,W,N=j['R'],j['t'],j['W'],j['N']; cache={}
 def names(t):
-    s=open(f'{R}/{t}/js/layers.js').read(); m=re.search(r'const (?:T|TAB) = `(.*?)`',s,re.S)
-    if m: return [a.split()[0] for a in re.split(r'[|\n]',m[1]) if a.strip()]
+    s=open(f'{R}/{t}/js/layers.js').read(); m=re.search(r'const (?:T|TAB) = (CN \+ )?`(.*?)`',s,re.S)
+    if m: m=['',(re.search(r'CN = `(.*?)`',open(f'{R}/lib/tour/cn/tab.js').read(),re.S)[1] if m[1] else '')+m[2]]; return [a.split()[0] for a in re.split(r'[|\n]',m[1]) if a.strip()]
+    m=re.search(r'const N = `(.*?)`',s,re.S)
+    if m: return m[1].split()
     m=re.search(r'const A = \[(\[.*?\])\];',s,re.S); return [a.split(',')[0].strip().strip("'") for a in re.findall(r'\[([^\[\]]+)\]',m[1])]
 def img(f):
     if f not in cache: cache[f]=Image.open(f).convert('RGB')
