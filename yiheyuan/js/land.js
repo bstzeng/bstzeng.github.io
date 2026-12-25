@@ -1,0 +1,29 @@
+import './layers.js'; import { T } from '../../lib/tour/kx.js'; import { Terra, cl, hy } from '../../lib/tour/cn/terra.js'; import { segD } from '../../lib/tour/cn/park.js'; import { BL } from './bld.js';
+// 座標：佛香閣中心為原點，x 向東、z 向南，公尺。地形取自公開高程資料，水岸、道路取自開放地圖
+export const J = await (await fetch(new URL('../data/park.json', import.meta.url))).json();
+const BK = T.brickBig, ST = T.paveStone;
+// ---------- 平臺（擋土牆） ----------
+const t = (zone, x0, z0, x1, z1, y, o = {}) => ({ zone, r: [x0, z0, x1, z1], y, top: [T.paveBrick, 0xe8e0d0], wall: [BK, 0xffffff], cc: 0xe4dccc, ...o });
+export const TERR = [
+  t('fh', -35, 112, 35, 154.4, 1.2), t('fh', -35, 54, 35, 112, 4.5, { top: [ST, 0xf0ece0] }), t('fh', -29, 20, 31, 50, 15, { wall: [BK, 0xfff4e0] }), t('fx', -21, -27, 21, 20, 35, { wall: [BK, 0xfff4e0], top: [ST, 0xe8e0d0], dp: 24 }), t('fh', -15, -38, 21, -27, 45), t('fh', -15, -60, 21, -38, 48.2),
+  t('fh', 21, -19, 67, 21, 34, { wall: [BK, 0xfff4e0] }), t('fh', -94, -15, -21, 27, 33.6, { wall: [BK, 0xfff4e0] }),
+  t('bh', -2, -228, 77, -190, 8.4), t('bh', 8, -190, 69, -150, 15.4), t('bh', 8, -143.5, 73, -108, 33.4, { wall: [T.wallRed, 0xd8a890] }),
+  t('fh', -31, 154.4, 31, 174, .04, { top: [ST, 0xf0ece0], cc: 0 }), t('fh', -10.6, 174, 18.6, 184.8, .04, { top: [ST, 0xf0ece0], cc: 0 }), t('ep', 717, 150, 764, 216, .04, { top: [ST, 0xf0ece0] }), t('fh', -276, 15, -230, 39, 23.4, { wall: [T.rock] })];
+// ---------- 院落：自動抓平均高度整平 ----------
+export const CP = [['ls', '樂壽堂', 336, 30, 434, 121], ['dh', '德和園', 455, 32, 518, 138], ['ec', '東八所', 521, 33, 584, 143], ['yl', '玉瀾堂', 409, 104, 470, 213], ['rs', '仁壽殿', 480, 146, 604, 242], ['wc', '文昌院', 526, 231, 602, 308], ['tl', '聽鸝館', -298, 48, -216, 100], ['xs', '西四所', -348, 48, -298, 100], ['qh', '清華軒', -94, 74, -36, 142], ['js', '介壽堂', 36, 60, 94, 142], ['wj', '無盡意軒', 180, 40, 222, 76], ['yy', '養雲軒', 258, 36, 310, 72], ['ys', '益壽堂', 508, -104, 552, -62], ['ln', '樂農軒', 552, -96, 572, -56], ['jq', '霽清軒', 624, -204, 706, -150], ['xq', '諧趣園', 624, -148, 742, -36], ['bw', '後湖院落', 370, -228, 430, -156], ['xg', '西宮門', -484, -344, -378, -232], ['lw', '龍王廟', 58, 806, 160, 926], ['cg', '暢觀堂', -846, 1262, -764, 1332], ['zj', '藻鑒堂', -412, 1400, -338, 1446], ['jf', '景福閣', 466, -68, 500, -34], ['xw', '寫秋軒', 112, 2, 160, 26], ['yl2', '圓朗齋', 160, 8, 178, 38], ['yf', '畫中遊', -292, -40, -226, 13], ['hs', '湖山真意', -190, 16, -168, 40], ['zq', '紫氣東來', 576, 2, 592, 14], ['sy', '宿雲檐', -392, -114, -372, -96]].map(([id, n, x0, z0, x1, z1]) => ({ id, n, r: [x0, z0, x1, z1] }));
+export const cpOf = (x, z) => CP.find(c => x > c.r[0] && x < c.r[2] && z > c.r[1] && z < c.r[3]);
+export const LG = { e: [[333, 97.2], [272, 100], [208, 102], [138, 106], [76, 136], [46, 157], [23, 163.6], [22.4, 155.6]], w: [[-27.4, 156.6], [-27.8, 164.4], [-68, 157], [-85, 145], [-115, 124], [-136, 118], [-320, 125.4], [-331, 125.4]] };
+export const dLG = (x, z) => { let d = 1e9; if (z > 80 && z < 170 && x > -350 && x < 345) for (const k in LG) for (let i = 1; i < LG[k].length; i++) d = Math.min(d, segD(x, z, ...LG[k][i - 1], ...LG[k][i])); return d; };
+const L0 = new Terra(J, { r: [-1250, -420, 800, 2150], k: .25, wy: -1.2 });
+const PADS = []; for (const c of CP) { const [x0, z0, x1, z1] = c.r; let s = 0, n = 0; for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) { const x = x0 + (x1 - x0) * i / 6, z = z0 + (z1 - z0) * j / 6; s += L0.H(x, z) < 0 ? 0 : L0.raw(x, z); n++; } c.y = Math.round(s / n * 10) / 10; if (c.id == 'qh' || c.id == 'js') c.y = 2.2; if (c.id == 'xq' || c.id == 'lw' || c.id == 'yl' || c.y < .8) c.y = 0; PADS.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, w: x1 - x0, d: z1 - z0, y: c.y, k: c.y > 12 ? 9 : 14 }); }
+const inT = (x, z) => TERR.some(q => x > q.r[0] - 6 && x < q.r[2] + 6 && z > q.r[1] - 6 && z < q.r[3] + 6);
+BL.forEach(([x, z, w, d, a]) => { if (cpOf(x, z) || inT(x, z) || L0.sd(x, z) < 6 && L0.dem(x, z) < 1.5 || w * d > 1500) return; let y = 0, n = 0; for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) { y += Math.max(0, L0.raw(x + i * w / 2, z + j * d / 2)); n++; } y /= n; if (y > .4) PADS.push({ x, z, w: w + 7, d: d + 7, a, y: Math.round(y * 10) / 10, k: 7 }); });
+// ---------- 地表 ----------
+const HILL = (x, z) => z < 92 && z > -330 && x > -440 && x < 640; export const RED = []; 
+const rail = (x, z) => z > 86 && z < 190 && x > -336 && x < 418 || z > 780 && z < 930 && x > 34 && x < 170 || x > 640 && x < 710 && z > -108 && z < -45 ? 1 : x > 398 && x < 430 && z > 130 && z < 236 ? 1 : 0;
+const QUAY = (x, z) => x > -378 && x < -360 && z > 60 && z < 110; export const SZ = z => z < -262 && z > -334; const street = (x, z) => x > -70 && x < 150 && SZ(z);
+export const L = new Terra(J, { r: [-1250, -420, 800, 2150], k: .25, wy: -1.2, post: (x, z, h) => h > 0 ? Math.min(h, Math.max(0, (dLG(x, z) - 3) * .9)) : h, terr: TERR, pads: PADS, wc: 0xffffff,
+  mat: (x, z, h, s) => { if (QUAY(x, z)) return T.paveStone; const c = cpOf(x, z); return c && !['yf', 'xq', 'jq', 'lw', 'cg', 'zj'].includes(c.id) ? T.paveBrick : s > 1.25 ? T.rockG : HILL(x, z) || s > .16 ? T.hillG : T.lawn; },
+  tone: (x, z, h, s, n) => { const c = cpOf(x, z); if (c && !['yf', 'xq', 'jq', 'lw', 'cg', 'zj'].includes(c.id)) return [.86, .84, .78]; return [.78 + n * .2, .8 + n * .18, .66 + n * .2]; }, farTone: (x, z, y, s) => y > 30 ? [.5, .58, .46] : [.68, .72, .54],
+  shoreMat: (x, z) => QUAY(x, z) ? { top: [ST, 0xe8e0d0], wall: [T.marble, 0xb8b4a8], rail: 0 } : street(x, z) ? { top: [ST, 0xd8d0c0], wall: [BK, 0xb8b0a4] } : rail(x, z) ? { top: [T.paveBrick, 0xe4dccc], rail: 1, wall: [T.marble, 0xb8b4a8] } : x > 640 && z < -40 ? { top: [T.lawn], wall: [T.rock], cap: T.rock } : z > 200 && x > 280 && x < 480 ? { top: [T.paveBrick, 0xdcd4c4], wall: [T.marble, 0xb0aca0] } : x < -100 && z > 190 || z < -60 ? { wall: [T.rock], cap: T.rock, cc: 0xc8c0b0 } : {} });
+export const GY = L.H; void cl; void hy;
