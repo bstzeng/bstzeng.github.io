@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>萬里長城 3D 導覽｜從老龍頭走到玉門關</title>
+<meta name="description" content="用衛星高程與開放地圖重建的萬里長城 3D 導覽：老龍頭、山海關、金山嶺、慕田峪、八達嶺、居庸關、嘉峪關、玉門關與漢長城。敵樓、城樓、關城房間都能走進去，還能沿山脊飛行、點燃烽火。附小地圖、逐站解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#16264a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 10px; right: 10px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: wrap; justify-content: center; max-height: 45%; } }</style>
+<style>:root { --ink: #1f2a40; --red: #9a3a26; --paper: #f7f2e4; --mute: #5e6474; --btn: #e4dfc8; --lite: #fffcf2; --line: #d4caa8; --gold: #c89a40; --hi: #ffe0a0; --bg: #16264a; --on: #fffaf0; --txt: #e4e8f0; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="萬里長城 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">從渤海到敦煌 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">萬里長城</h1>
+    <p class="ld">從長城伸進大海的老龍頭，一路往西走到沙漠裡的玉門關。十個地點、一百多座敵樓與城台，城樓、廟宇、糧倉和官署都可以走進去。累了就飛上天空，沿著山脊看長城；再點起烽火，看警報一座傳一座。</p>
+    <div id="load"><i></i></div><p id="loadT">正在一塊一塊疊城磚…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>地圖</b>點小地圖，選「總地圖」，點一個地點就能過去</li><li><b>導遊</b>四條路線，邊走邊解說</li><li><b>切換</b>四季、日夜、現在與當年、烽火</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>山勢取自公開的衛星高程資料；城牆走向、敵樓、城門、房屋的位置取自開放地圖資料。鎮東樓、澄海樓、雲台、嘉峪關三樓、小方盤城、河倉城的主要尺寸，依公開紀錄製作。</p><p>大多數敵樓沒有公開的內部測繪，內部格局照同類敵樓推定，解說裡會標明。城樓與廟宇的擺設、神像、浮雕、「當年」的鋪房和旗子、河倉城屋頂都是推定或示意。山海關與居庸關的一般民宅只做外觀。地點之間相隔很遠，中間的長城沒有做出來。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
