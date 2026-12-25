@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>艾菲爾鐵塔 3D 導覽｜爬樓梯、搭斜行電梯到塔頂</title>
+<meta name="description" content="艾菲爾鐵塔 3D 導覽：從戰神廣場走到塔下，爬南柱 704 階樓梯或搭沿著塔腳斜斜上升的電梯，走進一樓餐廳與展館、二樓儒勒·凡爾納餐廳、塔頂艾菲爾的小公寓，還能看夜間閃燈、空拍巴黎。附樓層地圖、逐室解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#1c1712">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #2a2018; --red: #a04a28; --paper: #f8f4ec; --mute: #5e6872; --btn: #e6dfd0; --lite: #fffdf8; --line: #d4cab4; --gold: #c89858; --hi: #ffdca0; --bg: #1c1712; --on: #fffaf0; --txt: #e8e4da; } #evR { width: min(270px, calc(100vw - 32px)); padding: 8px 14px 10px; opacity: .9; } #evR b { font-size: 24px; } #evR i { margin: 6px 0; } #evR button { min-height: 40px; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="艾菲爾鐵塔 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">法國巴黎 · 3D 實境導覽</p>
+    <h1>艾菲爾鐵塔</h1>
+    <p class="ld">從戰神廣場的草地走到塔下，沿著南柱爬 704 階樓梯，或搭沿著塔腳斜斜上升的玻璃電梯。走進一樓的餐廳和展館、二樓的儒勒·凡爾納餐廳，一直到 276 公尺高的塔頂，看看艾菲爾替自己留的小公寓。</p>
+    <div id="load"><i></i></div><p id="loadT">正在鉚接 18,038 個鐵件…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>上樓</b>在電梯旁按「電梯」，或走南柱的樓梯</li><li><b>空拍</b>按「空拍」升空，搖桿前後飛、左右轉</li></ul>
+    <details><summary>關於這個重建</summary><p>總高 330 公尺，三層平台的高度與寬度、樓梯階數（345＋359＋961）、四座電梯的位置、72 個名字的排列，都依公開資料重建。塔柱的曲線是照照片量的近似，桁架的格數有簡化。</p><p>一樓的餐廳朝向塞納河有資料可查；費里耶館、艾菲爾廳、商店各在哪一側，沒有找到公開平面圖，是推定的。樓梯每一圈怎麼轉、機房和地下室的隔間也是推定或示意。</p><p>塔頂的小公寓只重建房間的感覺，沒有重現蠟像。餐廳、商店裡的陳設是示意。</p><p>窗外的巴黎依經緯度放上塞納河、凱旋門、傷兵院、羅浮宮等地標，其他街廓是示意。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
