@@ -2,7 +2,7 @@ import json,re,sys,os
 from PIL import Image
 j=json.load(open(sys.argv[1])); R,t,W,N=j['R'],j['t'],j['W'],j['N']; cache={}
 def names(t):
-    s=open(f'{R}/{t}/js/layers.js').read(); m=re.search(r'const T = `(.*?)`',s,re.S)
+    s=open(f'{R}/{t}/js/layers.js').read(); m=re.search(r'const (?:T|TAB) = `(.*?)`',s,re.S)
     if m: return [a.split()[0] for a in re.split(r'[|\n]',m[1]) if a.strip()]
     m=re.search(r'const A = \[(\[.*?\])\];',s,re.S); return [a.split(',')[0].strip().strip("'") for a in re.findall(r'\[([^\[\]]+)\]',m[1])]
 def img(f):
