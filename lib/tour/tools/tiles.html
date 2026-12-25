@@ -24,5 +24,5 @@ T.beamP = () => { fill('#8a5f34', 128); grain(.3, 8, 30, 20); [...'上棟'].forE
 T.pavR = () => { fill('#b8b2a8', 100); seed(6); for (let r = 0; r < 8; r++) for (let k = 0; k < 8; k++) box(k * 64 + 1.5, r * 64 + 1.5, 61, 61, hsl(28 + rr(-6, 6), 8, 62 + rr(-7, 7)), 140); grain(.22, 12, 120, 10, 1); };
 T.asphL = () => { fill('#5a5c5e', 128); grain(.35, 9, 240, 20, 1); };
 Object.assign(K, { fbrick: .8, winB: .6 });
-Promise.all([import('./tiles2.js'), import('./tiles3.js'), import('./tiles4.js')]).then(L => L.forEach(o => o.default({ T, K, S, seed, rnd, rr, box, path, circ, hsl, g, grain, stain, fill, txt, signs, C: () => c }))).catch(e => console.error(e)).finally(async () => { await document.fonts.load('54px Kai', '總').catch(() => 0); window.names = Object.keys(T); window.bakeList = (L, i) => baker(L, T, K)(i); window.ready = 1; });
+Promise.all([import('./tiles2.js'), import('./tiles3.js'), import('./tiles4.js'), import('./tiles5.js')]).then(L => L.forEach(o => o.default({ T, K, S, seed, rnd, rr, box, path, circ, hsl, g, grain, stain, fill, txt, signs, C: () => c }))).catch(e => console.error(e)).finally(async () => { await document.fonts.load('54px Kai', '總').catch(() => 0); window.names = Object.keys(T); window.bakeList = (L, i) => baker(L, T, K)(i); window.ready = 1; });
 </script>
