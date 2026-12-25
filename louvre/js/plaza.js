@@ -11,7 +11,7 @@ export const poly = (P, l, c, y, em) => cap(P, y, [l, c]);
 export const HOLES = [[-PY.a, -PY.a, PY.a, PY.a], ...SMALL.map(([x, z]) => [x - 3.4, z - 3.4, x + 3.4, z + 3.4]), [IV[0] - IV[2], IV[1] - IV[2], IV[0] + IV[2], IV[1] + IV[2]]];
 // 遠景底圖（不寫深度，最先畫）
 export function ground() { gnd([-3600, -3200, 3200, 3200], T.city, 0xb0aca0, -.3); gnd([-3600, -200, 3200, 170], T.pave, 0xc8c4bc, -.2); gnd([-1500, -215, -345, 150], T.grav, 0xe8dcc4, -.1); }
-export function plaza() { const g = K.g; const SITE = [-345, -180, 300, 160]; flr(...SITE, 0, { holes: [HOLES[0], ...HOLES.slice(1)] }); flr(-17.71, -17.71, -12, 17.71, 0);
+export function plaza() { const g = K.g; const SITE = [-345, -180, 300, 160]; flr(...SITE, 0, { holes: [HOLES[0], ...HOLES.slice(1)] }); flr(-17.9, -2.4, -12, 2.4, 0);
   // 廣場鋪面
   gnd([-88, -62, 120, 64], T.pave, 0xf6efe4, 0, { h: HOLES }); gnd([-345, -180, -88, 160], T.pave, 0xd8d4cc, 0, { h: HOLES }); gnd([-88, -180, 300, -62], T.limeF, 0xc8c4b8, -.02); gnd([-88, 64, 300, 160], T.limeF, 0xc8c4b8, -.02); gnd([120, -62, 300, 64], T.pave, 0xe4ded4, 0); g.L(T.limeF, 0xe8e2d6); for (const z of [-52, 52]) g.quad([-85, .01, z + 1], [115, .01, z + 1], [115, .01, z - 1], [-85, .01, z - 1]); g.L(T.limeF, 0xf0eadc); g.quad([-80, .012, 7], [-37, .012, 7], [-37, .012, -7], [-80, .012, -7]); g.quad([43, .012, 9], [116, .012, 9], [116, .012, -9], [43, .012, -9]);
   // 水池：花崗岩邊，水面近乎齊平
