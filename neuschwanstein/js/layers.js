@@ -1,0 +1,9 @@
+import { layers, T } from '../../lib/tour/kx.js';
+// 貼圖層：名稱、每重複一次的公尺數、粗糙度、來源
+const TAB = `plain 1 .75 gugong:plain|plast 3 .85 whitehouse:plast|lime 4.4 .9 new|brkR 1.9 .88 new|rubb 3 .92 academy:rubb|slat 3.2 .55 academy:slat|flag 2.6 .75 academy:flag|cobb 2.6 .85 academy:cobb|brickFine 1.6 .8 gugong:brickFine|murL 1 .8 new|murT 1 .8 new|murS 1 .8 new|murG 1 .8 new|goldM 1 .34 new|apsC 1 .45 new|vltS 2.6 .7 new
+vltP 2.6 .75 new|orna 1 .7 new|mosF 4 .3 new|linen 1 .5 new|cofO 1.7 .55 new|trac 1 .55 new|dama .9 .7 new|swnS 1 .7 new|sten .9 .8 new|trel 2.6 .8 new|grot 2.6 .85 new|kach .8 .2 new|frsc 1 .85 new|wapp 1 .5 new|clif 11 .95 academy:clif|timb 3 .85 academy:timb
+wood 1.2 .4 louvre:wood|oak 1.2 .5 eiffel:wood|parq 2 .38 louvre:parqS|marb 2.4 .22 whitehouse:marb|marbF 2.4 .2 taipei101:marbF|fab 1 .95 taipei101:fab|leath .8 .5 whitehouse:leather|rugB 1 .95 whitehouse:rugB|carp 2.4 .95 taipei101:carp|gilt 1 .34 louvre:gilt|bron 1.4 .35 louvre:bron|steel 1 .4 taipei101:steel|lamp 1 .4 louvre:lamp|mirr 1 .08 louvre:mirr|bookT 1.5 .75 academy:bookT|kitch 1.6 .35 whitehouse:kitch
+copr 2.4 .4 academy:copr|flam 1 1 academy:flam|gril 1 .45 academy:gril|gwI 1 .5 academy:gwI|tile 1.2 .3 whitehouse:tile|bark 1.2 .95 whitehouse:bark|leaf 1 .9 louvre:leaf|flower 1 .9 whitehouse:flower|water 14 .06 louvre:water|crate 1 .8 whitehouse:wood|grav 3 .95 himeji:grav|paveStone 4 .8 gugong:paveStone|paveBrick 3.2 .85 gugong:paveBrick|lawn 2.4 .95 new|hillG 4.4 .97 new|rockG 6 .95 new
+treeB 1 .95 new|treeW 1 .95 new|treeP 1 .95 new|fir 1 .95 academy:fir|scr 1 .5 taipei101:scr|dgl 1 .12 new|poster 1 .7 president:pics`;
+export const { NAMES, ROUGH } = layers(TAB);
+T.brickBig = T.lime; T.marble = T.lime; T.stone = T.rubb; T.woodRed = T.oak; T.balu = T.oak; T.treeC = T.treeP; T.ground = T.grav;
