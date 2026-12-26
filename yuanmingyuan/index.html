@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>圓明園 3D 導覽｜現在的遺址與乾隆盛期，一鍵切換</title>
+<meta name="description" content="圓明園、長春園、綺春園三園的 3D 導覽：站在大水法遺址前，按一下就回到兩百五十年前的乾隆盛期。四十景、西洋樓噴泉、十二生肖水鐘、黃花陣迷宮、文源閣、福海仙島，三百多座殿堂都能走進去。附小地圖、逐站解說與自動導遊路線，還能空拍、切換四季與日夜。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#2c4038">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 10px; right: 10px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: wrap; justify-content: center; max-height: 45%; } }</style>
+<style>:root { --ink: #3a2418; --red: #8a4a2c; --paper: #f9f1e2; --mute: #6f5c4c; --btn: #ecdcc2; --lite: #fffbf2; --line: #d8c6a8; --gold: #d0953a; --hi: #ffdf9c; --bg: #2c4038; --on: #fff8ec; --txt: #f2e4d4; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="圓明園 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">同一個地方，兩個時代 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">圓明園</h1>
+    <p class="ld">先站在大水法的石柱前，看看現在的遺址。再按一下「年代」，噴泉開始噴水，被燒掉的殿堂重新站起來，一共三百多座：皇帝的寢宮、「卍」字形的水上房子、三層大戲樓、太監假扮老闆的商店街、湖中央的仙島。每一座都可以走進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在把三座園子搬進來…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>地圖</b>點小地圖，點一個地點就能過去</li><li><b>導遊</b>七條路線，邊走邊解說</li><li><b>年代</b>現在的遺址、乾隆盛期，隨時切換</li><li><b>其他</b>空拍飛行、春夏秋冬、白天黃昏夜晚</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>湖、島、河道、道路和橋的位置，還有萬方安和「卍」字底座、坦坦蕩蕩魚池、方壺勝境石臺、海岳開襟圓臺的形狀，取自開放地圖資料。景名、殿名、用途、主要殿堂的間數和歷史事件，依公開的四十景圖說、考古簡報與歷史紀錄整理。</p><p>圓明園的建築幾乎全部在 1860 年被燒毀，所以每座殿堂的精確位置、大小、室內擺設，土山的高低，園牆的走向，西洋樓的細部、噴泉和獸首的造型，黃花陣的路線，都是推定或示意，解說裡會標明。現在遺址裡散落石塊的位置也是示意。綺春園許多殿堂其實到嘉慶年間才蓋好，這裡和乾隆盛期一起呈現。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
