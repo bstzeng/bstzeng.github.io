@@ -67,3 +67,11 @@ body.guiding #stick, body.guiding #card, body.guiding #ahead { display: none !im
 @media (min-width: 760px) { #mini { width: 176px; height: 176px; } #tools { top: calc(200px + var(--st)); } #tools button { width: 58px; height: 58px; } #top { right: 210px; } #card { left: auto; right: calc(16px + var(--sr)); bottom: calc(20px + var(--sb)); width: 400px; } #card.open { bottom: calc(20px + var(--sb)); } #stick { width: 132px; height: 132px; } }
 @media (max-height: 480px) { #mini { width: 100px; height: 100px; } #tools { top: calc(12px + var(--st)); right: calc(120px + var(--sr)); grid-auto-flow: column; } #tools button { width: 46px; height: 46px; } #top { right: 290px; } #card { left: auto; width: 340px; bottom: calc(12px + var(--sb)); } #card.open #cardP { max-height: 50vh; } #gP { min-height: 3.4em; margin: 4px 0 8px; } #guide { padding: 8px 14px; } .gc { margin-top: 8px; } #stick { width: 100px; height: 100px; } #start h1 { font-size: 64px; } }
 @media (prefers-reduced-motion: reduce) { #fade, #start { transition: none; } }
+/* 跑步按鈕 */
+#bRun { position: fixed; left: calc(152px + var(--sl)); bottom: calc(26px + var(--sb)); width: 62px; height: 62px; border-radius: 50%; border: 2px solid #f7f0e199; background: #1b17146b; color: #fff; display: grid; place-items: center; align-content: center; font-size: 12px; line-height: 1.15; -webkit-user-select: none; user-select: none; }
+#bRun[hidden], body.guiding #bRun { display: none; } #bRun svg { width: 28px; height: 28px; } #bRun.on { background: var(--red); color: #fbeecb; border-color: #fff; }
+.gc #gRun svg { width: 26px; height: 26px; } .gc #gRun.on { background: var(--red); color: #fbeecb; } .gc #gRun { margin-left: auto; } .gc #gRun ~ #gRate { margin-left: 0; }
+@media (min-width: 760px) { #bRun { left: calc(168px + var(--sl)); } }
+@media (max-width: 420px) { .gc { gap: 6px; } .gc button { min-width: 42px; padding: 0 8px; } }
+body:not(.touch) #bRun { left: calc(22px + var(--sl)); }
+.lf.ride #bRun { display: none !important; }
