@@ -1,0 +1,7 @@
+import { layers, T } from '../../lib/tour/kx.js'; import { MU } from '../../lib/tour/mus/tab.js';
+// 貼圖層：名稱、每重複一次的公尺數、粗糙度、來源
+const TAB = MU + `|roofG 1.8 .32 gugong:roofG|roofEdge .9 .35 gugong:roofEdge|rafter 1.2 .75 gugong:rafter|woodRed 1.6 .45 gugong:woodRed|winA 1 .55 gugong:winA|zitan 1.2 .35 gugong:zitan|zitanCarved 1 .4 gugong:zitanCarved|brocadeY .6 .55 gugong:brocadeY|scrollLand 1 .85 gugong:scrollLand|scrollCall 1 .85 gugong:scrollCall|books 1 .85 gugong:books|porcelain .5 .12 gugong:porcelain|cloisonne .4 .28 gugong:cloisonne|bronze .8 .45 gugong:bronze|goldDragon 1.6 .32 gugong:goldDragon|marblePanel 1 .6 gugong:marblePanel|dragonRelief 1 .7 gugong:dragonRelief
+porc .5 .12 britishmuseum:porc|sgnP 1 .5 new|bric 1.6 .6 new|skyC 1 .3 new|fank 1 .85 new|scrA 1 .85 new|calA 1 .85 new|famR .5 .15 new|taot .5 .42 new|insc 1 .5 new|bkP 1 .85 new|celd .3 .12 new|jadW .5 .22 new|brcS 1 .6 new|vidN 1 .4 new`;
+export const { NAMES, ROUGH } = layers(TAB);
+// 共用模組用到、但本主題沒有獨立貼圖的層
+for (const [a, b] of [['roofGrey', 'roofG'], ['wallRed', 'plast'], ['gold', 'gilt'], ['cedar', 'wood'], ['reliG', 'gilt'], ['terz', 'stone'], ['dflr', 'gran'], ['slotW', 'wood'], ['alab', 'marb'], ['reliS', 'stone'], ['reed', 'bark'], ['clkd', 'gilt'], ['jprt', 'scrA'], ['carpet', 'carp'], ['lacquer', 'zitan'], ['leafB', 'winA'], ['leafC', 'winA'], ['brocadeB', 'brocadeY'], ['wallpaper', 'plast'], ['paperLit', 'lamp'], ['marbleCloud', 'marblePanel'], ['bamboo', 'wood'], ['rock', 'rockM'], ['marble', 'marb'], ['iznik', 'porc']]) T[a] ??= T[b];
