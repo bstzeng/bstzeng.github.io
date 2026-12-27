@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>倫敦自然史博物館 3D 導覽｜藍鯨大廳、恐龍廳、達爾文中心的繭</title>
+<meta name="description" content="倫敦自然史博物館 3D 導覽：走進辛茲大廳看懸空的藍鯨骨架，逛恐龍廳、鳥類廳、礦物廳、藍鯨模型大廳，走進達爾文中心的繭，再穿過東翼的金屬地球。附樓層地圖、逐室解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#1f2d2a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #1c2a28; --red: #1f6a5a; --paper: #faf6ec; --mute: #64706a; --btn: #e8e2d0; --lite: #ffffff; --hi: #f0c888; --bg: #1c2a28; --on: #fdf9ee; --txt: #e8eadf; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="倫敦自然史博物館 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">英國倫敦 · 3D 實境導覽</p>
+    <h1>倫敦自然史博物館</h1>
+    <p class="ld">從陶磚大拱門走進辛茲大廳，抬頭就是二十五公尺長的藍鯨骨架。恐龍廳、鳥類廳、礦物廳、達爾文中心的繭、東翼的金屬地球，每一間展廳都走得進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在把藍鯨掛上天花板…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>展廳的位置、大小、樓層和樓梯，依館方公開的樓層圖（2026 年 10 月版）量測。中央大廳、正面立面、各展廳的顏色與代表展品，對照館方網站和維基共享資源的照片重建。</p><p>代表作依照片與官方說明製作造型；其他展櫃裡的標本是示意陳列，不是逐件複製。攝影作品、畫作都是重新繪製的示意。樓高、塔高依照片比例推定。</p><p>館方辦公區和研究室沒有公開平面，所以沒有做。周邊街區也是示意。</p><p>這是獨立製作的教學導覽，與倫敦自然史博物館沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
