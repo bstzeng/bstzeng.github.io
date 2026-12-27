@@ -27,6 +27,7 @@
 </nav>
 <button id="ahead" hidden></button>
 <div id="stick" hidden aria-hidden="true"><i></i></div>
+<button id="bRun" class="runB" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M13.2 8.4L9.6 13l3.6 2.6-1.2 5.4M10 13.4L8 17H4.4M13.2 8.4l2.6 3.4H19M13.2 8.4L9 7.4 6.6 10.6"/><circle cx="15.4" cy="4.4" r="1.7"/></svg><span>跑步</span></button>
 
 <section id="card" hidden aria-live="polite">
   <button class="x" id="cardX" aria-label="關閉解說">×</button>
@@ -43,7 +44,8 @@
     <button id="gPrev" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg></button>
     <button id="gPlay" class="pri" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
     <button id="gNext" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button>
-    <button id="gSkip" hidden>直接到</button><button id="gRate">1×</button>
+    <button id="gSkip" hidden>直接到</button><button id="gRun" class="runB" aria-pressed="false" aria-label="跑步"><svg viewBox="0 0 24 24"><path d="M13.2 8.4L9.6 13l3.6 2.6-1.2 5.4M10 13.4L8 17H4.4M13.2 8.4l2.6 3.4H19M13.2 8.4L9 7.4 6.6 10.6"/><circle cx="15.4" cy="4.4" r="1.7"/></svg></button>
+    <button id="gRate">1×</button>
   </div>
 </section>
 
@@ -63,7 +65,7 @@
     <p class="ld">從午門走到神武門，一千一百多座殿宇、房舍、宮門，每一間都能推門進去。</p>
     <div id="load"><i></i></div><p id="loadT">正在搬運磚瓦…</p>
     <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
-    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，按住 Shift 跑步</li></ul>
     <details><summary>關於這個重建</summary><p>建築的位置、長寬取自開放地圖的實際輪廓；屋頂、開間、瓦色、匾額逐一對照故宮博物院官方網站的建築說明，太和殿、乾清宮等主要殿宇再對照官方照片調整。許多院落至今未對外開放，沒有公開照片可以核對，這些房間的室內是依同類建築推想的，畫面上會標示「推想陳設」。宮門與器物細節為簡化的示意。</p><p id="credit"></p></details>
   </div>
 </main>
