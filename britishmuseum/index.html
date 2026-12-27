@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>大英博物館 3D 導覽｜羅塞塔石碑、玻璃大中庭、木乃伊、帕德嫩雕像</title>
+<meta name="description" content="大英博物館 3D 導覽：從四十四根柱子的正門走進玻璃屋頂大中庭，看羅塞塔石碑、亞述神獸、帕德嫩雕帶、木乃伊、薩頓胡頭盔和路易斯棋子，一百多間展廳都走得進去。附樓層地圖、逐室解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#20262e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #1e242c; --red: #8a2c34; --paper: #f8f8f4; --mute: #626a72; --btn: #e4e8ea; --lite: #ffffff; --hi: #e8c45c; --bg: #1c222a; --on: #f8fafc; --txt: #dfe4e8; }h1 { word-break: keep-all; }
+</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="大英博物館 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">英國倫敦 · 3D 實境導覽</p>
+    <h1>大英<wbr>博物館</h1>
+    <p class="ld">穿過四十四根石柱，頭上突然亮起來：三千多片玻璃，蓋住歐洲最大的有頂廣場。從這裡出發，去看羅塞塔石碑、亞述的五腳神獸、帕德嫩的石頭遊行、木乃伊和愁眉苦臉的棋子。從地下到五樓，一百多間都走得進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在擦亮三千三百一十二片玻璃…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，Shift 加快</li></ul>
+    <details><summary>關於這個重建</summary><p>每一間展廳的位置和大小，都是從館方公開的地圖換算出來的。大中庭、閱覽室、石柱和代表文物，用的是公開的實際尺寸。</p><p>館方沒有公布樓層高度，地下教育中心的隔間也沒有完整圖面，這些是推定的。辦公室、庫房和長期關閉的展廳沒有做。</p><p>代表文物是依公開資料做的示意造型，其他展櫃的內容是示意陳列，不是逐件複製。浮雕與壁畫的圖樣也是示意。</p><p>有些收藏的來歷有爭議，原屬國家希望要回去。解說裡會寫出來。</p><p>這是獨立製作的教學導覽，與大英博物館沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
