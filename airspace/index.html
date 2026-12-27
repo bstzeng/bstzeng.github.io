@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>美國國家航空太空博物館 3D 導覽｜萊特飛行者、登月小艇、聖路易精神號</title>
+<meta name="description" content="美國國家航空太空博物館 3D 導覽：從飛翼雨棚走進里程碑大廳，看登月小艇、X-1、萊特兄弟的飛行者、聖路易精神號、阿波羅十一號指揮艙，走進波音 747 機鼻和天空實驗室。二十間展廳都走得進去，附樓層地圖、逐件解說與自動導遊路線。手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#16213a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>:root { --ink: #16213a; --red: #1b4fb8; --paper: #f6f7fa; --mute: #5c6678; --btn: #dfe5f0; --lite: #ffffff; --hi: #ffd27a; --bg: #101a30; --on: #f8faff; --txt: #e2e8f4; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="美國國家航空太空博物館 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">美國華盛頓 · 3D 實境導覽</p>
+    <h1>國家航空太空博物館</h1>
+    <p class="ld">從翅膀形狀的雨棚走進里程碑大廳，抬頭就是超音速飛機，旁邊站著登月小艇。萊特兄弟的飛行者、聖路易精神號、阿波羅十一號指揮艙都在這裡，還能走進波音 747 的機鼻和太空站。</p>
+    <div id="load"><i></i></div><p id="loadT">正在把飛機掛上天花板…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>電腦</b>W A S D 或方向鍵，按住 Shift 跑步</li></ul>
+    <details><summary>關於這個重建</summary><p>三層樓、二十間展廳、天文館和巨幕影院的位置與大小，依館方公開的樓層圖（2026 年 11 月版）換算。</p><p>六十多件代表作依館方照片和公開尺寸製作造型，例如萊特飛行者、登月小艇、X-1、X-15、聖路易精神號。其他展櫃、看板是示意陳列，不是逐件複製。藝術展廳的作品有版權，畫面都是重新繪製的示意。</p><p>樓高、雨棚、影院座位和部分擺放位置依照片推定。太空衣都是空的，銅像造形簡化，沒有重現任何人的長相。</p><p>這是獨立製作的教學導覽，與史密森尼學會沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
