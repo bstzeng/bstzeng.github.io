@@ -1,0 +1,1 @@
+import { L, K, W, S, T, face } from './kit.js'; export const sgn = (i, x, y, z, w = 3) => { const u = 1 - (i + 1) / 16; L('steel', 0x4a1018); K.g.box(x, y - .05, z - .04, w + .12, w / 16 + .1, .07, S); face(T.sgnV, W, x, y, z, w, w / 16, [0, u, 1, u + 1 / 16], .3); };
