@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>龐貝古城 3D 導覽｜現在的遺跡與西元 79 年，一鍵切換</title>
+<meta name="description" content="整座龐貝古城的 3D 導覽：廣場、神廟、麵包店、澡堂、小吃店、劇場、競技場、法翁之家、神祕別墅，每個房間都能走進去。按一下就從現在的遺跡回到西元 79 年火山爆發前。五百多個地點、七條導遊路線、小地圖、空拍，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#4a2018">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 10px; right: 10px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: wrap; justify-content: center; max-height: 45%; } }</style>
+<style>:root { --ink: #3c1f16; --red: #a5301f; --paper: #faf0e0; --mute: #75594a; --btn: #f0dcc0; --lite: #fffaf0; --line: #dcc4a4; --gold: #d8a03c; --hi: #ffdc94; --bg: #4a2018; --on: #fff6ea; --txt: #f4e2d0; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="龐貝古城 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">同一個地方，兩個時代 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">龐貝古城</h1>
+    <p class="ld">西元 79 年，維蘇威火山爆發，火山灰蓋住了整座城。走在現在的遺跡裡，再按一下「年代」，屋頂和彩色牆壁就回來了：麵包店、澡堂、小吃店、神廟、劇場、競技場，還有有錢人的大房子。整座城的房間都可以走進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在挖開火山灰…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>年代</b>現在的遺跡、西元 79 年，站在原地切換</li><li><b>地圖</b>點小地圖，點一個地點就能過去</li><li><b>導遊</b>七條路線，邊走邊解說</li><li><b>其他</b>空拍飛行、白天黃昏夜晚</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>街道、牆、房間、城牆、劇場、競技場、墓的位置和形狀，取自開放地圖資料，並和奧古斯特．毛的《龐貝：生活與藝術》平面圖對照。屋名、門牌、用途與年代，依百科與考古公園的公開說明整理。</p><p>地勢高低是用公開的高度資料推估的，和實際會有出入。圖上沒有畫門的房間，我們自動開了一個門，讓每一間都走得進去，所以門的位置有些是推定。79 年的屋頂、牆壁顏色、家具、商品是依當時的常見樣子畫的示意；壁畫和馬賽克是自己畫的圖案，不是原作的複製，神祕別墅的人物也是示意。</p><p>全城約三分之一還沒挖。「現在」看到的是土坡，「79 年」看到的房子是推想的。火山在 79 年的形狀、當時海岸線的位置，學者還有不同看法，這裡採用常見的一種。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
