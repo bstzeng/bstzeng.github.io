@@ -1,0 +1,8 @@
+import { layers } from '../../lib/tour/kx.js';
+// 貼圖層：名稱、每重複一次的公尺數、粗糙度、來源
+const TAB = `plain 1 .85 colosseum:plain|lamp 1 .4 colosseum:lamp|leaf 1 .85 colosseum:leaf|bark 1 .95 colosseum:bark|plank 1.6 .7 colosseum:plank|beam 1 .8 colosseum:beam|water 7 .07 colosseum:water|hillN 90 .95 machupicchu:hillN|sandM 3 .96 machupicchu:sandM|grasM 3 .95 machupicchu:grasM|glasW 3 .15 bingmayong:glasW|bronze 1 .34 colosseum:bronze|asph 6 .95 bingmayong:asph|gobi 2.6 .97 greatwall:gobi|woodRed 1.6 .45 gugong:woodRed|roofG 1.8 .32 gugong:roofG|roofEdge .9 .35 gugong:roofEdge|paveB 3.2 .85 gugong:paveBrick|paveS 4 .8 gugong:paveStone|scene 1 .8 yiheyuan:scene|stoneW 3 .8 bingmayong:stoneW
+bfN .9 .85 new|bfS .9 .85 new|bfT 1 .85 new|bfX 1.6 .85 new|strA 1 .85 new|strB 1 .85 new|strC 1 .85 new|zjA 1 .85 new|zjB 1 .85 new|zjC 1 .85 new|zjD 1 .85 new|zjE 1 .85 new
+smB 1 .85 new|smT 1 .85 new|jtT 1 .85 new|jtW 1 .85 new|mlH 1 .85 new|mtS 1 .85 new|wtA 1 .85 new|wtB 1 .85 new|wmL 1 .85 new|wmR 1 .85 new|ldA 1 .85 new|scrS 1 .85 new|bodT 1 .85 new|donW 1 .85 new|donM 1 .85 new|skW 1 .85 new|rzp 1.6 .85 new|pqi 1.9 .85 new|halB 1 .8 new|halS 1 .8 new
+tigr 1 .85 new|pipa 1 .85 new|qsG 1 .85 new|tan 1 .85 new|bodi 1 .85 new|nirB 1 .85 new|mara 1 .85 new|kmn 1 .85 new|flo .64 .8 new|fbr 1.3 .9 new|robA .8 .75 new|robB 1.2 .8 new|robC .8 .8 new|armr .3 .6 new|juan .7 .9 new
+cong 5 .97 new|plaR 3 .97 new|clayW 2 .95 new|caih 1 .7 new|bia 1 .5 new|dig 1 .6 new|conc 3 .9 new|roofGrey 1.8 .5 gugong:roofGrey|rafter 1.2 .7 gugong:rafter|wallRed 3 .8 gugong:wallRed|gold 1 .34 colosseum:bronze|sgM 1 .6 new|fold 1 .8 new|voidL 1 .98 colosseum:plain`;
+export const { NAMES, ROUGH } = layers(TAB);
