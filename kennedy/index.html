@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>甘迺迪太空中心 3D 導覽｜組裝大樓、發射台、履帶車、發射控制中心</title>
+<meta name="description" content="甘迺迪太空中心的 3D 導覽：走進 160 公尺高的組裝大樓，搭電梯到火箭旁邊的太空人走道，坐進太空船，參觀履帶運輸車、四間發射管制室、亞特蘭提斯號太空梭和農神五號，還能按下發射。附小地圖、逐間解說與七條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#16263e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#lnR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(14, 24, 42, .86); color: #f4f8ff; text-align: center; font-family: "Noto Sans TC", sans-serif; } #lnR[hidden] { display: none; } #lnR b { display: block; font-size: 30px; font-variant-numeric: tabular-nums; } #lnR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #lnR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #dce8f8; color: #16263e; font: 700 16px "Noto Sans TC", sans-serif; }</style>
+<style>#evL b { white-space: nowrap; } :root { --ink: #1c2a40; --red: #1f5aa8; --paper: #f4f8fc; --mute: #56657c; --btn: #dbe6f3; --lite: #ffffff; --line: #c2d0e2; --gold: #d8662a; --hi: #ffb070; --bg: #16263e; --on: #f4f8ff; --txt: #d8e4f4; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="甘迺迪太空中心 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">飛向月球的起點 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">甘迺迪<wbr>太空中心</h1>
+    <p class="ld">人類第一次登陸月球，就是從這裡出發的。走進 160 公尺高的組裝大樓，站在工作平台上看工程師組裝火箭；爬上世界最重的履帶車；搭電梯到 100 公尺高，走過太空人走道，坐進太空船；再到發射控制中心，按下「發射」。</p>
+    <div id="load"><i></i></div><p id="loadT">正在把火箭推上發射台…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>電梯</b>走進塔樓或發射塔，按「電梯」選樓層，一邊上升一邊看火箭</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>七條路線，邊走邊解說</li><li><b>發射</b>按一下，看火箭升空</li><li><b>空拍</b>飛到天上看整個太空港</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>組裝大樓的尺寸、樓層高度、十層工作平台的高度，火箭、發射塔、履帶車的大小，發射控制中心的樓層與管制室，參考 NASA 公開的說明文件、公開圖紙與照片。遊客中心各館和火箭花園的位置，取自開放地圖資料。</p><p>為了走得到，建築物之間的距離縮短成大約四分之一；發射控制中心也轉正了方向。塔樓、低棚、發射平台底座、履帶車內部的隔間，沒有公開完整的平面圖，是推定。控制台和螢幕的內容是示意。</p><p>真實世界裡，同一時間只有一座使用中的移動發射平台。這裡讓 3 號高棚和 39B 發射台同時各有一座，方便參觀。39A 重現的是載人任務時的樣子。發射動畫縮短了時間，觀看的位置也比真正允許的近很多。</p><p>標誌以簡化圖案代替；太空船和火箭是依公開尺寸重做的簡化模型。這是獨立製作的教學導覽，與 NASA、SpaceX 和遊客中心沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
