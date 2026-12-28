@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>秦始皇兵馬俑 3D 導覽｜三個坑、銅車馬、彩色大軍</title>
+<meta name="description" content="秦始皇兵馬俑的 3D 導覽：走進一、二、三號坑站到士兵中間，看文物陳列廳的跪射俑與將軍俑、秦始皇陵的銅車馬，再回到兩千兩百年前看剛做好的彩色大軍。小地圖、逐點解說、五條導遊路線、空拍，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#3a2c20">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 10px; right: 10px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: wrap; justify-content: center; max-height: 45%; } }</style>
+<style>:root { --ink: #3a2c22; --red: #a03c28; --paper: #f6eee0; --mute: #74644e; --btn: #e8dac0; --lite: #fdf8ee; --line: #d6c4a4; --gold: #d8a448; --hi: #ffe0a0; --bg: #3a2c20; --on: #fff6e6; --txt: #ece0cc; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="兵馬俑 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">秦始皇的地下軍隊 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">秦始皇兵馬俑</h1>
+    <p class="ld">兩千兩百多年前，工匠做了幾千個和真人一樣大的陶土士兵，埋在地下保護秦始皇。真正的博物館只能站在走道上看，這裡可以走進坑裡，站到士兵中間。三個坑、文物陳列廳、銅車馬博物館、文官俑坑和百戲俑坑都能進去；按一下「剛完成」，還能看到穿著紅、綠、紫色衣服的彩色大軍。</p>
+    <div id="load"><i></i></div><p id="loadT">正在叫醒士兵…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>地圖</b>點小地圖，點一個地點就能過去；每個坑都有一張圖</li><li><b>導遊</b>五條路線，邊走邊解說</li><li><b>剛完成</b>按一下，在現在和兩千兩百年前之間切換</li><li><b>空拍</b>飛到天上，看三個坑和像小山一樣的陵墓</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>三個坑的長寬、深度、過洞和隊形，銅車馬的尺寸，以及各種陶俑的特徵，對照公開的發掘資料和維基百科。各展廳與陵園的位置取自開放地圖資料。</p><p>陶俑、馬、銅車馬、兵器都是自己做的示意模型。真正的兵馬俑每張臉都不同，這裡用幾種臉、髮型和身體搭配。衣服顏色用的是考古找到的六種顏料，但哪一尊穿什麼顏色是推測的。</p><p>二號坑、三號坑、陳列廳的門和展櫃位置，陵園的步道，還有「剛完成時」的作坊、陶窯和正在蓋的屋頂都是推定。實際參觀時不能走進坑裡，也不能爬上封土。</p></details>
+    <p id="credit"></p>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
