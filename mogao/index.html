@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>莫高窟 3D 導覽｜735 個洞窟、九層樓大佛、藏經洞、飛天</title>
+<meta name="description" content="敦煌莫高窟的 3D 導覽：九層樓大佛、藏經洞、反彈琵琶、九色鹿、三兔共耳、臥佛，南區 487 窟加北區 248 窟，全部 735 個洞窟都能走進去。附小地圖、逐窟解說與七條自動導遊路線，可以切換壁畫剛畫好的樣子，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#3c2a1c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 10px; right: 10px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: wrap; justify-content: center; max-height: 45%; } }</style>
+<style>:root { --ink: #3a261a; --red: #a4472c; --paper: #faf1df; --mute: #766050; --btn: #ecdabb; --lite: #fffaf0; --line: #d8c29c; --gold: #3f8a78; --hi: #9fe0c8; --bg: #3c2a1c; --on: #fff4e2; --txt: #f0dcc8; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="莫高窟 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">沙漠裡的千年畫廊 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">莫高窟</h1>
+    <p class="ld">敦煌的沙漠旁邊，有一面大約 1,700 公尺長的崖壁。從一千六百多年前開始，人們在上面一個洞一個洞地鑿，畫滿神仙、樂隊、故事和自己的樣子。走進紅色的九層樓，抬頭看 35 公尺高的大佛；找一找反彈琵琶、九色鹿和三隻兔子；再到藏經洞，看一千年前藏起來的祕密。全部 735 個洞窟，每一個都能走進去。</p>
+    <div id="load"><i></i></div><p id="loadT">正在點亮洞窟裡的燈…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看壁畫</li><li><b>地圖</b>點小地圖，可以切換樓層，點一個洞窟就能過去</li><li><b>導遊</b>七條路線，邊走邊解說</li><li><b>剛畫好</b>按一下，看壁畫一千年前鮮豔的顏色</li><li><b>空拍</b>飛到天上，看崖壁、沙丘和綠洲</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>崖壁的走向，九層樓、三層樓、牌坊、陳列館、塔、河和樹林的位置，取自開放地圖資料。大約九十個代表洞窟的年代、窟形、塑像和壁畫主題，以及一部分的尺寸，參考敦煌研究院的公開介紹與百科資料。</p><p>其他洞窟沒有公開完整的平面圖和年代表，所以它們的位置照編號順序排，大小、年代、壁畫是照同時代的樣子推定，解說裡會標明。崖壁實際上最多有五層，這裡整理成四層。北區的木梯和棧道、九層樓樓上的房間，是為了讓你能走進去才加的。</p><p>所有壁畫都是重新繪製的示意，不是照片；塑像和人物的臉經過簡化。</p><p>實際參觀要先預約，由解說員帶著看大約八到十二個洞窟，洞裡不能拍照；北區和很多洞窟平常不開放。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
