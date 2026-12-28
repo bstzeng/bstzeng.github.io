@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>布達拉宮 3D 導覽｜紅宮、白宮、日光殿、靈塔、雪城</title>
+<meta name="description" content="西藏布達拉宮的 3D 導覽：從山腳爬上之字形石階，走進東大殿、日光殿、西大殿、法王洞和五世達賴喇嘛靈塔殿，站上金頂平台，再逛雪城的印經院、造幣廠、民居和龍王潭。附小地圖、逐站解說與六條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#4a1a14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 10px; right: 10px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: wrap; justify-content: center; max-height: 45%; } }</style>
+<style>:root { --ink: #40201a; --red: #9a2c20; --paper: #faf2e4; --mute: #7a6052; --btn: #f0dcc0; --lite: #fffaf0; --line: #dcc4a4; --gold: #d89c28; --hi: #ffd880; --bg: #4a1a14; --on: #fff4e2; --txt: #f0dcc8; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="布達拉宮 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">世界屋脊上的宮殿 · 3D 實境導覽</p>
+    <h1 style="word-break:keep-all">布達拉宮</h1>
+    <p class="ld">從拉薩的廣場走到山腳，沿著之字形的大石階一路爬上紅山，進到一千多年歷史的宮殿。東大殿、日光殿、西大殿、將近十五公尺高的金色靈塔、岩石裡的法王洞，全部都能走進去；平常不開放的倉庫、僧舍、金頂平台也可以。山腳的雪城有造幣廠、印經院、酒館和老百姓的家，山後面還有龍王潭。</p>
+    <div id="load"><i></i></div><p id="loadT">正在點亮酥油燈…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近細看</li><li><b>地圖</b>點小地圖，可以切換樓層，點一個地點就能過去</li><li><b>導遊</b>六條路線，邊走邊解說</li><li><b>展佛</b>按一下，把巨大的唐卡掛上白牆</li><li><b>空拍</b>飛到天上，看整座宮殿和拉薩河谷</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>宮殿和雪城每一棟房子的位置、大小，石階、道路、湖泊，取自開放地圖資料。牆的高度和窗戶的排列，是用公開的正面照片換算的。各殿的名稱、樓層、尺寸、供奉的佛像，參考百科與公開的導覽資料。</p><p>布達拉宮沒有公開完整的平面圖，所以房間之間怎麼連接、小房間的大小與用途、樓梯位置都是推定；真的宮殿有上千個房間，這裡做出六百多個。石階和木梯做得比真的緩。佛像、靈塔、壁畫、唐卡、匾額都是重新製作的示意，臉部經過簡化。</p><p>實際參觀要預約、照規定路線走，殿內不能拍照，屋頂、僧舍、倉庫等很多地方不開放。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
