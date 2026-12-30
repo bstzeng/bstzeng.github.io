@@ -1,0 +1,9 @@
+import { layers, T, SZ } from '../../lib/tour/kx.js';
+// 貼圖層：名稱、每重複一次的公尺數、粗糙度、來源
+const TAB = `plain 1 .75 whitehouse:plain|plast 3 .85 whitehouse:plast|lamp 1 .4 louvre:lamp|leaf 1 .9 louvre:leaf|bark 1.2 .95 whitehouse:bark|grass 5 .95 louvre:grass|asph 5 .92 president:asph|conc 4 .9 taipei101:conc|gran 2.4 .5 whitehouse:conc|marb 2.4 .22 whitehouse:marb|wood 1.2 .4 louvre:wood|steel 1 .4 taipei101:steel|gilt 1 .34 louvre:gilt|bron 1.4 .35 louvre:bron|fab 1 .95 taipei101:fab|water 14 .06 louvre:water
+carp 2.4 .95 taipei101:carp|tile 1.2 .3 whitehouse:tile|book 1.1 .8 taipei101:book|flower 1 .9 whitehouse:flower|palm 1 .8 pyramid:palm|crate 1 .85 titanic:crate|scr 1 .35 taipei101:scr|roofB 6 .9 taipei101:roofB|mirr 1 .08 louvre:mirr|latX 1 .6 eiffel:latX|grav 3 .97 eiffel:gravE|pavB 3.2 .7 burj:pavB|pine 1 .85 colosseum:pine|sand 7 .97 pyramid:sand|brkR 1.9 .88 neuschwanstein:brkR|pipe 1 .3 taipei101:steel
+sgSt 3.4 .88 new|sgOd 4 .95 new|natK 2.4 .95 new|glsC 1.7 .2 new|glsW 1.7 .2 new|glsP 1.7 .2 new|trcA 1 .85 new|trcB 1 .85 new|trcR 1 .85 new|trnc 3 .6 new|vltW 2.4 .8 new|starS 1 .6 new|abat 1 .92 new|abaP 1 .9 new|lanT 1 .88 new|trcd 1 .35 new
+lett 1 .5 new|nvWl 1 .88 new|cloW 1 .88 new|dorI 1.6 .5 new|dorP 1.6 .45 new|dorG 1 .45 new|magS 1 .85 new|mosF 2 .6 new|jmjO 1 .45 new|godT 1 .4 new|ramW 1 .4 new|neum 1.6 .8 new|drwP 1 .7 new|pnlS 1 .6 new|sgnS 1 .5 new|altG 1 .4 new
+rosK 1.6 .92 new|chap 1 .7 new|bcnB 14 .85 new|panT 1.6 .85 new|blkB 1 .85 new`;
+export const { NAMES, ROUGH } = layers(TAB);
+for (const [a, b] of [['stat', 'plain'], ['stone', 'sgSt'], ['ash', 'sgSt'], ['iron', 'steel'], ['terz', 'gran'], ['bone', 'plain'], ['mahog', 'wood'], ['ctn', 'crate'], ['leather', 'leath'], ['leath', 'fab'], ['rope', 'fab'], ['drape', 'fab'], ['info', 'pnlS'], ['cobb', 'panT'], ['tapB', 'fab']]) T[a] ??= T[b]; void SZ;
