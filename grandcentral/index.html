@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>紐約大中央車站 3D 導覽｜星空大廳、祕密月台、大鐘的後面</title>
+<meta name="description" content="紐約大中央車站的 3D 導覽：抬頭看畫著兩千五百顆星星的天花板，站進服務台，試試耳語廊，走下六十七條鐵軌的月台，坐上停著的列車；再爬到四公尺大鐘的後面、窗戶裡的玻璃走道、星空的背面，和地圖上找不到的發電機房。附小地圖、逐間解說與九條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#1d3f39">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#flR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(20, 42, 38, .92); color: #f4faff; text-align: center; font-family: "Noto Sans TC", sans-serif; } #flR[hidden] { display: none; } #flR canvas { width: 100%; height: auto; border-radius: 10px; margin-top: 8px; } #flR canvas[hidden] { display: none; } #flR b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } #flR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #flR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #efe4cc; color: #22302c; font: 700 16px "Noto Sans TC", sans-serif; }@media (min-width:700px){#flR{left:16px!important;right:auto!important;transform:none!important;width:min(340px,38vw)!important;text-align:left}}
+</style>
+<style>#evL b { white-space: nowrap; } :root { --ink: #22302c; --red: #8a5a1c; --paper: #faf5ea; --mute: #66705f; --btn: #efe4cc; --lite: #ffffff; --line: #d8caa8; --gold: #b0802c; --hi: #ffce5a; --bg: #1d3f39; --on: #fdf8ec; --txt: #e4e6d6; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="紐約大中央車站 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">全世界月台最多的車站 · 3D 實境導覽</p>
+    <h1>紐約<br>大中央車站</h1>
+    <p class="ld">這座車站的天花板，是一整片綠色的星空。在大廳中央的四面鐘下等人，到耳語廊說悄悄話，走進地下六十七條鐵軌的世界。再打開平常鎖著的門：窗戶裡的玻璃走道、大鐘的後面、星空的背面，還有地下三十七公尺的祕密機房。</p>
+    <div id="load"><i></i></div><p id="loadT">下一班車馬上進站…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>秀</b>自己開火車進站、關燈看星星、看聲音怎麼跑</li><li><b>電梯</b>走到電梯旁按「電梯」，選樓層</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>九條路線，邊走邊解說</li><li><b>空拍</b>飛到車站上空，看綠色屋頂和曼哈頓</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>大廳、坡道、通道、上下兩層月台、街道和附近大樓的位置，取自開放地圖資料。大廳的大小、星空、大鐘、年代和故事，參考英文維基百科和車站官方網站。整個街區轉正了約二十九度，方便走路。</p><p>天花板的星座照真正的星星位置算，再照原作的樣子左右畫反；人物的線條是重新畫的。</p><p>窗後的走道、大鐘的後面、控制中心、發電機房、61 號軌道平常不開放，沒有公開的平面圖，這些地方的樣子是推定。下層月台、麥迪遜站和地鐵站，只畫出主要的部分。</p><p>老電視攝影棚早就拆掉了，網球場搬過家，這裡把不同年代的房間放在一起看。上樓的電梯、直直的梯子，也是為了方便參觀才這樣安排。</p><p>店名、菜單、看板和展品都是重新想像的，不是真正的店家。野花、馬賽克、通道天花板的畫，也是照意思重新畫的，不是原來的作品。雕像是簡單的示意。</p><p>約五百公尺以外的大樓是示意，有名的高樓放在真正的方向。</p><p>這是獨立製作的教學導覽，與大中央車站沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
