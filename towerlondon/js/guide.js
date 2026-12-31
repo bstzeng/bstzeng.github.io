@@ -1,0 +1,10 @@
+import { BY } from './text.js';
+export const routes = spaces => { const SP = new Map(spaces.map(s => [s.id, s])), st = (id, t, o = {}) => { const s = BY[id] || SP.get(id); if (!s) throw Error('景點 ' + id); const p = o.at, a = p ? [p[0], p[1], p[4] ?? s.at[2], s.at[4]] : [s.at[0], s.at[1], s.at[2], s.at[4]], w = p ? p[2] : s.at[3], q = p ? p[3] || 0 : s.at[5] || 0; return { n: s.n, sp: s.id, t: [t || s.t].flat().flatMap(v => v.split('\n')), look: [a[0] - Math.sin(w) * 8, a[2] + 1.5 + Math.tan(q) * 8, a[1] - Math.cos(w) * 8], at: a, ...(o.jump ? { jump: 1 } : {}), ...(o.pre ? { pre: o.pre } : {}) }; }, J = { jump: 1 }, $ = (...a) => a.map(k => Array.isArray(k) ? st(...k) : k[0] == '^' ? st(k.slice(1), 0, J) : st(k));
+  return [
+    { id: 'all', n: '精華路線', d: '城門、王冠、白塔、高空步道、擺臂室', stops: $('o1', 'o2', 'o3', 'o4', 'o6', '^o7', 'o9', 'jw1', '^jw5', '^we1', 'wch', '^o13', '^o19', '^b2', 'ntl0', ['nt4', ['我們搭電梯，上到離河面四十二公尺的地方！']], 'wkW', '^nch', '^een', ['a2', ['最後從空中看。', '一邊是九百多歲的城堡，一邊是會打開的橋，中間是泰晤士河。', '按右下的「開橋」，看大船經過吧！'], J]) },
+    { id: 'whi', n: '白塔全走透', d: '地下室、盔甲、禮拜堂、屋頂', stops: $('o6', 'o11', 'we1', 'we2', 'we3', '^wsNE', 'wb2', 'wb1', '^wu2', 'wu1', 'wch', '^wt2', 'wt1', '^o13') },
+    { id: 'pal', n: '國王的家與城牆', d: '中世紀宮殿、王座廳、城牆步道', stops: $('o3', '^sth1', 'sth2', 'sth3', 'sbr', 'wak1', '^cwS', '^lan1', '^cwSE', '^sal1', '^cwE1', '^bro1', '^con1', '^cwE3', '^mar1', '^mar0') },
+    { id: 'pri', n: '犯人與傳說', d: '叛徒之門、血腥塔、刻字、兩個王子', stops: $('^o4', 'o5', '^blo1', '^blo2', '^o7', 'stc', '^bea1', '^bel0', '^kh0g', '^bow0', '^o10') },
+    { id: 'jew', n: '王冠與硬幣', d: '珠寶館、馬丁塔、皇家鑄幣廠', stops: $('o9', 'jw1', 'jw2', 'jw3', 'jw4', 'jw5', 'jw6', 'jw7', '^mar0', '^o14', '^cw3', '^cw4', '^cw5', '^cw6') },
+    { id: 'brg', n: '塔橋・從河底到塔頂', d: '兩座塔、步道、橋墩、控制室', stops: $('^b1', 'b2', 'ntl0', ['nt1', ['先到第一層。', '一百多年前，過河要等好幾個小時。可是大船也要開進來。', '所以他們蓋了一座「會打開的橋」！']], '^nt2', '^nt3', '^nt4', 'wkE', 'st4', '^st1', '^b3', '^b4', '^np0', '^nch', 'nac', '^nmr', '^nct', '^b5') },
+    { id: 'eng', n: '維多利亞機房', d: '鍋爐、蒸汽機、蓄壓塔', stops: $('^b7', 'est', 'ebo', 'een', 'ega', '^eac', 'esh', '^bdr', '^b8') }]; };
