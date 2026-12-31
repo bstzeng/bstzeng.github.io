@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>自由女神像 3D 導覽｜螺旋梯、皇冠、火炬、星形要塞</title>
+<meta name="description" content="自由女神像的 3D 導覽：從星形要塞的青銅大門走進去，跟著繞玻璃電梯的樓梯爬上基座，再沿雙螺旋梯穿過艾菲爾設計的鋼骨架，走進二十五扇窗戶的皇冠，和平常不開放的右手臂與火炬陽台；還有自由女神像博物館、老火炬、渡輪與整座自由島。附小地圖、逐間解說與十條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#1f4a44">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#flR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(20, 42, 38, .92); color: #f4faff; text-align: center; font-family: "Noto Sans TC", sans-serif; } #flR[hidden] { display: none; } #flR canvas { width: 100%; height: auto; border-radius: 10px; margin-top: 8px; } #flR canvas[hidden] { display: none; } #flR b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } #flR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #flR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #efe4cc; color: #22302c; font: 700 16px "Noto Sans TC", sans-serif; }@media (min-width:700px){#flR{left:16px!important;right:auto!important;transform:none!important;width:min(340px,38vw)!important;text-align:left}}
+</style>
+<style>#evL b { white-space: nowrap; } :root { --ink: #22302c; --red: #8a5a1c; --paper: #faf5ea; --mute: #66705f; --btn: #efe4cc; --lite: #ffffff; --line: #d8caa8; --gold: #b0802c; --hi: #ffce5a; --bg: #1f4a44; --on: #fdf8ec; --txt: #e4e6d6; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="自由女神像 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">走進女神的肚子裡 · 3D 實境導覽</p>
+    <h1>自由女神像</h1>
+    <p class="ld">她的外皮只有兩公厘多厚，肚子裡藏著艾菲爾設計的鋼骨架。從星形堡壘的青銅大門走進去，繞著玻璃電梯爬上石頭基座，再沿著纏在一起的兩座螺旋梯，一路走進皇冠。平常鎖著的右手臂和金色火炬，也帶你上去看。</p>
+    <div id="load"><i></i></div><p id="loadT">渡輪快靠岸了…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>秀</b>爬到皇冠、透視骨架、看紅銅變綠色、看她一片一片裝起來</li><li><b>電梯</b>走到電梯旁按「電梯」，選樓層</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>十條路線，邊走邊解說</li><li><b>空拍</b>飛到女神的臉旁邊，看星形要塞和整座島</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>雕像、基座和要塞的形狀、樓層高度、兩層骨架與手臂的位置，依美國國會圖書館收藏的實測圖（公版）重新建模。島的海岸、步道、草地、樹籬和房子的外形，取自開放地圖資料。尺寸、年代和故事，參考英文維基百科。</p><p>臉和手是照實測圖的比例重新做的，細部的神情是示意，不是掃描的複製品。</p><p>真的螺旋梯比這裡窄很多，只有不到五十公分寬；為了方便走動，這裡放寬了。緊急小電梯的位置是示意。</p><p>右手臂和火炬從一九一六年起就不對遊客開放，裡面的樣子是依圖推定。</p><p>要塞裡的老展廳、舊移民博物館、機房、辦公室、廚房、博物館後面的房間，平常不開放或沒有公開圖，隔間和擺設是推定。大廳的石座現在怎麼用，也是示意。</p><p>博物館的位置和外形照開放地圖，裡面的展品是重新想像的；展板的圖文、詩的銅牌、招牌都是重新畫的。渡輪和商店不是真正的船和店。</p><p>遠方的曼哈頓、紐澤西和布魯克林大多是示意，有名的高樓和大橋放在真正的方向。島的方位轉了約三十三度，讓基座擺正。</p><p>這是獨立製作的教學導覽，與美國國家公園管理局沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
