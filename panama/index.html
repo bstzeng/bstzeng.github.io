@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>巴拿馬運河 3D 導覽｜走進控制室、大貨輪、放乾水的閘室，跟著船過閘</title>
+<meta name="description" content="巴拿馬運河的 3D 導覽：走進米拉弗洛雷斯控制室看會動的控制台，登上停在船閘裡的大貨輪，從主機艙走到駕駛台，走到放乾水的閘室底部和大水管裡，再坐上貨輪，看水怎麼把船抬高 26 公尺。附小地圖、逐間解說與八條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#14304c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#flR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(16, 34, 54, .9); color: #f4faff; text-align: center; font-family: "Noto Sans TC", sans-serif; } #flR[hidden] { display: none; } #flR b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } #flR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #flR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #dce8f2; color: #18283a; font: 700 16px "Noto Sans TC", sans-serif; }@media (min-width:700px){#flR{left:16px!important;right:auto!important;transform:none!important;width:min(340px,38vw)!important;text-align:left}}
+</style>
+<style>#evL b { white-space: nowrap; } :root { --ink: #18283a; --red: #1f62a8; --paper: #f4f8fb; --mute: #55687a; --btn: #dce8f2; --lite: #ffffff; --line: #bfd0de; --gold: #c8781e; --hi: #ffb648; --bg: #14304c; --on: #f4faff; --txt: #d8e6f2; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="巴拿馬運河 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">用水把大船抬高的樓梯 · 3D 實境導覽</p>
+    <h1>巴拿馬運河</h1>
+    <p class="ld">一艘比三個足球場還長的貨輪，怎麼爬過一座山？走進船閘中間的控制室，登上停在閘室裡的大貨輪，從四層樓高的引擎走到駕駛台，再走到放乾水的閘室底下。最後坐上船，看水一格一格把你抬高二十六公尺。</p>
+    <div id="load"><i></i></div><p id="loadT">正在打開船閘的大鐵門…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>跟船過閘</b>按一下，坐上正在動的貨輪；可以換四個位置看</li><li><b>電梯</b>在貨輪的電梯間，按「電梯」選樓層</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>八條路線，邊走邊解說</li><li><b>空拍</b>飛到天上看兩座船閘、湖和大橋</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>船閘、湖岸、水道、道路和房屋的位置，取自開放地圖資料。閘室、閘門、水管、控制台的大小，和水位的高低，參考巴拿馬運河的公開說明與工程文獻；控制室的外觀參考公開的照片。</p><p>貨輪是照「巴拿馬極限型」的大小畫的一艘示意船，不是哪一家公司的真船。船上的房間照這類船常見的樣子安排，是推定。</p><p>長牆裡的廊道、機房、樓梯的位置，沒有公開的平面圖，是推定；從東側走到中牆的地下通道，為了方便參觀，位置和樣子也是推定。訪客中心的展覽主題參考公開介紹，展品和隔間重新設計過。科科利船閘的房子和門裡面的樣子是推定。</p><p>佩德羅米格爾和科科利船閘轉正了幾度，方便走路。山的高低是示意。佩德羅米格爾的西側畫成放乾水維修的樣子，平常兩邊都會走船。</p><p>「跟船過閘」把八、九個小時的路程縮短成兩分鐘，水位和高度照真的比例走。</p><p>這是獨立製作的教學導覽，與巴拿馬運河管理局沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
