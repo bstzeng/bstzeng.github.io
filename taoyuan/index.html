@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>桃園國際機場 3D 導覽｜走進駕駛艙、塔台、地下行李場，跟著行李上飛機</title>
+<meta name="description" content="桃園國際機場的 3D 導覽：從報到、安檢、出境一路走上客機，坐進駕駛艙；跟著行李穿過地下的分揀場；爬上 65 公尺高的塔台，再逛第一航廈、第三航廈、消防隊、維修機棚和貨運站。附小地圖、逐間解說與八條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#14304c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#flR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(16, 34, 54, .9); color: #f4faff; text-align: center; font-family: "Noto Sans TC", sans-serif; } #flR[hidden] { display: none; } #flR b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } #flR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #flR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #dce8f2; color: #18283a; font: 700 16px "Noto Sans TC", sans-serif; }@media (min-width:700px){#flR{left:16px!important;right:auto!important;transform:none!important;width:min(340px,38vw)!important;text-align:left}}
+</style>
+<style>#evL b { white-space: nowrap; } :root { --ink: #18283a; --red: #1f62a8; --paper: #f4f8fb; --mute: #55687a; --btn: #dce8f2; --lite: #ffffff; --line: #bfd0de; --gold: #c8781e; --hi: #ffb648; --bg: #14304c; --on: #f4faff; --txt: #d8e6f2; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="桃園國際機場 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">臺灣最大的機場 · 3D 實境導覽</p>
+    <h1>桃園<br>國際機場</h1>
+    <p class="ld">行李掉進輸送帶以後，去了哪裡？從報到大廳出發，走過安檢和免稅店，踏上空橋，坐進大客機的駕駛艙。再鑽到地下，看行李坐上大圓環；爬上六十五公尺高的塔台；到機棚看拆開的引擎。平常不能進去的地方，今天都打開了。</p>
+    <div id="load"><i></i></div><p id="loadT">飛機正在滑向登機門…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>坐著看</b>跟著行李走、坐飛機起飛，或搭機場電車</li><li><b>電梯</b>在電梯間按「電梯」，選樓層</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>八條路線，邊走邊解說</li><li><b>空拍</b>飛到天上看跑道、航廈和海邊</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>跑道、滑行道、停機坪、登機門、空橋、道路和房屋的位置，取自開放地圖資料。航廈的樓層、年代、人數，和塔台、機場電車、供油、消防的數字，參考機場與飛航服務總臺的公開說明。整個園區轉正了方向，方便走路。</p><p>航廈和塔台的外觀，參考公開的照片。大廳、商店街、登機門的位置照公開的樓層介紹安排；每一間店賣什麼、桌椅怎麼擺，是示意。</p><p>安檢、證照查驗、海關、行李場、塔台、近場管制室、消防隊、機棚、貨運站平常不開放，也沒有公開的平面圖。這些地方的隔間和設備是推定，只說明一般機場怎麼運作。</p><p>停在 D5 的客機和貨機，是照常見的大型客機畫的示意飛機，不是哪一家公司的真飛機。駕駛艙的儀表是示意。</p><p>第三航廈的主航廈還在興建。戶外畫成工地的樣子，裡面的大廳照公開的設計圖想像。</p><p>「坐著看」把行李的旅程縮短成兩分鐘。電車、起飛的速度大約照真的走。</p><p>這是獨立製作的教學導覽，與桃園國際機場公司沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
