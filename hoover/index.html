@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>胡佛水壩 3D 導覽｜走進大壩裡面、發電機大廳、壓力鋼管、溢洪道</title>
+<meta name="description" content="胡佛水壩的 3D 導覽：搭電梯走進 221 公尺高的大壩裡面，看兩翼共十七台發電機、直徑 9 公尺的大鋼管、四座進水塔、導流隧道、溢洪道與岩壁上的閥門房，按「放水」看水怎麼變成電。附小地圖、逐間解說與七條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#3a2418">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#flR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(48, 30, 20, .88); color: #fff8ee; text-align: center; font-family: "Noto Sans TC", sans-serif; } #flR[hidden] { display: none; } #flR b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } #flR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #flR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #f0e2cc; color: #35241a; font: 700 16px "Noto Sans TC", sans-serif; }@media (min-width:700px){#flR{left:16px!important;right:auto!important;transform:none!important;width:min(340px,38vw)!important;text-align:left}}
+</style>
+<style>#evL b { white-space: nowrap; } :root { --ink: #35241a; --red: #a8452a; --paper: #fbf5ea; --mute: #75604e; --btn: #f0e2cc; --lite: #ffffff; --line: #dcc8aa; --gold: #b8762a; --hi: #ffc070; --bg: #3a2418; --on: #fff8ee; --txt: #f0e0cc; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="胡佛水壩 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">把一條大河變成電 · 3D 實境導覽</p>
+    <h1>胡佛水壩</h1>
+    <p class="ld">在美國的沙漠峽谷裡，站著一面 221 公尺高的大牆。搭電梯走進大壩的肚子裡，從壩面中間的小窗口往外看；走過兩排四層樓高的發電機，到地板下面看水輪機轉動；再走進直徑 9 公尺的大水管，跟著水，從湖底一路走到河邊。</p>
+    <div id="load"><i></i></div><p id="loadT">正在打開水壩的青銅大門…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>電梯</b>走進電梯間，按「電梯」選樓層；進水塔的電梯可以「跟著水走」</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>七條路線，邊走邊解說</li><li><b>放水</b>按一下，看水怎麼變成電</li><li><b>水位</b>在設定裡換成 1983 年的滿水位</li><li><b>空拍</b>飛到天上看整個峽谷</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>水壩的高度、厚度、壩頂寬度，發電機的台數與兩翼長度，進水塔、鋼管、隧道、溢洪道、閥門房的尺寸，參考美國墾務局公開的說明。水壩的弧線、進水塔、隧道與鋼管的走向、發電廠、遊客中心、道路和大橋的位置，取自開放地圖資料；外觀參考公開的歷史照片。</p><p>水壩內部廊道的位置、發電廠每一層的隔間、電梯停靠的樓層，沒有公開完整的平面圖，是推定。水輪機蝸殼、尾水管、進水塔底部和壓力鋼管裡面，平常都裝滿水；這裡把水排乾，做成可以走進去的樣子，大小是示意。</p><p>壓力鋼管的坡度和溢洪隧道的長度縮短了。「跟著水走」的電梯和溢洪道的電梯是為了導覽加上去的，真正的水壩沒有。峽谷的地形依位置資料重做，不是精確測量。放水動畫的路線是簡化的示意圖。</p><p>這是獨立製作的教學導覽，與美國墾務局沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
