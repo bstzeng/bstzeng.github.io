@@ -186,6 +186,7 @@ function showInfo(i) {
   $('infSize').textContent = L.sizeText;
   $('infBody').textContent = L.body;
   $('infFact').textContent = L.fact;
+  $('infLink').hidden = i > 1; // 夸克、質子：接到對撞機導覽
   $('info').classList.remove('pop'); void $('info').offsetWidth; $('info').classList.add('pop');
   document.querySelectorAll('#ruler button').forEach((b, j) => b.classList.toggle('on', j === i));
   const on = document.querySelector('#ruler button.on');

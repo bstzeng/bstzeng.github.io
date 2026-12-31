@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>大型強子對撞機 3D 導覽｜走進 27 公里隧道、ATLAS、CMS、科學之門</title>
+<meta name="description" content="大型強子對撞機（LHC）的 3D 導覽：搭電梯到地下一百公尺，走進 27 公里環形隧道，看切開的超導磁鐵，站到 ATLAS、CMS、ALICE、LHCb 四座偵測器旁，跟著質子從一瓶氫氣一路加速到對撞。附小地圖、逐間解說與八條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#14304c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#flR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(16, 34, 54, .9); color: #f4faff; text-align: center; font-family: "Noto Sans TC", sans-serif; } #flR[hidden] { display: none; } #flR b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } #flR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #flR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #dce8f2; color: #18283a; font: 700 16px "Noto Sans TC", sans-serif; }@media (min-width:700px){#flR{left:16px!important;right:auto!important;transform:none!important;width:min(340px,38vw)!important;text-align:left}}
+</style>
+<style>#evL b { white-space: nowrap; } :root { --ink: #18283a; --red: #1f62a8; --paper: #f4f8fb; --mute: #55687a; --btn: #dce8f2; --lite: #ffffff; --line: #bfd0de; --gold: #c8781e; --hi: #ffb648; --bg: #14304c; --on: #f4faff; --txt: #d8e6f2; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="大型強子對撞機 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">世界上最大的機器 · 3D 實境導覽</p>
+    <h1>大型強子對撞機</h1>
+    <p class="ld">在瑞士和法國的地底下，藏著一圈 27 公里長的隧道。搭電梯往下一百公尺，走進隧道看藍色的超導磁鐵，站到 ATLAS 和 CMS 兩座巨大偵測器的正中央，再跟著質子，從一瓶氫氣出發，一路加速到面對面撞在一起。</p>
+    <div id="load"><i></i></div><p id="loadT">正在請安全人員打開隧道的門…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>電梯</b>走進電梯間，按「電梯」選樓層</li><li><b>電車</b>在隧道的柵門旁按「電車」，坐到大環的其他站</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>八條路線，邊走邊解說</li><li><b>對撞</b>按一下，看質子怎麼加速、怎麼撞</li><li><b>空拍</b>飛到天上看 27 公里的大圈</li></ul>
+    <p class="ld">想知道夸克有多小、宇宙有多大？<a href="../scale/" style="color:inherit;font-weight:700">打開「夸克到宇宙」</a></p>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>大環的周長、各點之間的距離、四座偵測器的長寬高和重量、洞窟與豎井的大小、隧道的寬度、磁鐵的長度與數量，參考 CERN 公開的說明與技術文件。房屋、道路、農田和森林的位置，取自開放地圖資料；外觀參考公開的照片。</p><p>偵測器切開了一塊，搭上小橋讓你走到中間；真正的偵測器包得緊緊的，運轉時任何人都不能進洞窟。每一層的厚度照公開資料的比例畫，零件數量減少了。</p><p>機房的隔間、樓梯、控制室和展廳的擺設，沒有公開完整的平面圖，是推定。第 2 點和第 8 點的房子轉正了 45 度，方便走路。第 4、6、7 點、控制中心、磁鐵測試廠的周邊是示意。注入器的隧道縮短、也排得比較緊。「大環電車」是為了導覽加上去的。</p><p>地面上的彩色圓圈是示意，真的地面看不到，可以在設定裡關掉。對撞動畫的顏色和時間是示意，真正的對撞快得看不見。</p><p>這是獨立製作的教學導覽，與 CERN 沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
