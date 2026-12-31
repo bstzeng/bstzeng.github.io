@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>倫敦塔與塔橋 3D 導覽｜白塔、王冠珠寶、高空步道、開橋</title>
+<meta name="description" content="倫敦塔與倫敦塔橋的 3D 導覽：走進九百多年的白塔、珠寶館、血腥塔、中世紀宮殿和十二座圓塔，走上城牆步道；再走上塔橋，看玻璃地板、下到橋墩裡的擺臂室，按「開橋」看一千噸的橋面抬起來。附小地圖、逐間解說與七條自動導遊路線，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#1e2a3c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#flR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(24, 34, 52, .9); color: #fff8ee; text-align: center; font-family: "Noto Sans TC", sans-serif; } #flR[hidden] { display: none; } #flR b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } #flR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #flR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #e4ecf4; color: #1c2636; font: 700 16px "Noto Sans TC", sans-serif; }@media (min-width:700px){#flR{left:16px!important;right:auto!important;transform:none!important;width:min(340px,38vw)!important;text-align:left}}
+</style>
+<style>#evL b { white-space: nowrap; } :root { --ink: #1f2838; --red: #a8282c; --paper: #f8f5ee; --mute: #5c6878; --btn: #e2e8ee; --lite: #ffffff; --line: #c8ced6; --gold: #a87a28; --hi: #ffd070; --bg: #1e2a3c; --on: #fffdf6; --txt: #dce4ee; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="倫敦塔與塔橋 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">一座城堡和一座會打開的橋 · 3D 實境導覽</p>
+    <h1>倫敦塔與塔橋</h1>
+    <p class="ld">泰晤士河邊，有一座九百多歲的城堡，旁邊是一座會打開的橋。走過護城河和兩道城門，看王冠、盔甲和犯人刻在牆上的字；爬上白塔屋頂和城牆。再走上塔橋，站在離河 42 公尺的玻璃地板上，下到橋墩裡面，看一千噸的橋面怎麼抬起來。</p>
+    <div id="load"><i></i></div><p id="loadT">衛兵正在打開城門…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>開橋</b>按一下，看橋面抬起來、大船開過去</li><li><b>電梯</b>走進橋塔的電梯廳，按「電梯」選樓層</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>七條路線，邊走邊解說</li><li><b>白塔</b>在設定裡換成「刷白的中世紀」</li><li><b>空拍</b>飛到天上看城堡和橋</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>城牆、每一座塔、房屋、護城河、街道、河岸和塔橋的位置，取自開放地圖資料。白塔的大小與牆的厚度、塔橋的高度、橋面的重量與打開的角度、橋墩與步道的尺寸、年代與故事，參考公開的百科資料與塔橋官方網站；外觀參考公開授權的照片。</p><p>城堡裡很多地方不開放：城牆裡的宿舍、國王之家、營房樓上、醫院樓，還有幾座圓塔。塔橋的橋墩樓梯、機房和控制室，也沒有公開的平面圖。這些房間的隔間、樓梯位置和擺設是推定。展覽館裡展品的順序和擺法也是推定。</p><p>王冠、盔甲、刻字、壁畫、織毯都是重新畫的簡化造形，不是照片複製。擺臂室的大小有調整；開橋動畫把時間縮短了，經過的帆船是自己設計的。四周的現代大樓只有大約的輪廓。</p><p>這是獨立製作的教學導覽，與歷史皇家宮殿組織、倫敦市橋樑基金會沒有關係。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
