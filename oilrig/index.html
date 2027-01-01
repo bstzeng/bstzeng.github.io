@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>海上鑽油平台 3D 導覽｜直升機坪、宿舍、控制室、鑽台、海底</title>
+<meta name="description" content="海上鑽油平台的 3D 導覽：以挪威北海的 Statfjord B 為藍本，走進八層樓的海上宿舍、餐廳、電影院、控制室、井口區、鑽台與猴台，坐電梯到海面下一百四十一公尺的水泥腳底，還能坐進救生艇、開吊車、搭吊籃到補給船。附小地圖、逐間解說、自動導遊路線與石油旅程、潛水、拖航動畫，手機、平板、電腦皆可使用。">
+<meta name="theme-color" content="#16405c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../lib/tour/style.css">
+<style>@media (orientation: portrait) and (max-width: 700px) { #fl { display: flex; left: 0; right: 0; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 10px; } #fl button { flex: none; } }
+#flR { position: fixed; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: rgba(14, 40, 58, .92); color: #f4faff; text-align: center; font-family: "Noto Sans TC", sans-serif; } #flR[hidden] { display: none; } #flR canvas { width: 100%; height: auto; border-radius: 10px; margin-top: 8px; } #flR canvas[hidden] { display: none; } #flR b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } #flR span { display: block; margin: 4px 0 10px; font-size: 16px; line-height: 1.6; } #flR button { min-width: 96px; min-height: 44px; border: 0; border-radius: 12px; background: #efe4cc; color: #22302c; font: 700 16px "Noto Sans TC", sans-serif; }@media (min-width:700px){#flR{left:16px!important;right:auto!important;transform:none!important;width:min(340px,38vw)!important;text-align:left}}
+</style>
+<style>h1 { font-size: clamp(38px, 12vw, 72px) !important; } #evL b { white-space: nowrap; } :root { --ink: #1c2c38; --red: #c0482a; --paper: #f4f7f8; --mute: #5c6c76; --btn: #e4ecf0; --lite: #ffffff; --line: #c4d2da; --gold: #c88a14; --hi: #ffce4a; --bg: #16405c; --on: #f6fbff; --txt: #dce8f0; }</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "three/addons/": "../lib/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="海上鑽油平台 3D 場景。拖曳可環顧四周，點地面可走過去。"></canvas>
+<main id="start">
+  <div class="in">
+    <a class="back" href="../">‹ 回首頁</a>
+    <p class="ey">站在北海裡的小城市 · 3D 實境導覽</p>
+    <h1>海上鑽油平台</h1>
+    <p class="ld">四根水泥大腳站在一百四十五公尺深的海裡，上面住著兩百多個人。從直升機坪降落，走進八層樓的宿舍、只能穿襪子進去的餐廳、電影院和控制室，爬上鑽台和猴台，再坐電梯到海面下一百四十一公尺，站在海底旁邊。</p>
+    <div id="load"><i></i></div><p id="loadT">直升機正在靠近平台…</p>
+    <div class="go" hidden><button id="goGuide" class="pri">跟著導遊走</button><button id="goFree">自由參觀</button></div>
+    <ul class="how"><li><b>走動</b>左下搖桿，或直接點一下地面；按「跑步」更快</li><li><b>環顧</b>在畫面上拖曳，雙指開合可拉近</li><li><b>秀</b>石油從哪裡來、潛到海底、1981 年大搬家、坐直升機來上班</li><li><b>電梯</b>宿舍、水泥腳、井架、吊車和吊籃，走近就能搭</li><li><b>地圖</b>點小地圖，選一個房間就能過去</li><li><b>導遊</b>十二條路線，邊走邊解說</li><li><b>空拍</b>繞著平台飛；設定裡還能把海水抽乾</li></ul>
+    <details><summary>哪些是查證過的，哪些是推定</summary><p>這座平台以挪威北海的 Statfjord B 為藍本，一九八二年開始生產。整體尺寸、四根水泥腳的位置、二十四格海底油槽、各層甲板的高度，以及井口區、分離區、發電機、壓縮機、倉庫、鑽台、宿舍的相對位置，參考挪威石油博物館公開的平面圖與文章。</p><p>外觀的顏色、招牌、吊車、鑽井架和火炬臂，參考公開的老照片重新建模，不是掃描的複製品。現在的平台改裝過很多次，這裡比較像一九八〇年代的樣子。</p><p>宿舍每一間房、餐廳、電影院、健身房的隔間和家具，水泥腳裡每一層放什麼、機器的細節，沒有公開的詳細圖，是推定。水泥腳裡的電梯真的有四台，沒有一台能坐到底，這裡簡化成一台；三個豎井裡的看台是示意。</p><p>補給船、油輪、直升機、救生艇的排法、遠方的平台都是示意。火炬平常只有小小的火苗，這裡畫得比較大。</p><p>「石油從哪裡來」把地底的深度縮小了四倍；井管畫在水泥腳外面，是為了看清楚。拖航的拖船、山和距離也是示意。</p><p>故事裡的數字，例如八艘拖船、四百二十二公里、五十三個人，來自挪威石油博物館的文章。</p><p>這是獨立製作的教學導覽，與任何石油公司沒有關係。真的平台不開放參觀。</p><p id="credit"></p></details>
+  </div>
+</main>
+<noscript>這個導覽需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
